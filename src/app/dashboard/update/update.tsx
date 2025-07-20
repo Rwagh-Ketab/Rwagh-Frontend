@@ -2,7 +2,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import loadingSvg from '../../signup/loading.svg'
+import loadingSvg from '../../../assets/loading.svg'
 import Image from 'next/image'
 import { AppContext, contextT } from '../../../../context/AppContext'
 import axios, { AxiosError } from 'axios'
