@@ -1,3 +1,3 @@
 export default {
-  BASE_URL: 'https://api.ketabbaan.ir/api/v1'
+  BASE_URL: 'http://5.135.29.33:8000/api/v1'
 }
