@@ -6,7 +6,7 @@ import config from '../../../config'
 import { AppContext } from '../../../../context/AppContext'
 import toast from 'react-hot-toast'
 import Image from 'next/image'
-import loadingSvg from '../../signup/loading.svg'
+import loadingSvg from '../../../assets/loading.svg'
 import { Tdata } from './BookPage'
 import { useRouter } from 'next/navigation'
 

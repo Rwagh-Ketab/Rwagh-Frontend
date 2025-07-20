@@ -11,7 +11,7 @@ import { Navigation } from "swiper/modules"
 import config from '../../config'
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import loading_img from '../../app/signup/loading.svg'
+import loading_img from '../../assets/loading.svg'
 import Modal, { addressT } from "@/components/Modal/modal"
 
 export interface CartItem {
