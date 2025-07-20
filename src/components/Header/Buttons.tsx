@@ -47,7 +47,7 @@ export default function Buttons_Main () {
         damping: 20,
         stiffness: 300
       }}
-      className='fixed bottom-4 left-0 right-0 z-50 flex w-full justify-center px-4'
+      className='md:hidden fixed bottom-4 left-0 right-0 z-50 flex w-full justify-center px-4'
     >
       <div className='relative w-full max-w-md'>
         <motion.div
