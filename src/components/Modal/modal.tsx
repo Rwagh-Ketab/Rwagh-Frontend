@@ -5,7 +5,7 @@ import React, { useContext, useReducer } from 'react';
 import * as yup from 'yup'
 import config from '../../config'
 import { AppContext } from '../../../context/AppContext';
-import loading_img from '../../app/signup/loading.svg'
+import loading_img from '../../assets/loading.svg'
 import Image from 'next/image';
 import toast from 'react-hot-toast';
 

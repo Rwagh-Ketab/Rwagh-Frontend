@@ -6,7 +6,7 @@ import config from '../../config'
 import { AppContext } from '../../../context/AppContext'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
-import loadingSvg from '../signup/loading.svg'
+import loadingSvg from '../../assets/loading.svg'
 import axios from 'axios'
 
 interface FormValues {
