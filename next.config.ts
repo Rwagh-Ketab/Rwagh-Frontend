@@ -3,7 +3,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['api.ketabbaan.ir'] // Configure allowed image domains
+    domains: ['api.rwagh.ir'] // Configure allowed image domains
   }
 }
 
