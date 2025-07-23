@@ -6,8 +6,8 @@ import loadingSvg from '../../../assets/loading.svg'
 import Image from 'next/image'
 import { AppContext, contextT } from '../../../context/AppContext'
 import axios, { AxiosError } from 'axios'
-import config from '../../../const/config'
 import { useRouter } from 'next/navigation'
+import BASE_URL from '../../../const/config'
 
 interface FormValues {
   first_name: string
@@ -45,7 +45,7 @@ function FormSection() {
     onSubmit: async values => {
       setLoading(true)
       try {
-        await axios.patch(`${config.BASE_URL}/account/me/`, values, {
+        await axios.patch(`${BASE_URL}/account/me/`, values, {
           // Config object
           headers: {
             Authorization: `Bearer ${access}`,
@@ -79,7 +79,7 @@ function FormSection() {
     const get = async () => {
       setLoading(true)
       try {
-        const response = await axios.get(`${config.BASE_URL}/account/me`, {
+        const response = await axios.get(`${BASE_URL}/account/me`, {
           headers: {
             Authorization: `Bearer ${access}`,
             'Content-Type': 'application/json'

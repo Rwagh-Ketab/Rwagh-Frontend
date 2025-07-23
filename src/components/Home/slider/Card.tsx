@@ -20,43 +20,12 @@ const Card: React.FC<CardProps> = ({
   province,
   sale_price
 }) => {
-  // Animation variants
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    },
-    hover: {
-      y: -5,
-      boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-      transition: {
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    }
-  }
-
-  const imageVariants = {
-    hover: {
-      scale: 1.03,
-      transition: {
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    }
-  }
 
   return (
     <motion.div
       initial="hidden"
       animate="visible"
       whileHover="hover"
-      variants={cardVariants}
       className="relative"
     >
       <Link
@@ -66,7 +35,6 @@ const Card: React.FC<CardProps> = ({
         {/* Image Container */}
         <motion.div
           className="relative w-full h-36 rounded overflow-hidden"
-          variants={imageVariants}
         >
           <Image
             src={front_image}

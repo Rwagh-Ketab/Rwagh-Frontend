@@ -1,6 +1,6 @@
 import axios from 'axios'
-import config from '../../const/config'
 import Card from './Card'
+import BASE_URL from '../../const/config'
 
 export type Root = Item[]
 
@@ -18,7 +18,7 @@ export interface Item {
 }
 
 const Page = async () => {
-  const response = await axios.get(`${config.BASE_URL}/bookcase/books`)
+  const response = await axios.get(`${BASE_URL}/bookcase/books`)
   const books: Root = response.data.results
 
   return (
