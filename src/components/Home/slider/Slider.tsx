@@ -40,7 +40,7 @@ export default function Slider({ data }: { data: Item[] }) {
               </h2>
               <Link
                 href={`/category/${item.id}`}
-                className='light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 text-[#02b1b1] dark:text-[#02c0c0] transition-all duration-200'
+                className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
               >
                 مشاهده‌همه {'>'}
               </Link>
