@@ -5,8 +5,8 @@ import axios from 'axios'
 import Link from 'next/link'
 import { useContext, useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import config from '../../../config'
-import { AppContext } from '../../../../context/AppContext'
+import { AppContext } from '../../../context/AppContext'
+import BASE_URL from '@/const/config'
 
 type post = {
   id: string
@@ -28,7 +28,7 @@ const Infinite = () => {
   const fetchPosts = async (pageNum: number) => {
     try {
       const { data } = await axios.get(
-        `${config.BASE_URL}/bookcase/books//my-books/?page=${pageNum}&page_size=10`,
+        `${BASE_URL}/bookcase/books//my-books/?page=${pageNum}&page_size=10`,
         {
           headers: {
             ...(access && { Authorization: `Bearer ${access}` })

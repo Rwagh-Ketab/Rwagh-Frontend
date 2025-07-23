@@ -1,12 +1,12 @@
 'use client'
 
 import React, { useContext, useEffect, useState } from 'react'
-import config from '../../../../config'
 import axios from 'axios'
-import { AppContext } from '../../../../../context/AppContext'
+import { AppContext } from '../../../../context/AppContext'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
+import BASE_URL from '@/const/config'
 
 interface Order {
     id: number
@@ -45,7 +45,7 @@ function Form({ id }: { id: number }) {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const res = await axios.get(`${config.BASE_URL}/payment/seller-invoices/${id}/`, {
+                const res = await axios.get(`${BASE_URL}/payment/seller-invoices/${id}/`, {
                     headers: { ...(access && { Authorization: `Bearer ${access}` }) }
                 })
                 setData(res.data)
@@ -64,7 +64,7 @@ function Form({ id }: { id: number }) {
         e.preventDefault()
         try {
             const res = await axios.post(
-                `${config.BASE_URL}/payment/invoices/${id}/action/`,
+                `${BASE_URL}/payment/invoices/${id}/action/`,
                 {
                     action: 'approve',
                     shipping_cost: shipping_cost,

@@ -61,42 +61,41 @@ const Card: React.FC<CardProps> = ({
     >
       <Link
         href={`/book/${id}`}
-        className='flex flex-col gap-1 p-3 rounded-lg h-[320px] bg-white dark:bg-gray-800 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700'
+        className='flex flex-col gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden border my-1'
       >
         {/* Image Container */}
-        <motion.div 
-          className="relative w-full h-40 rounded-md overflow-hidden"
+        <motion.div
+          className="relative w-full h-36 rounded overflow-hidden"
           variants={imageVariants}
         >
-          <Image 
-            src={front_image} 
-            alt='عکس روی کتاب' 
+          <Image
+            src={front_image}
+            alt='عکس روی کتاب'
             fill
             className='object-cover'
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          
+
           {/* Province Badge */}
-          <motion.div 
-            className="absolute top-2 right-2 bg-gray-600/90 px-2 py-1 rounded-md text-xs font-medium text-white backdrop-blur-sm"
+          <motion.div
+            className="absolute top-2 right-2 bg-gray-600/90 text-gray-300 ml-2 px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm"
             whileHover={{ scale: 1.05 }}
           >
-            {'>'} {province}
+            {province}
           </motion.div>
         </motion.div>
 
         {/* Content */}
         <div className="flex flex-col flex-1 pt-2">
           {/* Title - with line clamp for 2 lines */}
-          <h2 className='text-[15px] font-medium text-gray-800 dark:text-gray-200 line-clamp-2 leading-snug'>
+          <h2 className='text-[15px] font-medium   line-clamp-2 leading-snug'>
             {title}
           </h2>
 
           {/* Price */}
           <div className="mt-auto pt-3">
-            <h3 className='text-lg font-bold text-amber-600 dark:text-amber-400'>
+            <h3 className='text-[12px] font-bold text-amber-600'>
               {toPersianNumber(sale_price)}
-              <span className='text-sm text-gray-500 dark:text-gray-400'> تومان</span>
+              <span className='text-sm text-gray-500'> تومان</span>
             </h3>
           </div>
         </div>

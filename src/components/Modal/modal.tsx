@@ -3,8 +3,8 @@ import axios from 'axios';
 import { useFormik } from 'formik';
 import React, { useContext, useReducer } from 'react';
 import * as yup from 'yup'
-import config from '../../config'
-import { AppContext } from '../../../context/AppContext';
+import config from '../../const/config'
+import { AppContext } from '../../context/AppContext';
 import loading_img from '../../assets/loading.svg'
 import Image from 'next/image';
 import toast from 'react-hot-toast';

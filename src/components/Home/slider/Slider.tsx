@@ -14,7 +14,7 @@ interface Item {
   books: Tdata[]
 }
 
-export default function TopFooter({ data }: { data: Item[] }) {
+export default function Slider({ data }: { data: Item[] }) {
   return (
     <div className='flex flex-col gap-3'>
       {data.length === 0 ? (
@@ -40,9 +40,9 @@ export default function TopFooter({ data }: { data: Item[] }) {
               </h2>
               <Link
                 href={`/category/${item.id}`}
-                className='light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 text-[#02b1b1] dark:text-[#02c0c0] transition-all duration-200'
+                className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
               >
-                مشاهده همه {'>'}
+                مشاهده‌همه {'>'}
               </Link>
             </div>
             <div className='w-full flex items-center justify-center'>

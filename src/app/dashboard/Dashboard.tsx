@@ -1,12 +1,12 @@
 'use client'
 
 import React, { useContext, useEffect, useState } from 'react'
-import { AppContext } from '../../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import axios from 'axios'
-import config from '../../config'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import BASE_URL from '@/const/config'
 
 function Dashboard() {
   const { access } = useContext(AppContext)
@@ -21,14 +21,19 @@ function Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${config.BASE_URL}/account/me/`, {
+        const response = await axios.get(`${BASE_URL}/account/me/`, {
           headers: {
             ...(access && { Authorization: `Bearer ${access}` }),
             'Content-Type': 'application/json'
           }
         })
         setData(response.data)
-      } finally {
+      }
+      catch {
+        if (!localStorage.getItem('refresh'))
+          router.push('/login')
+      }
+      finally {
         setLoading(false)
       }
     }
@@ -60,51 +65,11 @@ function Dashboard() {
     )
   }
 
-  if (!data) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className='flex items-center justify-center min-h-screen bg-gradient-to-br from-red-50 to-pink-100 dark:from-gray-800 dark:to-gray-900'
-      >
-        <div className='max-w-md p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md text-center'>
-          <div className='text-red-500 dark:text-red-400 mb-4'>
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              className='h-16 w-16 mx-auto'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke='currentColor'
-            >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-              />
-            </svg>
-          </div>
-          <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
-            خطا! مشکلی پیش آمده است
-          </h2>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => router.push('/signup')}
-            className='px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-800 transition-colors'
-          >
-            رفتن به صفحه ثبت نام
-          </motion.button>
-        </div>
-      </motion.div>
-    )
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className='min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 p-4 md:p-8'
+      className='min-h-screen pt-7 bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 p-4 md:p-8'
     >
       <div className='max-w-7xl mx-auto'>
         <div className='flex justify-between items-center mb-8'>

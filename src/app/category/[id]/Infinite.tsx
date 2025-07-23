@@ -5,7 +5,7 @@ import axios from 'axios'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import config from '../../../config'
+import BASE_URL from '@/const/config'
 
 type post = {
   id: string
@@ -25,7 +25,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
   const fetchPosts = async (pageNum: number) => {
     try {
       const { data } = await axios.get(
-        `${config.BASE_URL}/bookcase/books/?category=${categoryNumber}&page=${pageNum}&page_size=10`
+        `${BASE_URL}/bookcase/books/?category=${categoryNumber}&page=${pageNum}&page_size=10`
       )
 
       setPosts(prevPosts => [...prevPosts, ...data.results])

@@ -2,13 +2,13 @@
 import axios from 'axios'
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef, useContext } from 'react'
-import config from '../../../config'
-import { AppContext } from '../../../../context/AppContext'
+import { AppContext } from '../../../context/AppContext'
 import toast from 'react-hot-toast'
 import Image from 'next/image'
 import loadingSvg from '../../../assets/loading.svg'
 import { Tdata } from './BookPage'
 import { useRouter } from 'next/navigation'
+import BASE_URL from '@/const/config'
 
 export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tdata, setData: React.Dispatch<React.SetStateAction<Tdata | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
@@ -28,7 +28,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
 
   const delete_cart = async () => {
     try {
-      await axios.post(`${config.BASE_URL}/cart/remove/`, {
+      await axios.post(`${BASE_URL}/cart/remove/`, {
         book_id
       }, {
         headers: {
@@ -46,7 +46,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
   }
 
   const add_cart = async () => {
-    await axios.post(`${config.BASE_URL}/cart/add/`,
+    await axios.post(`${BASE_URL}/cart/add/`,
       { book_id },
       {
         headers: {
@@ -65,7 +65,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
   }
 
   const delete_by_force = async () => {
-    await axios.delete(`${config.BASE_URL}/bookcase/my-books/${book_id}?force=true`,
+    await axios.delete(`${BASE_URL}/bookcase/my-books/${book_id}?force=true`,
       {
         headers: {
           'Content-Type': 'application/json',
@@ -78,7 +78,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
     })
   }
   const delete_book = async () => {
-    await axios.delete(`${config.BASE_URL}/bookcase/my-books/${book_id}/`,
+    await axios.delete(`${BASE_URL}/bookcase/my-books/${book_id}/`,
       {
         headers: {
           'Content-Type': 'application/json',

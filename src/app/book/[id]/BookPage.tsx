@@ -3,13 +3,13 @@
 
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
-import config from '../../../config'
 import Swiper from './Swiper'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import Properties from './Properties'
 import Nav from './Nav'
 import TopFooter from '../../../components/Home/slider/Slider'
-import { AppContext } from '../../../../context/AppContext'
+import { AppContext } from '../../../context/AppContext'
+import BASE_URL from '@/const/config'
 
 export type Tdata = {
   id: number
@@ -47,13 +47,13 @@ export default function BookPage({ id }: { id: number }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const { data } = await axios.get(`${config.BASE_URL}/bookcase/books/${id}`, {
+        const { data } = await axios.get(`${BASE_URL}/bookcase/books/${id}`, {
           headers: {
             ...(access && { Authorization: `Bearer ${access}` })
           }
         })
 
-        const topFooterResponse = await axios.get(`${config.BASE_URL}/bookcase/featured-categories/`)
+        const topFooterResponse = await axios.get(`${BASE_URL}/bookcase/featured-categories/`)
 
         setData(data)
         setTopFooterData(topFooterResponse.data)
