@@ -1,5 +1,5 @@
 import axios from 'axios'
-import config from '../../config'
+import config from '../../const/config'
 import Card from './Card'
 
 export type Root = Item[]

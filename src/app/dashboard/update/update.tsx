@@ -4,9 +4,9 @@ import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import loadingSvg from '../../../assets/loading.svg'
 import Image from 'next/image'
-import { AppContext, contextT } from '../../../../context/AppContext'
+import { AppContext, contextT } from '../../../context/AppContext'
 import axios, { AxiosError } from 'axios'
-import config from '../../../config'
+import config from '../../../const/config'
 import { useRouter } from 'next/navigation'
 
 interface FormValues {

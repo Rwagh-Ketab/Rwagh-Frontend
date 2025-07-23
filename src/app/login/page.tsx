@@ -2,12 +2,12 @@
 import React, { useContext, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import config from '../../config'
-import { AppContext } from '../../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import loadingSvg from '../../assets/loading.svg'
 import axios from 'axios'
+import BASE_URL from '../../const/config'
 
 interface FormValues {
   phone_number: string
@@ -41,7 +41,7 @@ function FormSection() {
 
       try {
         const response = await axios.post(
-          `${config.BASE_URL}/auth/login/`,
+          `${BASE_URL}/auth/login/`,
           values,
           {
             headers: {
@@ -49,7 +49,6 @@ function FormSection() {
             }
           }
         )
-
         setAccess(response.data.access)
         localStorage.setItem('refresh', response.data.refresh)
 

@@ -6,10 +6,10 @@ import * as Yup from 'yup'
 import { useRouter } from 'next/navigation'
 import loadingSvg from '../../assets/loading.svg'
 import Image from 'next/image'
-import { AppContext, contextT } from '../../../context/AppContext'
+import { AppContext, contextT } from '../../context/AppContext'
 import Link from 'next/link'
 import axios, { AxiosError } from 'axios'
-import config from '../../config'
+import BASE_URL from '@/const/config'
 
 interface FormValues {
   first_name: string
@@ -53,12 +53,12 @@ function FormSection() {
     onSubmit: async values => {
       setLoading(true)
       try {
-        const urlSignUp = `${config.BASE_URL}/auth/signup/`
+        const urlSignUp = `${BASE_URL}/auth/signup/`
 
         await axios.post(urlSignUp, values)
 
         // اگر ثبت‌نام موفق نبود (مثلاً status 400)، می‌ره به catch
-        const urlLogin = `${config.BASE_URL}/auth/login/`
+        const urlLogin = `${BASE_URL}/auth/login/`
         const loginRes = await axios.post(urlLogin, {
           phone_number: values.phone_number,
           password: values.password
