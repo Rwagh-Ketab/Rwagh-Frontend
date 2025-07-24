@@ -5,7 +5,6 @@ import MainLayout from '../context/MainLayout';
 import Header from '../components/layout/Header/Header';
 import Footer from '../components/layout/Footer/Footer';
 import { ThemeProvider } from 'next-themes';
-import Categories from '@/components/Home/Categories';
 
 export const metadata: Metadata = {
   title: 'Rwagh',
@@ -24,7 +23,6 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <MainLayout>
             <Header />
-            <Categories />
             {children}
             <Footer />
           </MainLayout>
