@@ -116,25 +116,26 @@ const Update = ({ id }: { id: string }) => {
             setLoading(true)
 
             const post = async () => {
-                try {
-                    await axios.patch(`${BASE_URL}/bookcase/books/${id}/`, formData, {
-                        headers: {
-                            Authorization: `Bearer ${access}`
-                        }
-                    }).then((res) => {
-                        console.log('success update');
-                        console.log(res);
-                    })
+                await axios.patch(`${BASE_URL}/bookcase/books/${id}/`, formData, {
+                    headers: {
+                        Authorization: `Bearer ${access}`
+                    }
+                }).then((res) => {
+                    console.log('success update');
+                    console.log(res);
                     toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
                         duration: 5000,
                         style: {
                             fontSize: '12px'
                         }
                     })
-
-                    router.push('/')
-                } catch (error) {
+                }).catch((error) => {
                     console.log(error);
+
+                    if (error.status === 403) {
+                        toast.error(error.response.data.detail)
+                        router.push('/')
+                    }
 
                     const axiosError = error as AxiosError<Record<string, string[]>>
                     const errors_value = axiosError.response?.data
@@ -148,13 +149,11 @@ const Update = ({ id }: { id: string }) => {
                             }
                         }
                     }
-
                     setError(allErrors)
-                } finally {
-                    console.log('finish');
-
+                }).finally(() => {
                     setLoading(false)
-                }
+                    router.push('/')
+                })
             }
             post()
         }

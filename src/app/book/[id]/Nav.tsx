@@ -65,7 +65,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
   }
 
   const delete_by_force = async () => {
-    await axios.delete(`${BASE_URL}/bookcase/my-books/${book_id}?force=true`,
+    await axios.delete(`${BASE_URL}/bookcase/books/${book_id}?force=true`,
       {
         headers: {
           'Content-Type': 'application/json',
@@ -78,7 +78,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
     })
   }
   const delete_book = async () => {
-    await axios.delete(`${BASE_URL}/bookcase/my-books/${book_id}/`,
+    await axios.delete(`${BASE_URL}/bookcase/books/${book_id}/`,
       {
         headers: {
           'Content-Type': 'application/json',
@@ -89,31 +89,36 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       toast.success('با موفقیت حذف شد')
       router.replace('/')
     }).catch((err) => {
+      console.log(err);
 
       if (err.response.data) {
-        toast((t) => (
-          <div className="bg-white p-4 rounded-lg max-w-sm w-full mx-auto">
-            <h2 className="mb-4 text-gray-800 font-semibold text-center">
-              این کتاب درون لیست خرید چند نفر است، آیا مایلید آن را حذف کنید؟
-            </h2>
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={() => { if (!loading) delete_by_force() }}
-                className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
-              >
-                ادامه
-              </button>
-              <button
-                onClick={() => {
-                  if (!loading) toast.dismiss(t.id)
-                }}
-                className={`${loading ? 'opacity-20' : ''}px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 rounded-lg font-semibold transition duration-300`}
-              >
-                انصراف
-              </button>
+        if (err.response.data.detail == 'کتابی که فاکتور شده را نمیتوان حذف کنید') {
+          toast.error(err.response.data.detail)
+        }
+        else
+          toast((t) => (
+            <div className="bg-white p-4 rounded-lg max-w-sm w-full mx-auto">
+              <h2 className="mb-4 text-gray-800 font-semibold text-center">
+                این کتاب درون لیست خرید چند نفر است، آیا مایلید آن را حذف کنید؟
+              </h2>
+              <div className="flex justify-center gap-4">
+                <button
+                  onClick={() => { if (!loading) delete_by_force() }}
+                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
+                >
+                  ادامه
+                </button>
+                <button
+                  onClick={() => {
+                    if (!loading) toast.dismiss(t.id)
+                  }}
+                  className={`${loading ? 'opacity-20' : ''}px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 rounded-lg font-semibold transition duration-300`}
+                >
+                  انصراف
+                </button>
+              </div>
             </div>
-          </div>
-        ), { position: 'bottom-center' });
+          ), { position: 'bottom-center' });
       }
     })
 

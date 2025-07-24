@@ -55,6 +55,8 @@ export default function BookPage({ id }: { id: number }) {
 
         const topFooterResponse = await axios.get(`${BASE_URL}/bookcase/featured-categories/`)
 
+        console.log(data);
+
         setData(data)
         setTopFooterData(topFooterResponse.data)
       } catch {
