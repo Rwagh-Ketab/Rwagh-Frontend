@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import toPersianDigits from '@/toPersionDigit'
+import toEnglishDigits from '@/toEnglishDigit'
 
 interface FormValues {
   first_name: string
@@ -92,7 +93,7 @@ function FormSection() {
 
   return (
     <div className='flex items-center justify-center bg-white dark:bg-black px-4 border-t-2'>
-      <Card className='w-full max-w-md border-none bg-white dark:bg-gray-950'>
+      <Card className='w-full max-w-md border-none bg-white dark:bg-black'>
         {/* <CardHeader>
           <CardTitle className='text-2xl font-bold text-black dark:text-white'>
             ثبت‌نام در رواق
@@ -143,13 +144,15 @@ function FormSection() {
                 <Input
                   id='phone_number'
                   placeholder='شماره تلفن'
-                  value={toPersianDigits(formik.values.phone_number)}
+                  value={toPersianDigits(formik.values.phone_number)}  // نمایش به فارسی
                   onChange={(e) => {
-                    formik.setFieldValue('phone_number', e.target.value)
+                    const englishValue = toEnglishDigits(e.target.value)
+                    formik.setFieldValue('phone_number', englishValue)
                   }}
                   onBlur={formik.handleBlur}
                   className={`rtl:text-xl ${formik.touched.phone_number && formik.errors.phone_number ? 'border-red-500' : ''}`}
                 />
+
 
                 {formik.touched.phone_number && formik.errors.phone_number && (
                   <p className='text-red-500 text-sm'>{formik.errors.phone_number}</p>

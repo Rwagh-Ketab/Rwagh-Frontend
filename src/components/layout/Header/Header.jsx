@@ -91,7 +91,8 @@ export default function Header() {
               variant="ghost"
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="hidden md:flex h-10 w-10 text-[#00A693]"
+              // responsive : md:flex
+              className="hidden md:hidden h-10 w-10 text-[#00A693]"
             >
               <Moon className="dark:hidden" />
               <Sun className="hidden dark:inline-block" />
@@ -101,7 +102,8 @@ export default function Header() {
           {/* Search Box */}
           <Input
             placeholder="جستجوی کتاب"
-            className="hidden md:block w-1/3 rounded-md"
+            // responsive : md:block
+            className="hidden md:hidden w-1/3 rounded-md"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 console.log(e.currentTarget.value);
@@ -109,8 +111,8 @@ export default function Header() {
             }}
           />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          {/* // responsive : md:flex */}
+          <nav className="hidden md:hidden items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -125,10 +127,11 @@ export default function Header() {
 
           {/* Buttons */}
           <div className="flex items-center gap-3">
-            {/* Mobile Menu */}
+            {/*  */}
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                {/* responsive : md:hidden */}
+                <Button variant="ghost" size="icon" className="">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-[#00A693]"
@@ -136,7 +139,12 @@ export default function Header() {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
                   </svg>
                 </Button>
               </SheetTrigger>
@@ -147,7 +155,9 @@ export default function Header() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                      onClick={() =>
+                        setTheme(theme === "dark" ? "light" : "dark")
+                      }
                     >
                       <Moon className="dark:hidden" />
                       <Sun className="hidden dark:inline-block" />
@@ -202,7 +212,8 @@ export default function Header() {
               <Button
                 onClick={logout}
                 size="sm"
-                className="hidden md:flex bg-[#CB1D11] hover:bg-[#a8170e] text-white"
+                // responsive : md:flex
+                className="hidden md:hidden bg-[#CB1D11] hover:bg-[#a8170e] text-white"
               >
                 خروج
               </Button>
@@ -210,7 +221,8 @@ export default function Header() {
               <Button
                 disabled
                 size="sm"
-                className="hidden  md:flex opacity-50"
+                // responsive : md:flex
+                className="hidden  md:hidden opacity-50"
               >
                 ورود / ثبت‌نام
               </Button>
@@ -218,7 +230,8 @@ export default function Header() {
               <Button
                 onClick={() => router.push("/login")}
                 size="sm"
-                className="hidden  md:flex bg-[#00A693] hover:bg-[#008974] text-white"
+                // responsive : md:flex
+                className="hidden  md:hidden bg-[#00A693] hover:bg-[#008974] text-white"
               >
                 ورود / ثبت‌نام
               </Button>
