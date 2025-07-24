@@ -1,41 +1,38 @@
-name: deploy
+name: Deploy with Test and Cleanup
 
 on:
   push:
     branches: ['develop']
 
 jobs:
-  package-source-code:
+  # Job 1: Test the build process to catch errors early
+  test-build:
+    name: Test Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-      # این مرحله باید اطمینان حاصل کند که .dockerignore وجود دارد
-      - name: Check for .dockerignore
-        run: ls -la
-
-      - name: Upload source code artifact
-        uses: actions/upload-artifact@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
         with:
-          name: source-files
-          path: .
+          node-version: '18'
 
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run build test
+        run: npm run build
+
+  # Job 2: Deploy to server only if the test job succeeds
   deploy:
-    needs: package-source-code
+    name: Deploy to Server
+    needs: test-build # This job runs only if test-build succeeds
     runs-on: ubuntu-latest
     environment: deploy
     steps:
-      - name: Download source code artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: source-files
-
-      # ✅ مرحله دیباگ: محتویات دانلود شده را لیست کن
-      - name: List downloaded files for debugging
-        run: |
-          echo "Listing files in the current directory:"
-          ls -la
-          # اگر اینجا پوشه node_modules را دیدید، یعنی مشکل از مراحل قبل است
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Add SSH host key to known_hosts
         run: |
@@ -55,7 +52,7 @@ jobs:
         run: |
           rsync -avz --delete -e "ssh -p 9011" ./* $SSH_USER@$SSH_HOST:/srv/projects/Rwagh-Frontend/
 
-      - name: Connect via SSH and deploy
+      - name: Connect via SSH, deploy, and cleanup
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -66,7 +63,6 @@ jobs:
           ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
             cd /srv/projects/Rwagh-Frontend
 
-            # ✅ قدم کلیدی: پاک کردن پوشه قدیمی قبل از بیلد
             echo "Cleaning up old node_modules directory..."
             rm -rf node_modules
             
@@ -76,8 +72,10 @@ jobs:
             echo "Restarting container..."
             docker stop $CONTAINER_NAME || true
             docker rm $CONTAINER_NAME || true
-
             docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
+            
+            echo "Cleaning up old/dangling Docker images..."
+            docker image prune -f
             
             echo "Deployment finished successfully!"
           EOF

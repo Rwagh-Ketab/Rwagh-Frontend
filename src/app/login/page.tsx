@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Eye, EyeOff } from 'lucide-react'
 import toPersianDigits from '@/toPersionDigit'
+import toEnglishDigits from '@/toEnglishDigit'
 
 interface FormValues {
   phone_number: string
@@ -46,6 +47,9 @@ function FormSection() {
       setLoading(true)
       setError(false)
 
+      console.log(values);
+      
+
       try {
         const response = await axios.post(`${BASE_URL}/auth/login/`, values, {
           headers: { 'Content-Type': 'application/json' }
@@ -54,8 +58,9 @@ function FormSection() {
         setAccess(response.data.access)
         localStorage.setItem('refresh', response.data.refresh)
         router.push('/')
-      } catch {
+      } catch (error){
         setError(true)
+        console.log(error);
       } finally {
         setLoading(false)
       }
@@ -84,7 +89,10 @@ function FormSection() {
                   type='text'
                   placeholder='شماره موبایل'
                   className={`rtl:text-xl ${formik.touched.phone_number && formik.errors.phone_number ? 'border-red-500' : ''}`}
-                  onChange={formik.handleChange}
+                  onChange={(e) => {
+                    const englishValue = toEnglishDigits(e.target.value)
+                    formik.setFieldValue('phone_number', englishValue)
+                  }}
                   onBlur={formik.handleBlur}
                   value={toPersianDigits(formik.values.phone_number)}
                 />
