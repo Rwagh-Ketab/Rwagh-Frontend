@@ -19,21 +19,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build
+      - name: Build project
         run: npm run build
 
-      - name: Archive build output (safe)
+      - name: Package build files
         run: |
-          tar -czf build.tar.gz \
-            $( [ -d .next ] && echo ".next" ) \
-            $( [ -d public ] && echo "public" ) \
-            $( [ -f package.json ] && echo "package.json" ) \
-            $( [ -f next.config.js ] && echo "next.config.js" )
+          tar -czf build.tar.gz .next public package.json next.config.js
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
-          name: build
+          name: build-artifact
           path: build.tar.gz
 
   deploy:
@@ -43,52 +39,48 @@ jobs:
 
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v3
         with:
-          name: build
-          path: .
+          name: build-artifact
 
-      - name: Add SSH host key to known_hosts
+      - name: Add SSH host to known_hosts
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -p 9011 ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
-          chmod 644 ~/.ssh/known_hosts
 
-      - name: Setup SSH agent and add key
+      - name: Setup SSH agent
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
-      - name: Upload build to server
-        env:
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
+      - name: Copy build files to server
         run: |
-          scp -P 9011 build.tar.gz $SSH_USER@$SSH_HOST:/tmp/build.tar.gz
+          scp -P 9011 build.tar.gz ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/build.tar.gz
 
       - name: Deploy on server
-        env:
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          PROJECT_DIR: /srv/projects/Rwagh-Frontend
-          APP_NAME: rwagh
-          CONTAINER_NAME: rwagh-frontend
-          PORT: 3000
         run: |
-          ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
+          ssh -p 9011 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
             set -e
-            mkdir -p \$PROJECT_DIR
-            cd \$PROJECT_DIR
 
-            # Clean old build
+            # Variables
+            PROJECT_DIR=/srv/projects/Rwagh-Frontend
+            APP_NAME=rwagh
+            CONTAINER_NAME=rwagh-frontend
+            PORT=3000
+
+            # Prepare
+            mkdir -p $PROJECT_DIR
+            cd $PROJECT_DIR
+
+            # Clean previous files
             rm -rf .next public package.json next.config.js
 
             # Extract new build
-            tar -xzf /tmp/build.tar.gz -C \$PROJECT_DIR
+            tar -xzf /tmp/build.tar.gz -C $PROJECT_DIR
 
-            # Build and restart Docker container
-            docker build -t \$APP_NAME .
-            docker stop \$CONTAINER_NAME || true
-            docker rm \$CONTAINER_NAME || true
-            docker run -d --name \$CONTAINER_NAME -p \$PORT:\$PORT \$APP_NAME
+            # Rebuild and restart container
+            docker build -t $APP_NAME .
+            docker stop $CONTAINER_NAME || true
+            docker rm $CONTAINER_NAME || true
+            docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
           EOF
