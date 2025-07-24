@@ -63,7 +63,7 @@ jobs:
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
-          APP_NAME: rwagh
+          APP_NAME: rwagh-frontend
           CONTAINER_NAME: rwagh-frontend
           PORT: 3000
         run: |
