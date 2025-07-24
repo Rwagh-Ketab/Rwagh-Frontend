@@ -51,6 +51,7 @@ jobs:
           PORT: 3000
         run: |
           ssh -vvv -p 9011 $SSH_USER@$SSH_HOST << EOF
+            cd /srv/projects/Rwagh-Frontend
             git pull --rebase
 
             docker build -t $APP_NAME .
