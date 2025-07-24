@@ -1,19 +1,11 @@
 'use client'
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef } from 'react'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import {
-  faHouse,
-  faCartShopping,
-  faUser,
-  faMagnifyingGlass,
-  faArrowAltCircleDown
-} from '@fortawesome/free-solid-svg-icons'
 import Link from 'next/link'
+import { House, Search, ShoppingCart, User } from 'lucide-react'
 
 export default function Buttons_Main() {
   const [hidden, setHidden] = useState(false)
-  const [activeTab, setActiveTab] = useState('home')
   const { scrollY } = useScroll()
   const lastYRef = useRef(0)
 
@@ -26,10 +18,10 @@ export default function Buttons_Main() {
   })
 
   const tabs = [
-    { id: 'home', icon: faHouse, href: '/' },
-    { id: 'search', icon: faMagnifyingGlass, href: '/search' },
-    { id: 'cart', icon: faCartShopping, href: '/cart' },
-    { id: 'profile', icon: faUser, href: '/dashboard' }
+    { id: 'home', com: <House />, href: '/' },
+    { id: 'search', com: <Search />, href: '/search' },
+    { id: 'cart', com: <ShoppingCart />, href: '/cart' },
+    { id: 'profile', com: <User />, href: '/dashboard' }
   ]
 
   return (
@@ -57,27 +49,9 @@ export default function Buttons_Main() {
             <Link
               href={tab.href}
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
               className='relative flex flex-col items-center'
             >
-              <FontAwesomeIcon
-                icon={tab.icon ? tab.icon : faArrowAltCircleDown}
-                className={`text-xl ${activeTab === tab.id
-                  ? 'dark:text-gray-200'
-                  : 'text-gray-400'
-                  }`}
-              />
-              {activeTab === tab.id && (
-                <motion.div
-                  layoutId='activeTab'
-                  className='absolute -bottom-1 w-1 h-1'
-                  transition={{
-                    type: 'spring',
-                    stiffness: 500,
-                    damping: 30
-                  }}
-                />
-              )}
+              {tab.com}
             </Link>
           ))}
         </motion.div>
