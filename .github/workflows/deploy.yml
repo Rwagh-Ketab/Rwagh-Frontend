@@ -5,11 +5,14 @@ on:
     branches: ['develop']
 
 jobs:
-  # این جاب فقط کد رو آماده و به عنوان آرتیفکت آپلود می‌کنه
   package-source-code:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # این مرحله باید اطمینان حاصل کند که .dockerignore وجود دارد
+      - name: Check for .dockerignore
+        run: ls -la
 
       - name: Upload source code artifact
         uses: actions/upload-artifact@v4
@@ -18,16 +21,21 @@ jobs:
           path: .
 
   deploy:
-    # این جاب به جاب بالا وابسته است
     needs: package-source-code
     runs-on: ubuntu-latest
     environment: deploy
     steps:
-      # سورس کد رو از آرتیفکت دانلود می‌کنه
       - name: Download source code artifact
         uses: actions/download-artifact@v4
         with:
           name: source-files
+
+      # ✅ مرحله دیباگ: محتویات دانلود شده را لیست کن
+      - name: List downloaded files for debugging
+        run: |
+          echo "Listing files in the current directory:"
+          ls -la
+          # اگر اینجا پوشه node_modules را دیدید، یعنی مشکل از مراحل قبل است
 
       - name: Add SSH host key to known_hosts
         run: |
@@ -45,7 +53,6 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
         run: |
-          # سورس کد (بدون node_modules) به سرور کپی میشه
           rsync -avz --delete -e "ssh -p 9011" ./* $SSH_USER@$SSH_HOST:/srv/projects/Rwagh-Frontend/
 
       - name: Connect via SSH and deploy
@@ -59,10 +66,11 @@ jobs:
           ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
             cd /srv/projects/Rwagh-Frontend
 
-            # داکر با استفاده از Dockerfile جدید، خودش بیلد رو انجام میده
             docker build -t $APP_NAME .
             
+            # حتما از || true استفاده کنید تا در صورت نبود کانتینر، ارور ندهد
             docker stop $CONTAINER_NAME || true
             docker rm $CONTAINER_NAME || true
+
             docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
           EOF
