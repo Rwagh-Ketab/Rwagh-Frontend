@@ -7,7 +7,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
@@ -22,26 +21,23 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Prepare build archive
-        run: tar -czf build.tar.gz .next package.json
-
-      - name: Upload build archive
+      # 1. فایل‌های بیلد شده رو به عنوان یک آرتیفکت ذخیره کن
+      - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: build-archive
-          path: build.tar.gz
+          name: build-files
+          path: . # یا مسیر پوشه بیلد مثل ./dist یا ./build
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment: deploy
-
     steps:
-      - name: Download build archive
+      # 2. آرتیفکت ساخته شده در مرحله build رو دانلود کن
+      - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: build-archive
-          path: .
+          name: build-files
 
       - name: Add SSH host key to known_hosts
         run: |
@@ -54,35 +50,28 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
-      - name: Copy build archive to server
-        run: scp -P 9011 build.tar.gz ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/build.tar.gz
-
-      - name: Connect via SSH and deploy
+      # 3. فایل‌های دانلود شده رو با rsync به سرور منتقل کن
+      - name: Copy files to server
         env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          rsync -avz -e "ssh -p 9011" ./* $SSH_USER@$SSH_HOST:/srv/projects/Rwagh-Frontend/
+
+      # 4. فقط دستورات داکر رو روی سرور اجرا کن
+      - name: Connect via SSH and run docker commands
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
           APP_NAME: rwagh
           CONTAINER_NAME: rwagh-frontend
           PORT: 3000
         run: |
-          ssh -p 9011 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
-            export APP_NAME=$APP_NAME
-            export CONTAINER_NAME=$CONTAINER_NAME
-            export PORT=$PORT
-
+          ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
             cd /srv/projects/Rwagh-Frontend
 
-            # Extract build files
-            tar -xzf /tmp/build.tar.gz -C .
-
-            # Stop and remove existing container if running
-            docker stop \$CONTAINER_NAME || true
-            docker rm \$CONTAINER_NAME || true
-
-            # Build new Docker image
-            docker build -t \$APP_NAME .
-
-            # Run new container
-            docker run -d --name \$CONTAINER_NAME -p \$PORT:\$PORT \$APP_NAME
-
-            # Clean up
-            rm /tmp/build.tar.gz
+            docker build -t $APP_NAME .
+            docker stop $CONTAINER_NAME || true
+            docker rm $CONTAINER_NAME || true
+            docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
           EOF
