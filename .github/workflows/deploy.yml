@@ -19,15 +19,16 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build project
+      - name: Build
         run: npm run build
 
-      - name: Package build files
-        run: |
-          tar -czf build.tar.gz .next public package.json next.config.js
+      - name: Pack build artifacts
+        run: tar -czf build.tar.gz .next package.json
+        # اگر پوشه public داری اینجا اضافه کن مثل:
+        # run: tar -czf build.tar.gz .next public package.json
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: build-artifact
           path: build.tar.gz
@@ -39,48 +40,46 @@ jobs:
 
     steps:
       - name: Download build artifact
-        uses: actions/download-artifact@v3
+        uses: actions/download-artifact@v4
         with:
           name: build-artifact
 
-      - name: Add SSH host to known_hosts
+      - name: Add SSH host key to known_hosts
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -p 9011 ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
 
-      - name: Setup SSH agent
+      - name: Setup SSH agent and add key
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
-      - name: Copy build files to server
+      - name: Copy build archive to server
         run: |
           scp -P 9011 build.tar.gz ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/build.tar.gz
 
-      - name: Deploy on server
+      - name: Connect via SSH and deploy
+        env:
+          APP_NAME: rwagh
+          CONTAINER_NAME: rwagh-frontend
+          PORT: 3000
         run: |
           ssh -p 9011 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
-            set -e
+            cd /srv/projects/Rwagh-Frontend
 
-            # Variables
-            PROJECT_DIR=/srv/projects/Rwagh-Frontend
-            APP_NAME=rwagh
-            CONTAINER_NAME=rwagh-frontend
-            PORT=3000
+            # حذف فایل قبلی و اکسترکت فایل جدید
+            rm -rf .next package.json
+            tar -xzf /tmp/build.tar.gz -C .
 
-            # Prepare
-            mkdir -p $PROJECT_DIR
-            cd $PROJECT_DIR
-
-            # Clean previous files
-            rm -rf .next public package.json next.config.js
-
-            # Extract new build
-            tar -xzf /tmp/build.tar.gz -C $PROJECT_DIR
-
-            # Rebuild and restart container
-            docker build -t $APP_NAME .
+            # ساخت ایمیج جدید از Dockerfile در مسیر فعلی
             docker stop $CONTAINER_NAME || true
             docker rm $CONTAINER_NAME || true
+            docker build -t $APP_NAME .
+
+            # اجرای کانتینر جدید روی پورت مشخص
             docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
+
+            # حذف فایل آرشیو بعد از اجرای موفق (اختیاری)
+            rm /tmp/build.tar.gz
           EOF
