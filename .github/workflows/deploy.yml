@@ -66,11 +66,18 @@ jobs:
           ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
             cd /srv/projects/Rwagh-Frontend
 
+            # ✅ قدم کلیدی: پاک کردن پوشه قدیمی قبل از بیلد
+            echo "Cleaning up old node_modules directory..."
+            rm -rf node_modules
+            
+            echo "Starting Docker build..."
             docker build -t $APP_NAME .
             
-            # حتما از || true استفاده کنید تا در صورت نبود کانتینر، ارور ندهد
+            echo "Restarting container..."
             docker stop $CONTAINER_NAME || true
             docker rm $CONTAINER_NAME || true
 
             docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
+            
+            echo "Deployment finished successfully!"
           EOF
