@@ -22,15 +22,13 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Pack build artifacts
+      - name: Prepare build archive
         run: tar -czf build.tar.gz .next package.json
-        # اگر پوشه public داری اینجا اضافه کن مثل:
-        # run: tar -czf build.tar.gz .next public package.json
 
-      - name: Upload build artifact
+      - name: Upload build archive
         uses: actions/upload-artifact@v4
         with:
-          name: build-artifact
+          name: build-archive
           path: build.tar.gz
 
   deploy:
@@ -39,10 +37,11 @@ jobs:
     environment: deploy
 
     steps:
-      - name: Download build artifact
+      - name: Download build archive
         uses: actions/download-artifact@v4
         with:
-          name: build-artifact
+          name: build-archive
+          path: .
 
       - name: Add SSH host key to known_hosts
         run: |
@@ -56,8 +55,7 @@ jobs:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
       - name: Copy build archive to server
-        run: |
-          scp -P 9011 build.tar.gz ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/build.tar.gz
+        run: scp -P 9011 build.tar.gz ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/tmp/build.tar.gz
 
       - name: Connect via SSH and deploy
         env:
@@ -65,21 +63,26 @@ jobs:
           CONTAINER_NAME: rwagh-frontend
           PORT: 3000
         run: |
-          ssh -p 9011 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'EOF'
+          ssh -p 9011 ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << EOF
+            export APP_NAME=$APP_NAME
+            export CONTAINER_NAME=$CONTAINER_NAME
+            export PORT=$PORT
+
             cd /srv/projects/Rwagh-Frontend
 
-            # حذف فایل قبلی و اکسترکت فایل جدید
-            rm -rf .next package.json
+            # Extract build files
             tar -xzf /tmp/build.tar.gz -C .
 
-            # ساخت ایمیج جدید از Dockerfile در مسیر فعلی
-            docker stop $CONTAINER_NAME || true
-            docker rm $CONTAINER_NAME || true
-            docker build -t $APP_NAME .
+            # Stop and remove existing container if running
+            docker stop \$CONTAINER_NAME || true
+            docker rm \$CONTAINER_NAME || true
 
-            # اجرای کانتینر جدید روی پورت مشخص
-            docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
+            # Build new Docker image
+            docker build -t \$APP_NAME .
 
-            # حذف فایل آرشیو بعد از اجرای موفق (اختیاری)
+            # Run new container
+            docker run -d --name \$CONTAINER_NAME -p \$PORT:\$PORT \$APP_NAME
+
+            # Clean up
             rm /tmp/build.tar.gz
           EOF
