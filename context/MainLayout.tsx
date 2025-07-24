@@ -1,6 +1,6 @@
 'use client'
-import Footer from '@/components/Footer/Footer'
-import Header from '@/components/Header/Header'
+import Header from '../components/layout/Header/Header';
+import Footer from '../components/layout/Footer/Footer';
 import React, { useState } from 'react'
 import { AppContext } from './AppContext'
 
