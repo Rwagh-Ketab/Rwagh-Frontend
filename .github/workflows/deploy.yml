@@ -22,14 +22,26 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Archive build folder
+        run: tar czf build.tar.gz .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifact
+          path: build.tar.gz
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment: deploy
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifact
+          path: ./deploy-artifact
 
       - name: Add SSH host key to known_hosts
         run: |
@@ -42,6 +54,13 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
+      - name: Copy build to server
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          scp -P 9011 ./deploy-artifact/build.tar.gz $SSH_USER@$SSH_HOST:/tmp/build.tar.gz
+
       - name: Connect via SSH and deploy
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -50,13 +69,15 @@ jobs:
           CONTAINER_NAME: rwagh-frontend
           PORT: 3000
         run: |
-          ssh -vvv -p 9011 $SSH_USER@$SSH_HOST << EOF
+          ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
+            set -e
             cd /srv/projects/Rwagh-Frontend
-            git pull --rebase
+            rm -rf *
+            tar xzf /tmp/build.tar.gz -C .
+            rm /tmp/build.tar.gz
 
             docker build -t $APP_NAME .
             docker stop $CONTAINER_NAME || true
             docker rm $CONTAINER_NAME || true
-
             docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
           EOF
