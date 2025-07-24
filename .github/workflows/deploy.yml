@@ -22,8 +22,13 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Archive build output
-        run: tar -czf build.tar.gz .next public package.json next.config.js
+      - name: Archive build output (safe)
+        run: |
+          tar -czf build.tar.gz \
+            $( [ -d .next ] && echo ".next" ) \
+            $( [ -d public ] && echo "public" ) \
+            $( [ -f package.json ] && echo "package.json" ) \
+            $( [ -f next.config.js ] && echo "next.config.js" )
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -54,23 +59,36 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.SSH_KEY }}
 
-      - name: Deploy over SSH
+      - name: Upload build to server
         env:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_HOST: ${{ secrets.SSH_HOST }}
-          APP_PATH: /srv/projects/Rwagh-Frontend
+        run: |
+          scp -P 9011 build.tar.gz $SSH_USER@$SSH_HOST:/tmp/build.tar.gz
+
+      - name: Deploy on server
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          PROJECT_DIR: /srv/projects/Rwagh-Frontend
+          APP_NAME: rwagh
           CONTAINER_NAME: rwagh-frontend
           PORT: 3000
         run: |
-          scp -P 9011 build.tar.gz $SSH_USER@$SSH_HOST:$APP_PATH/build.tar.gz
-          ssh -p 9011 $SSH_USER@$SSH_HOST << 'EOF'
-            cd /srv/projects/Rwagh-Frontend
-            tar -xzf build.tar.gz
-            rm -f build.tar.gz
+          ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
+            set -e
+            mkdir -p \$PROJECT_DIR
+            cd \$PROJECT_DIR
 
-            docker stop rwagh-frontend || true
-            docker rm rwagh-frontend || true
+            # Clean old build
+            rm -rf .next public package.json next.config.js
 
-            docker build -t rwagh .
-            docker run -d --name rwagh-frontend -p 3000:3000 rwagh
+            # Extract new build
+            tar -xzf /tmp/build.tar.gz -C \$PROJECT_DIR
+
+            # Build and restart Docker container
+            docker build -t \$APP_NAME .
+            docker stop \$CONTAINER_NAME || true
+            docker rm \$CONTAINER_NAME || true
+            docker run -d --name \$CONTAINER_NAME -p \$PORT:\$PORT \$APP_NAME
           EOF
