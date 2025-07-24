@@ -82,8 +82,8 @@ export default function Header() {
   ];
 
   return (
-    <>
-      <header className="sticky px-3 top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="">
+      <header className=" px-3 top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex gap-3 justify-center items-center">
             <Link href="/" className="order-2">
@@ -254,6 +254,6 @@ export default function Header() {
 
       <Toaster position="top-left" />
       <Buttons_Main />
-    </>
+    </div>
   );
 }
