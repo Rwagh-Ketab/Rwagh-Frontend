@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="fa" suppressHydrationWarning>
       <head />
-      <body className="max-w-[500px] mx-auto">
+      <body className="max-w-[1200px] mx-auto">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <MainLayout>
             <Header />
