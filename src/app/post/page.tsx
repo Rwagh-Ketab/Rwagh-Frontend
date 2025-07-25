@@ -61,7 +61,7 @@ const BookForm = () => {
 
   useLayoutEffect(() => {
     if (!access) router.push('/signup')
-  }, [])
+  }, [access])
 
   const formik = useFormik<BookData>({
     initialValues: {
