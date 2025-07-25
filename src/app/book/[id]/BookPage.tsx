@@ -78,35 +78,38 @@ export default function BookPage({ id }: { id: number }) {
 
   return (
     <div className='relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
-      <div className='w-full'>
-        <SwiperImage data={data} />
-      </div>
-
-      <div className='w-full p-3 flex flex-col sm:flex-row justify-between gap-4'>
-        <div className='flex flex-col'>
-          <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
-          <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
+      <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
+        <div className='md:w-[40%] w-full'>
+          <SwiperImage data={data} />
         </div>
-        <button className='text-[#52CC6D] dark:text-green-500 text-xl/relaxed'>
-          {toPersianNumber(data.sale_price)} تومان
-        </button>
-      </div>
+        <div className='md:w-[40%]'>
+          <div className='w-full p-3 flex flex-col sm:flex-row justify-between gap-4'>
+            <div className='flex flex-col'>
+              <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
+              <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
+            </div>
+            <button className='text-[#52CC6D] dark:text-green-500 text-xl/relaxed'>
+              {toPersianNumber(data.sale_price)} تومان
+            </button>
+          </div>
 
-      <Properties
-        id_book={id}
-        id_person={data.created_by.id}
-        category={data.category_title}
-        description={data.description}
-        province={data.province}
-        first_name={data.created_by.first_name}
-        last_name={data.created_by.last_name}
-        phone_number={data.created_by.phone_number}
-        page_number={data.page_number}
-        publisher_year={data.publish_year}
-        publisher={data.publisher}
-        real_price={data.real_price}
-        translator={data.traslator}
-      />
+          <Properties
+            id_book={id}
+            id_person={data.created_by.id}
+            category={data.category_title}
+            description={data.description}
+            province={data.province}
+            first_name={data.created_by.first_name}
+            last_name={data.created_by.last_name}
+            phone_number={data.created_by.phone_number}
+            page_number={data.page_number}
+            publisher_year={data.publish_year}
+            publisher={data.publisher}
+            real_price={data.real_price}
+            translator={data.traslator}
+          />
+        </div>
+      </div>
       <Nav id={id} in_invoice={data.in_invoice} isMine={data.is_mine} data={data} in_cart={data.in_cart} book_id={data.id} setData={setData} />
 
       {relatedBook && (

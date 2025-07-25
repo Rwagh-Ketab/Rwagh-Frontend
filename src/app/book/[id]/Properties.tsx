@@ -40,7 +40,7 @@ function Properties({
       <div className="flex items-center justify-center cursor-pointer">
         <button
           onClick={() => setActivePage(true)}
-          className={`w-1/2 cursor-pointer p-2 sm:p-3 text-center ${activePage
+          className={`w-1/2 text-[12px] cursor-pointer p-2 sm:p-3 text-center ${activePage
             ? 'text-[#52CC6D] border-b-2 border-b-[#77c488]'
             : 'border-b-2 border-gray-300 text-gray-400'
             }`}
@@ -49,7 +49,7 @@ function Properties({
         </button>
         <button
           onClick={() => setActivePage(false)}
-          className={`w-1/2 cursor-pointer p-2 sm:p-3 text-center ${!activePage
+          className={`w-1/2 text-[12px] cursor-pointer p-2 sm:p-3 text-center ${!activePage
             ? 'text-[#52CC6D] border-b-2 border-b-[#52CC6D]'
             : 'border-b-2 border-gray-300 text-gray-400'
             }`}
