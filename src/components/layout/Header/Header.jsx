@@ -30,6 +30,7 @@ import { useRouter } from "next/navigation";
 
 export default function Header() {
   const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState(false);
   const { setAccess, access } = useContext(AppContext);
   const { theme, setTheme } = useTheme();
   const router = useRouter();
@@ -126,9 +127,14 @@ export default function Header() {
           {/* Buttons */}
           <div className="flex items-center gap-3">
             {/* Mobile Menu */}
-            <Sheet>
+            <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="md:hidden"
+                  onClick={() => setOpen(true)}
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-[#00A693]"
@@ -136,7 +142,12 @@ export default function Header() {
                     viewBox="0 0 24 24"
                     stroke="currentColor"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
                   </svg>
                 </Button>
               </SheetTrigger>
@@ -147,7 +158,9 @@ export default function Header() {
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                      onClick={() =>
+                        setTheme(theme === "dark" ? "light" : "dark")
+                      }
                     >
                       <Moon className="dark:hidden" />
                       <Sun className="hidden dark:inline-block" />
@@ -159,6 +172,9 @@ export default function Header() {
                     <Link
                       key={link.href}
                       href={link.href}
+                      onClick={() => {
+                        setOpen(false);
+                      }}
                       className="flex  items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
                     >
                       {link.icon}
@@ -168,6 +184,9 @@ export default function Header() {
 
                   {access && (
                     <Link
+                      onClick={() => {
+                        setOpen(false);
+                      }}
                       href="/post"
                       className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
                     >
@@ -179,7 +198,10 @@ export default function Header() {
                 <div className="mt-6 mx-3">
                   {access ? (
                     <Button
-                      onClick={logout}
+                      onClick={() => {
+                        logout();
+                        setOpen(false);
+                      }}
                       variant="destructive"
                       className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
                     >
@@ -187,7 +209,10 @@ export default function Header() {
                     </Button>
                   ) : (
                     <Button
-                      onClick={() => router.push("/login")}
+                      onClick={() => {
+                        router.push("/login");
+                        setOpen(false);
+                      }}
                       className="w-full  bg-[#00A693] hover:bg-[#008974]"
                     >
                       ورود / ثبت‌نام
@@ -207,11 +232,7 @@ export default function Header() {
                 خروج
               </Button>
             ) : loading ? (
-              <Button
-                disabled
-                size="sm"
-                className="hidden  md:flex opacity-50"
-              >
+              <Button disabled size="sm" className="hidden  md:flex opacity-50">
                 ورود / ثبت‌نام
               </Button>
             ) : (
