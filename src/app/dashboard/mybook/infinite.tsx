@@ -7,6 +7,7 @@ import { useContext, useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
 
 type post = {
   id: string
@@ -86,7 +87,10 @@ const Infinite = () => {
         </div>
       }
       endMessage={
-        <div className='text-center text-gray-500'>No more posts</div>
+        
+                            <div className='w-full flex justify-center items-center'>
+                                <EmptyComponent />
+                            </div>
       }
     >
       <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>

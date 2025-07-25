@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { useSearchParams } from 'next/navigation'
 import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
 
 type Post = {
     id: string
@@ -43,7 +44,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
 
     useEffect(() => {
         fetchPosts(page)
-    }, [page ])
+    }, [page])
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -77,7 +78,9 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     </div>
                 }
                 endMessage={
-                    null
+                    <div className='w-full flex justify-center items-center'>
+                        <EmptyComponent />
+                    </div>
                 }
             >
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>

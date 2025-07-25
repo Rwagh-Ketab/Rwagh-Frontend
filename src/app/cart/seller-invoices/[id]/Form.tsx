@@ -7,6 +7,7 @@ import { toPersianNumber } from '@/convertNumberToPersion'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
 
 interface Order {
     id: number
@@ -129,8 +130,9 @@ function Form({ id }: { id: number }) {
 
     if (!data) {
         return (
-            <div className="text-center text-gray-600 dark:text-gray-300 mt-10">
-                اطلاعات فاکتور پیدا نشد.
+
+            <div className='w-full flex justify-center items-center'>
+                <EmptyComponent />
             </div>
         )
     }

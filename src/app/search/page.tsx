@@ -9,7 +9,7 @@ import { useEffect, useState, useRef } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import dynamic from 'next/dynamic'
+import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
 
@@ -37,10 +37,6 @@ const Infinite = () => {
   const controllerRef = useRef<AbortController | null>(null)
 
   const [debouncedSearch] = useDebounce(searchTerm, 500)
-
-  const ClientOnlyLottie = dynamic(() => import('./ClientOnlyLottie'), {
-    ssr: false
-  })
 
   const fetchPosts = async (pageNum: number, search?: string) => {
     setLoading(true)
@@ -198,7 +194,7 @@ const Infinite = () => {
           animate={{ opacity: 1 }}
           className='flex justify-center items-center mt-12'
         >
-          <ClientOnlyLottie />
+          <Empty />
         </motion.div>
       )}
 

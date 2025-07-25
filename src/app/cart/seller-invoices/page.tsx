@@ -10,6 +10,7 @@ import { toPersianNumber } from '@/convertNumberToPersion'
 import { Navigation } from 'swiper/modules'
 import { useRouter } from 'next/navigation'
 import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
 
 // Define Order type if not imported
 interface Order {
@@ -106,9 +107,9 @@ function Page() {
                     ))}
                 </div>
             ) : data.length === 0 ? (
-                <p className="text-center text-gray-500 dark:text-gray-300 mt-10">
-                    سبد خرید شما خالی است.
-                </p>
+                <div className='w-full flex justify-center items-center'>
+                    <EmptyComponent />
+                </div>
             ) : (
                 data.map((order) => (
                     <div

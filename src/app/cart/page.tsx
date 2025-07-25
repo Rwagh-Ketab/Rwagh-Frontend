@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation"
 import loading_img from '../../assets/loading.svg'
 import Modal, { addressT } from "@/components/Modal/modal"
 import BASE_URL from "@/const/config"
+import EmptyComponent from "@/assets/Empty/Empty"
 
 export interface CartItem {
     id: number;
@@ -194,7 +195,9 @@ function Cart() {
                     </div>
 
                     {data.length === 0 ? (
-                        <p className="text-center text-gray-500 dark:text-gray-300 mt-10">سبد خرید شما خالی است.</p>
+                        <div className='w-full flex justify-center items-center'>
+                            <EmptyComponent />
+                        </div>
                     ) : (
                         data.map((order, index) => (
                             <div key={index} className="dark:bg-gray-800 dark:border-gray-700 border rounded-2xl p-6 shadow-xl bg-white space-y-4 transition-all duration-300">
