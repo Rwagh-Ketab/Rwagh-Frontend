@@ -30,7 +30,7 @@ const Card: React.FC<CardProps> = ({
     >
       <Link
         href={`/book/${id}`}
-        className='flex flex-col gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden border my-1'
+        className='flex flex-col w-[130px] gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden border my-1'
       >
         {/* Image Container */}
         <motion.div
