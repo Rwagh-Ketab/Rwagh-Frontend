@@ -2,17 +2,17 @@
 import { useContext, useLayoutEffect, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import { AppContext } from '../../../context/AppContext'
-import loadingSvg from '../signup/loading.svg'
+import { AppContext } from '../../context/AppContext'
+import loadingSvg from '../../assets/loading.svg'
 import Image from 'next/image'
 import { category } from './category'
 import { province } from './province'
 import axios, { AxiosError } from 'axios'
-import config from '../../config'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { condition } from './condition'
+import BASE_URL from '@/const/config'
 
 type BookData = {
   title: string
@@ -89,7 +89,7 @@ const BookForm = () => {
       const post = async () => {
         // Inside your function...
         try {
-          await axios.post(`${config.BASE_URL}/bookcase/books/`, values, {
+          await axios.post(`${BASE_URL}/bookcase/books/`, values, {
             headers: {
               'Content-Type': 'multipart/form-data',
               Authorization: `Bearer ${access}`

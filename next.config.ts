@@ -1,10 +1,8 @@
-// next.config.js
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['api.ketabbaan.ir'] // Configure allowed image domains
-  }
-}
+    domains: ["api.rwagh.ir"],
+  },
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;

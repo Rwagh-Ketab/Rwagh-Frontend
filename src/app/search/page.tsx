@@ -7,11 +7,11 @@ import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useEffect, useState, useRef } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import config from '../../config'
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { useDebounce } from 'use-debounce'
+import BASE_URL from '../../const/config'
 
 interface Post {
   id: number
@@ -53,7 +53,7 @@ const Infinite = () => {
 
     try {
       const { data } = await axios.get(
-        `${config.BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}`,
+        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}`,
         { signal: newController.signal }
       )
 
@@ -83,7 +83,7 @@ const Infinite = () => {
   useEffect(() => {
     const fetch_footerData = async () => {
       try {
-        const data = await axios.get(`${config.BASE_URL}/api/v1/bookcase/books/?page_size=100`)
+        const data = await axios.get(`${BASE_URL}/api/v1/bookcase/books/?page_size=100`)
         setFooterData(data.data.results)
       } catch (error) {
         console.error('Failed to fetch footer data:', error)

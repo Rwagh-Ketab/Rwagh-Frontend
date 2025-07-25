@@ -2,17 +2,17 @@
 
 import axios from "axios"
 import { useContext, useEffect, useState } from "react"
-import { AppContext } from "../../../context/AppContext"
+import { AppContext } from "../../context/AppContext"
 import Image from "next/image"
 import { toPersianNumber } from "@/convertNumberToPersion"
 import { Trash2 } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Navigation } from "swiper/modules"
-import config from '../../config'
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import loading_img from '../../app/signup/loading.svg'
+import loading_img from '../../assets/loading.svg'
 import Modal, { addressT } from "@/components/Modal/modal"
+import BASE_URL from "@/const/config"
 
 export interface CartItem {
     id: number;
@@ -78,7 +78,7 @@ function Cart() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await axios.get(`${config.BASE_URL}/cart/`, {
+                const response = await axios.get(`${BASE_URL}/cart/`, {
                     headers: {
                         'Content-Type': 'application/json',
                         ...(access && { Authorization: `Bearer ${access}` })
@@ -97,7 +97,7 @@ function Cart() {
 
     const delete_book_in_cart = async (book_id: number) => {
         try {
-            await axios.post(`${config.BASE_URL}/cart/remove/`, {
+            await axios.post(`${BASE_URL}/cart/remove/`, {
                 book_id
             }, {
                 headers: {
@@ -131,7 +131,7 @@ function Cart() {
 
     const add_to_invoice = async (cart_id: number) => {
         set_loading_button(true)
-        await axios.get(`${config.BASE_URL}/account/address`, {
+        await axios.get(`${BASE_URL}/account/address`, {
             headers: { ...(access && { Authorization: `Bearer ${access}` }) }
         }).then((res) => {
             setAddress(res.data)

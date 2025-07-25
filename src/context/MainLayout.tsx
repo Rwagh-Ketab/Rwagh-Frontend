@@ -1,6 +1,4 @@
 'use client'
-import Footer from '@/components/Footer/Footer'
-import Header from '@/components/Header/Header'
 import React, { useState } from 'react'
 import { AppContext } from './AppContext'
 
@@ -13,12 +11,10 @@ export default function MainLayout({
 
   return (
     <AppContext.Provider
-      value={{  access, setAccess }}
+      value={{ access, setAccess }}
     >
       <div>
-        <Header />
         {children}
-        <Footer />
       </div>
     </AppContext.Provider>
   )

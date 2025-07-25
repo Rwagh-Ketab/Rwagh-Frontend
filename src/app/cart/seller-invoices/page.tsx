@@ -2,14 +2,14 @@
 
 import axios from 'axios'
 import React, { useContext, useEffect, useState } from 'react'
-import config from '../../../config'
-import { AppContext } from '../../../../context/AppContext'
+import { AppContext } from '../../../context/AppContext'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import { Navigation } from 'swiper/modules'
 import { useRouter } from 'next/navigation'
+import BASE_URL from '@/const/config'
 
 // Define Order type if not imported
 interface Order {
@@ -45,7 +45,7 @@ function Page() {
         setLoading(true)
         try {
             const res = await axios.post(
-                `${config.BASE_URL}/payment/invoices/${id}/action/`,
+                `${BASE_URL}/payment/invoices/${id}/action/`,
                 { action: 'reject' },
                 {
                     headers: {
@@ -72,7 +72,7 @@ function Page() {
         const fetchData = async () => {
             setLoading(true)
             try {
-                const res = await axios.get(`${config.BASE_URL}/payment/seller-invoices/`, {
+                const res = await axios.get(`${BASE_URL}/payment/seller-invoices/`, {
                     headers: {
                         ...(access && { Authorization: `Bearer ${access}` }),
                     },

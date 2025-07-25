@@ -3,11 +3,11 @@ import axios from 'axios';
 import { useFormik } from 'formik';
 import React, { useContext, useReducer } from 'react';
 import * as yup from 'yup'
-import config from '../../config'
-import { AppContext } from '../../../context/AppContext';
-import loading_img from '../../app/signup/loading.svg'
+import { AppContext } from '../../context/AppContext';
+import loading_img from '../../assets/loading.svg'
 import Image from 'next/image';
 import toast from 'react-hot-toast';
+import BASE_URL from '../../const/config';
 
 export type addressT = {
     id: string,
@@ -60,7 +60,7 @@ export default function Modal({ setSuccess, cart_id, address, setAddress, showMo
         onSubmit: (values) => {
             setLoadings({ type: 'submit' })
             const post = async () => {
-                await axios.post(`${config.BASE_URL}/cart/invoice/${cart_id}/`, values, {
+                await axios.post(`${BASE_URL}/cart/invoice/${cart_id}/`, values, {
                     headers: {
                         ...(access && { Authorization: `Bearer ${access}` })
                     }
@@ -108,7 +108,7 @@ export default function Modal({ setSuccess, cart_id, address, setAddress, showMo
             console.log(values);
             setLoadings({ type: 'add_address' })
             const post = async () => {
-                await axios.post(`${config.BASE_URL}/account/address/`, values, { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
+                await axios.post(`${BASE_URL}/account/address/`, values, { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
                     .then((res) => {
                         console.log(res.data);
                         setAddress((pre) => {

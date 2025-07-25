@@ -1,0 +1,61 @@
+'use client'
+import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
+import { useState, useRef } from 'react'
+import Link from 'next/link'
+import { House, Search, ShoppingCart, User } from 'lucide-react'
+
+export default function Buttons_Main() {
+  const [hidden, setHidden] = useState(false)
+  const { scrollY } = useScroll()
+  const lastYRef = useRef(0)
+
+  useMotionValueEvent(scrollY, 'change', y => {
+    const difference = y - lastYRef.current
+    if (Math.abs(difference) > 0) {
+      setHidden(difference > 0)
+      lastYRef.current = y
+    }
+  })
+
+  const tabs = [
+    { id: 'home', com: <House />, href: '/' },
+    { id: 'search', com: <Search />, href: '/search' },
+    { id: 'cart', com: <ShoppingCart />, href: '/cart' },
+    { id: 'profile', com: <User />, href: '/dashboard' }
+  ]
+
+  return (
+    <motion.div
+      animate={hidden ? 'hidden' : 'visible'}
+      initial='visible'
+      onFocusCapture={hidden ? () => setHidden(false) : undefined}
+      variants={{
+        visible: { y: 0, opacity: 1 },
+        hidden: { y: '100%', opacity: 0.9 }
+      }}
+      transition={{
+        type: 'spring',
+        damping: 20,
+        stiffness: 300
+      }}
+      className='md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full justify-center border'
+    >
+      <div className='relative w-full'>
+        <motion.div
+          className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
+          layout
+        >
+          {tabs.map(tab => (
+            <Link
+              href={tab.href}
+              key={tab.id}
+              className='relative flex flex-col items-center'
+            >
+              {tab.com}
+            </Link>
+          ))}
+        </motion.div>
+      </div>
+    </motion.div>
+  )
+}

@@ -3,17 +3,17 @@
 import { useContext, useEffect, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import { AppContext } from '../../../../../context/AppContext'
-import loadingSvg from '../../../signup/loading.svg'
+import { AppContext } from '../../../../context/AppContext'
+import loadingSvg from '../../../../assets/loading.svg'
 import Image from 'next/image'
 import { category } from '../../../post/category'
 import { province } from '../../../post/province'
 import axios, { AxiosError } from 'axios'
-import config from '../../../../config'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { condition } from '../../../post/condition'
+import BASE_URL from '@/const/config'
 
 type BookData = {
     title: string
@@ -116,25 +116,26 @@ const Update = ({ id }: { id: string }) => {
             setLoading(true)
 
             const post = async () => {
-                try {
-                    await axios.patch(`${config.BASE_URL}/bookcase/books/${id}/`, formData, {
-                        headers: {
-                            Authorization: `Bearer ${access}`
-                        }
-                    }).then((res) => {
-                        console.log('success update');
-                        console.log(res);
-                    })
+                await axios.patch(`${BASE_URL}/bookcase/books/${id}/`, formData, {
+                    headers: {
+                        Authorization: `Bearer ${access}`
+                    }
+                }).then((res) => {
+                    console.log('success update');
+                    console.log(res);
                     toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
                         duration: 5000,
                         style: {
                             fontSize: '12px'
                         }
                     })
-
-                    router.push('/')
-                } catch (error) {
+                }).catch((error) => {
                     console.log(error);
+
+                    if (error.status === 403) {
+                        toast.error(error.response.data.detail)
+                        router.push('/')
+                    }
 
                     const axiosError = error as AxiosError<Record<string, string[]>>
                     const errors_value = axiosError.response?.data
@@ -148,20 +149,18 @@ const Update = ({ id }: { id: string }) => {
                             }
                         }
                     }
-
                     setError(allErrors)
-                } finally {
-                    console.log('finish');
-
+                }).finally(() => {
                     setLoading(false)
-                }
+                    router.push('/')
+                })
             }
             post()
         }
     })
 
     useEffect(() => {
-        axios.get(`${config.BASE_URL}/bookcase/books/${id}/`,
+        axios.get(`${BASE_URL}/bookcase/books/${id}/`,
             {
                 headers: {
                     Authorization: `Bearer ${access}`

@@ -80,12 +80,14 @@ function Properties({
             </div>
           </Link>
 
-          <div className="flex justify-between items-center text-base sm:text-lg">
+          <button onClick={() => {
+            console.log(phone_number);
+          }} className="flex justify-between items-center text-base sm:text-lg">
             <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>
             <h2 className="text-[#919191] dark:text-gray-400">
               ۰{toPersianNumber(parseInt(phone_number)).split(',')}
             </h2>
-          </div>
+          </button>
         </div>
       ) : (
         // Book Info
