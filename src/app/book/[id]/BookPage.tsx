@@ -7,7 +7,6 @@ import Swiper from './Swiper'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import Properties from './Properties'
 import Nav from './Nav'
-import TopFooter from '../../../components/Home/slider/Slider'
 import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 
@@ -40,7 +39,6 @@ export type Tdata = {
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tdata>()
-  const [topFooterData, setTopFooterData] = useState([])
   const [loading, setLoading] = useState(true)
   const { access } = useContext(AppContext)
 
@@ -52,13 +50,7 @@ export default function BookPage({ id }: { id: number }) {
             ...(access && { Authorization: `Bearer ${access}` })
           }
         })
-
-        const topFooterResponse = await axios.get(`${BASE_URL}/bookcase/featured-categories/`)
-
-        console.log(data);
-
         setData(data)
-        setTopFooterData(topFooterResponse.data)
       } catch {
       } finally {
         setLoading(false)
@@ -104,9 +96,6 @@ export default function BookPage({ id }: { id: number }) {
         translator={data.traslator}
       />
       <Nav id={id} in_invoice={data.in_invoice} isMine={data.is_mine} data={data} in_cart={data.in_cart} book_id={data.id} setData={setData} />
-
-      <TopFooter data={topFooterData} />
-
     </div>
   )
 }
