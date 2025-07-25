@@ -17,7 +17,7 @@ type SwiperProps = {
   }
 }
 
-export default function Swiper({ data }: SwiperProps) {
+export default function SwiperImage({ data }: SwiperProps) {
   if (!data || (!data.front_image && !data.back_image)) {
     return <div className='text-center p-4 text-gray-500'>تصویری موجود نیست</div>
   }
