@@ -47,20 +47,20 @@ export default function Slider({ data }: { data: Item[] }) {
             </div>
             <div className='w-full flex items-center justify-center'>
               <Swiper
-                slidesPerView={3}
+                slidesPerView={Math.min(3, item.books.length)}
                 spaceBetween={20}
                 freeMode={true}
                 breakpoints={{
                   640: {
-                    slidesPerView: 1,
+                    slidesPerView: Math.min(1, item.books.length),
                     spaceBetween: 10
                   },
                   768: {
-                    slidesPerView: 5,
+                    slidesPerView: Math.min(5, item.books.length),
                     spaceBetween: 20
                   },
                   1024: {
-                    slidesPerView: 7,
+                    slidesPerView: Math.min(7, item.books.length),
                     spaceBetween: 30
                   }
                 }}

@@ -77,7 +77,7 @@ export default function BookPage({ id }: { id: number }) {
   if (!data) return <div>کتاب پیدا نشد</div>
 
   return (
-    <div className='relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
+    <div className='md:pt-12 relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
       <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
         <div className='md:w-[40%] w-full'>
           <SwiperImage data={data} />
@@ -127,26 +127,27 @@ export default function BookPage({ id }: { id: number }) {
           </div>
           <div className='w-full flex items-center justify-center'>
             <Swiper
-              slidesPerView={3}
+              slidesPerView={Math.min(3, relatedBook.length)}
               spaceBetween={20}
               freeMode={true}
               breakpoints={{
                 640: {
-                  slidesPerView: 1,
+                  slidesPerView: Math.min(1, relatedBook.length),
                   spaceBetween: 10
                 },
                 768: {
-                  slidesPerView: 5,
+                  slidesPerView: Math.min(5, relatedBook.length),
                   spaceBetween: 20
                 },
                 1024: {
-                  slidesPerView: 7,
+                  slidesPerView: Math.min(7, relatedBook.length),
                   spaceBetween: 30
                 }
               }}
               modules={[FreeMode, Pagination]}
               className='mySwiper'
             >
+
               {relatedBook.map(book => (
                 <SwiperSlide key={book.id}>
                   <Card
