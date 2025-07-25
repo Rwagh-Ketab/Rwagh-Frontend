@@ -112,7 +112,7 @@ function FormSection() {
                   id='password'
                   type={showPassword ? 'text' : 'password'}
                   placeholder='رمز عبور'
-                  className={`rtl:text-xl pr-10 ${formik.touched.password && formik.errors.password ? 'border-red-500' : ''}`}
+                  className={`rtl:text-xl ${formik.touched.password && formik.errors.password ? 'border-red-500' : ''}`}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={toPersianDigits(formik.values.password)}
