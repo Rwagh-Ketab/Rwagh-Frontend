@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import BASE_URL from '@/const/config'
+import { Dialog_update } from '@/components/dashboard/Dialog_update'
 
 function Dashboard() {
   const { access } = useContext(AppContext)
@@ -144,25 +145,7 @@ function Dashboard() {
           )}
         </motion.div>
 
-        <motion.button
-          onClick={() => router.push('dashboard/update')}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className='mt-12 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md w-full'
-        >
-          <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-4'>
-            تکمیل پروفایل و بروزرسانی
-          </h2>
-          <div className='w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5'>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '65%' }}
-              transition={{ duration: 1 }}
-              className='bg-blue-600 dark:bg-blue-500 h-2.5 rounded-full'
-            />
-          </div>
-        </motion.button>
+        <Dialog_update first_name={data?.first_name} last_name={data?.last_name} setData={setData} />
       </div>
     </motion.div>
   )
