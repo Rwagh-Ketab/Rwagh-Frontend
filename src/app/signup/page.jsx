@@ -4,8 +4,7 @@ import TextSection from './TextSection'
 
 export default function SignUp () {
   return (
-    // responsive : className='p-8 gap-5 mx-auto md:mx-5 lg:mx-40 mb-20'
-    <div className='p-8 gap-5 mb-20'>
+    <div className='p-8 gap-5 mx-auto md:mx-5 lg:mx-40 mb-20 '>
       <TextSection />
       <FormSection />
     </div>

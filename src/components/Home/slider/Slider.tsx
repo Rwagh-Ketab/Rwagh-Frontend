@@ -50,18 +50,17 @@ export default function Slider({ data }: { data: Item[] }) {
                 slidesPerView={3}
                 spaceBetween={20}
                 freeMode={true}
-                // responsive : set yourself
                 breakpoints={{
                   640: {
-                    slidesPerView: 3,
+                    slidesPerView: 1,
                     spaceBetween: 10
                   },
                   768: {
-                    slidesPerView: 3,
+                    slidesPerView: 5,
                     spaceBetween: 20
                   },
                   1024: {
-                    slidesPerView: 3,
+                    slidesPerView: 7,
                     spaceBetween: 30
                   }
                 }}
