@@ -191,33 +191,34 @@ const BookForm = () => {
         <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
           انتشار ناشناس؟
         </label>
-        
+
       </div>
 
+      {/* IMAGE UPLOADS */}
       {/* IMAGE UPLOADS */}
       <div className='mb-6'>
         <h3 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
           تصاویر کتاب
         </h3>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+        <div className='flex f md:flex-row gap-4 justify-center items-center'>
           {[
             { key: 'front_image', label: 'تصویر روی کتاب' },
             { key: 'back_image', label: 'تصویر پشت کتاب' }
           ].map(img => (
-            <div key={img.key} className='space-y-1'>
+            <div key={img.key} className='space-y-2 flex flex-col items-center'>
               <label
                 htmlFor={img.key}
-                className='w-full h-40 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
+                className='w-40 h-72 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
               >
                 {formik.values[img.key as keyof BookData] ? (
                   <Image
-                    width={200}
-                    height={200}
+                    width={300}
+                    height={500}
                     src={URL.createObjectURL(
                       formik.values[img.key as keyof BookData] as File
                     )}
                     alt={img.label}
-                    className='w-full h-full object-cover'
+                    className='w-full h-full object-contain rounded-lg'
                   />
                 ) : (
                   <div className='text-center p-4'>
@@ -254,21 +255,24 @@ const BookForm = () => {
             </div>
           ))}
         </div>
+
+        {/* نمایش خطاها */}
         {(formik.errors.front_image || formik.errors.back_image) && (
-          <div className='mt-2 space-y-1'>
+          <div className='mt-2 space-y-1 text-right'>
             {formik.errors.front_image && (
-              <p className='text-red-500 text-xs text-right'>
+              <p className='text-red-500 text-xs'>
                 {formik.errors.front_image as string}
               </p>
             )}
             {formik.errors.back_image && (
-              <p className='text-red-500 text-xs text-right'>
+              <p className='text-red-500 text-xs'>
                 {formik.errors.back_image as string}
               </p>
             )}
           </div>
         )}
       </div>
+
 
       {/* OPTIONAL FIELDS */}
       <div className='mb-6'>
