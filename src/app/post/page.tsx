@@ -29,7 +29,6 @@ type BookData = {
   translator: string
   page_number: string
   condition: 'new' | 'like_new' | 'good' | 'acceptable' | 'damaged' | ''
-  user_anonymous: false | true
 }
 
 const BookForm = () => {
@@ -80,7 +79,6 @@ const BookForm = () => {
       publisher: '',
       real_price: '',
       translator: '',
-      user_anonymous: false
     },
     validationSchema,
     onSubmit: values => {
@@ -193,34 +191,7 @@ const BookForm = () => {
         <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
           انتشار ناشناس؟
         </label>
-        <div className='flex space-x-6 rtl:space-x-reverse'>
-          <label className='flex items-center space-x-2 rtl:space-x-reverse'>
-            <input
-              type='radio'
-              name='user_anonymous'
-              value='no'
-              checked={formik.values.user_anonymous === false}
-              onChange={() => formik.setFieldValue('user_anonymous', false)}
-              className='form-radio text-green-600'
-            />
-            <span className='text-sm text-gray-700 dark:text-gray-300'>
-              خیر
-            </span>
-          </label>
-          <label className='flex items-center space-x-2 rtl:space-x-reverse'>
-            <input
-              type='radio'
-              name='user_anonymous'
-              value='yes'
-              checked={formik.values.user_anonymous === true}
-              onChange={() => formik.setFieldValue('user_anonymous', true)}
-              className='form-radio text-green-600'
-            />
-            <span className='text-sm text-gray-700 dark:text-gray-300'>
-              بله
-            </span>
-          </label>
-        </div>
+        
       </div>
 
       {/* IMAGE UPLOADS */}
