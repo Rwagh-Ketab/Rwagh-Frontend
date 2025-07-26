@@ -6,7 +6,6 @@ import Image_bottom_Header from '../components/Home/Images_bottom_Header';
 import axios from 'axios';
 import BASE_URL from '../const/config';
 import Slider from '../components/Home/slider/Slider';
-import Categories from '@/components/Home/Categories';
 
 export default function Home() {
   const [books, setBooks] = useState([]);
