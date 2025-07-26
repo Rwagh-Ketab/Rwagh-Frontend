@@ -172,7 +172,7 @@ function FormSection() {
                   onChange={(e) => {
                     formik.setFieldValue('password', e.target.value)
                   }}
-                  className={`rtl:text-xl pr-10 ${formik.touched.password && formik.errors.password ? 'border-red-500' : ''}`}
+                  className={`rtl:text-xl ${formik.touched.password && formik.errors.password ? 'border-red-500' : ''}`}
                 />
 
                 <button
