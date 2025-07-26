@@ -1,5 +1,5 @@
 'use client'
-import { useContext, useLayoutEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import { AppContext } from '../../context/AppContext'
@@ -59,10 +59,6 @@ const BookForm = () => {
     description: Yup.string().max(100, 'به حداکثر رسیدید!')
   })
 
-  useLayoutEffect(() => {
-    if (!access) router.push('/signup')
-  }, [access])
-
   const formik = useFormik<BookData>({
     initialValues: {
       title: '',
@@ -83,44 +79,48 @@ const BookForm = () => {
     validationSchema,
     onSubmit: values => {
       setLoading(true)
+      if (!access) {
+        toast.error('ایتدا باید وارد شوید!')
+      }
+      else {
+        const post = async () => {
+          // Inside your function...
+          try {
+            await axios.post(`${BASE_URL}/bookcase/books/`, values, {
+              headers: {
+                'Content-Type': 'multipart/form-data',
+                Authorization: `Bearer ${access}`
+              }
+            })
+            toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
+              duration: 5000,
+              style: {
+                fontSize: '12px'
+              }
+            })
 
-      const post = async () => {
-        // Inside your function...
-        try {
-          await axios.post(`${BASE_URL}/bookcase/books/`, values, {
-            headers: {
-              'Content-Type': 'multipart/form-data',
-              Authorization: `Bearer ${access}`
-            }
-          })
-          toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
-            duration: 5000,
-            style: {
-              fontSize: '12px'
-            }
-          })
+            router.push('/')
+          } catch (error) {
+            const axiosError = error as AxiosError<Record<string, string[]>>
+            const errors_value = axiosError.response?.data
 
-          router.push('/')
-        } catch (error) {
-          const axiosError = error as AxiosError<Record<string, string[]>>
-          const errors_value = axiosError.response?.data
+            const allErrors: string[] = []
 
-          const allErrors: string[] = []
-
-          if (errors_value) {
-            for (const key in errors_value) {
-              if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
-                allErrors.push(...errors_value[key])
+            if (errors_value) {
+              for (const key in errors_value) {
+                if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
+                  allErrors.push(...errors_value[key])
+                }
               }
             }
-          }
 
-          setError(allErrors)
-        } finally {
-          setLoading(false)
+            setError(allErrors)
+          } finally {
+            setLoading(false)
+          }
         }
+        post()
       }
-      post()
     }
   })
 
@@ -185,13 +185,6 @@ const BookForm = () => {
             </select>
           </div>
         ))}
-      </div>
-
-      <div className='m-6 flex justify-between '>
-        <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
-          انتشار ناشناس؟
-        </label>
-
       </div>
 
       {/* IMAGE UPLOADS */}
