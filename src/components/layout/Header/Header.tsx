@@ -24,16 +24,51 @@ import {
   ShoppingCart,
   User,
   BookPlus,
+  Globe,
+  FileText,
+  BookOpen,
+  Calendar,
+  Book,
+  Award,
+  Star,
+  Users,
+  Music,
+  Coffee,
+  Feather,
+  Archive,
+  File
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function Header() {
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const { setAccess, access } = useContext(AppContext);
+  const [openCategories, setOpenCategories] = useState(false);
   const { theme, setTheme } = useTheme();
   const router = useRouter();
+
+  const categories = [
+    { id: 1, title: "واژه‌نامه‌ عمومی و تخصصی", icon: <Home size={16} /> },
+    { id: 2, title: "دائره‌المعارف", icon: <Globe size={16} /> },
+    { id: 3, title: "فرهنگ‌ شرح‌حال", icon: <FileText size={16} /> },
+    { id: 4, title: "کتابشناسی‌", icon: <BookOpen size={16} /> },
+    { id: 5, title: "اطلس‌", icon: <Globe size={16} /> },
+    { id: 6, title: "سالنامه‌", icon: <Calendar size={16} /> },
+    { id: 7, title: "چکیده‌نامه‌", icon: <FileText size={16} /> }, // تغییر از FileText2 به FileText
+    { id: 8, title: "کتاب مدرسه", icon: <Book size={16} /> },
+    { id: 9, title: "کتاب کمک آموزشی", icon: <Award size={16} /> },
+    { id: 10, title: "کتاب کنکور", icon: <Star size={16} /> },
+    { id: 11, title: "کتاب دانشگاهی", icon: <Users size={16} /> },
+    { id: 12, title: "هنری", icon: <Music size={16} /> },
+    { id: 13, title: "انگیزشی", icon: <Coffee size={16} /> },
+    { id: 14, title: "مجموعه اشعار", icon: <Feather size={16} /> },
+    { id: 15, title: "زندگینامه", icon: <Archive size={16} /> },
+    { id: 16, title: "مجموعه خاطرات", icon: <File size={16} /> },
+    { id: 17, title: "داستانی", icon: <FileText size={16} /> },
+  ];
 
   const fetchUserData = async () => {
     await axios
@@ -67,7 +102,7 @@ export default function Header() {
         }
       );
       localStorage.removeItem("refresh");
-      setAccess(null);
+      setAccess('');
       toast.success("!با موفقیت خارج شدید");
     } catch {}
   };
@@ -181,6 +216,65 @@ export default function Header() {
                       {link.text}
                     </Link>
                   ))}
+
+                  {/* دسته بندی‌ها */}
+                  <div className="relative w-fit">
+                    {/* موبایل - باز/بسته با کلیک */}
+                    <div className="md:hidden">
+                      <button
+                        onClick={() => setOpenCategories((prev) => !prev)}
+                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                      >
+                        دسته بندی
+                      </button>
+                      {openCategories && (
+                        <ScrollArea className="h-72 mt-2 w-full rounded-md border">
+                          <div className="p-4">
+                            <h4 className="mb-4 text-sm font-medium">
+                              لیست دسته بندی
+                            </h4>
+                            {categories.map((item) => (
+                              <Link
+                                key={item.id}
+                                href={`/category/${item.id}`}
+                                onClick={() => setOpen(false)}
+                                className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                              >
+                                {item.icon}
+                                {item.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </ScrollArea>
+                      )}
+                    </div>
+
+                    {/* دسکتاپ - نمایش با هاور */}
+                    <div className="hidden md:block group relative">
+                      <span className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm cursor-pointer">
+                        دسته بندی
+                      </span>
+                      <div className="absolute z-50 hidden group-hover:block mt-2 w-64 rounded-md border bg-white dark:bg-black shadow-lg">
+                        <ScrollArea className="h-72">
+                          <div className="p-4">
+                            <h4 className="mb-4 text-sm font-medium">
+                              لیست دسته بندی
+                            </h4>
+                            {categories.map((item) => (
+                              <Link
+                                key={item.id}
+                                href={`/category/${item.id}`}
+                                className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                              >
+                                {item.icon}
+                                {item.title}
+                              </Link>
+                            ))}
+                          </div>
+                        </ScrollArea>
+                      </div>
+                    </div>
+                  </div>
 
                   {access && (
                     <Link

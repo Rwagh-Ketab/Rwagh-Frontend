@@ -25,7 +25,6 @@ export default function Home() {
   return (
     <div className='overflow-hidden'>
       <Image_bottom_Header />
-      <Categories />
       <Slider data={books} />
     </div>
   );
