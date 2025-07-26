@@ -46,6 +46,12 @@ const Infinite = ({ id_person }: { id_person: number }) => {
         fetchPosts(page)
     }, [page])
 
+    if (!posts) {
+        return (<div className='w-full flex justify-center items-center'>
+            <EmptyComponent />
+        </div>)
+    }
+
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {first_name && last_name && (
@@ -78,9 +84,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     </div>
                 }
                 endMessage={
-                    <div className='w-full flex justify-center items-center'>
-                        <EmptyComponent />
-                    </div>
+                    <></>
                 }
             >
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>

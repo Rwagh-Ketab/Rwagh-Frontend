@@ -45,6 +45,12 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
     fetchPosts(page)
   }, [page])
 
+  if (!posts) {
+    return (<div className='w-full flex justify-center items-center'>
+      <EmptyComponent />
+    </div>)
+  }
+
   return (
     <InfiniteScroll
       dataLength={posts.length}
@@ -77,10 +83,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
         </div>
       }
       endMessage={
-        
-                    <div className='w-full flex justify-center items-center'>
-                        <EmptyComponent />
-                    </div>
+        <></>
       }
     >
       <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
