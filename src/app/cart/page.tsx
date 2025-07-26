@@ -69,7 +69,7 @@ export interface Order {
     total_price: number;
     items: CartItem[];
     seller: {
-        id:number
+        id: number
         first_name: string,
         last_name: string,
         phone_number: string
@@ -222,9 +222,7 @@ function Cart() {
                                     </div>
                                     <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">
                                         <Link href={`/book/${order.id}/${order.seller.id}?first_name=${order.seller.first_name}&last_name=${order.seller.last_name}`}>
-                                            <Button size={'icon'}>
-                                                <Store />
-                                            </Button>
+                                            <Store size={25}/>
                                         </Link>
                                         <div className="flex flex-col gap-0 space-y-2 text-[12px]">
                                             <span>{order.seller.first_name} {order.seller.last_name}</span>
