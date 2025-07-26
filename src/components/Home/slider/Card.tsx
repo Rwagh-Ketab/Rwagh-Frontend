@@ -30,11 +30,11 @@ const Card: React.FC<CardProps> = ({
     >
       <Link
         href={`/book/${id}`}
-        className='flex flex-col ml-2 w-[150px] gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden border my-1'
+        className='flex flex-col ml-2 w-[150px] gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden my-1'
       >
         {/* Image Container */}
         <motion.div
-          className="relative w-full h-36 rounded overflow-hidden"
+          className="relative w-full h-40 rounded overflow-hidden"
         >
           <Image
             src={front_image}
@@ -53,7 +53,7 @@ const Card: React.FC<CardProps> = ({
         </motion.div>
 
         {/* Content */}
-        <div className="flex flex-col flex-1 pt-2">
+        <div className="flex flex-col flex-1 pt-2 m-1">
           {/* Title - with line clamp for 2 lines */}
           <h2 className='text-[15px] font-medium   line-clamp-2 leading-snug'>
             {title}
