@@ -255,15 +255,6 @@ function Cart() {
                                                                 className="object-cover rounded-xl"
                                                             />
                                                         </div>
-                                                        <div className="flex flex-col text-right justify-between">
-                                                            <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-1">
-                                                                {item.book.title}
-                                                            </h3>
-                                                            <p className="text-sm text-gray-600 dark:text-gray-400">✍ نویسنده: {item.book.author}</p>
-                                                            <p className="text-sm text-green-600 dark:text-green-400 font-semibold">
-                                                                💰 قیمت: {toPersianNumber(item.book.sale_price).toLocaleString()} تومان
-                                                            </p>
-                                                        </div>
                                                     </div>
                                                 </Link>
                                                 <button
