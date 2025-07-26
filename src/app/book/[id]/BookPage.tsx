@@ -10,7 +10,7 @@ import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import Card from '../../../components/Home/slider/Card'
-import { FreeMode, Pagination } from 'swiper/modules'
+import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Book } from '@/app/cart/page'
@@ -127,29 +127,17 @@ export default function BookPage({ id }: { id: number }) {
           </div>
           <div className='w-full flex items-center justify-center'>
             <Swiper
-              slidesPerView={Math.min(3, relatedBook.length)}
-              spaceBetween={20}
+              modules={[FreeMode]}
               freeMode={true}
-              breakpoints={{
-                640: {
-                  slidesPerView: Math.min(1, relatedBook.length),
-                  spaceBetween: 10
-                },
-                768: {
-                  slidesPerView: Math.min(5, relatedBook.length),
-                  spaceBetween: 20
-                },
-                1024: {
-                  slidesPerView: Math.min(7, relatedBook.length),
-                  spaceBetween: 30
-                }
-              }}
-              modules={[FreeMode, Pagination]}
-              className='mySwiper'
+              slidesPerView="auto"
+              spaceBetween={0}
+              className="!flex !p-0"
             >
-
               {relatedBook.map(book => (
-                <SwiperSlide key={book.id}>
+                <SwiperSlide
+                  key={book.id}
+                  className="!w-fit !m-0 !p-0"
+                >
                   <Card
                     id={book.id}
                     title={book.title}

@@ -7,7 +7,7 @@ import Image from "next/image"
 import { toPersianNumber } from "@/convertNumberToPersion"
 import { ArrowLeft, Store, Trash2 } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
-import { Navigation } from "swiper/modules"
+import { FreeMode } from "swiper/modules"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import loading_img from '../../assets/loading.svg'
@@ -233,23 +233,17 @@ function Cart() {
                                 </div>
 
                                 <Swiper
-                                    modules={[Navigation]}
-                                    navigation={{
-                                        nextEl: `.next-${order.id}`,
-                                        prevEl: `.prev-${order.id}`,
-                                    }}
-                                    dir="rtl"
-                                    spaceBetween={16}
-                                    slidesPerView={1.1}
-                                    breakpoints={{
-                                        640: { slidesPerView: 1.1 },
-                                        768: { slidesPerView: 2 },
-                                        1024: { slidesPerView: 3 },
-                                    }}
-                                    className="relative"
+                                    modules={[FreeMode]}
+                                    freeMode={true}
+                                    slidesPerView="auto"
+                                    spaceBetween={0}
+                                    className="!flex !p-0"
                                 >
                                     {order.items.map((item) => (
-                                        <SwiperSlide key={item.id}>
+                                        <SwiperSlide
+                                            key={item.id}
+                                            className="!w-fit !m-0 !p-0"
+                                        >
                                             <div className="group flex flex-col gap-4 items-start p-4 rounded relative bg-white dark:bg-gray-900 shadow-md hover:shadow-xl transition-all duration-300">
                                                 <Link href={`/book/${item.book.id}`}>
                                                     <div className="w-full flex gap-4">
@@ -304,7 +298,7 @@ function Cart() {
                                         </button>
                                     )}
                                     <span className="ml-2 p-1 border-2 border-gray-200 dark:border-gray-500 rounded-full">
-                                        <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400"/>
+                                        <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400" />
                                     </span>
                                 </div>
                             </div>

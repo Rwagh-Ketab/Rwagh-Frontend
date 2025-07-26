@@ -1,5 +1,5 @@
 'use client'
-import { Pagination, FreeMode } from 'swiper/modules'
+import { FreeMode } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import Card from './Card'
 import CardSkeleton from './CardSkeleton'
@@ -47,28 +47,17 @@ export default function Slider({ data }: { data: Item[] }) {
             </div>
             <div className='w-full flex items-center justify-center'>
               <Swiper
-                slidesPerView={Math.min(3, item.books.length)}
-                spaceBetween={20}
+                modules={[FreeMode]}
                 freeMode={true}
-                breakpoints={{
-                  640: {
-                    slidesPerView: Math.min(1, item.books.length),
-                    spaceBetween: 10
-                  },
-                  768: {
-                    slidesPerView: Math.min(5, item.books.length),
-                    spaceBetween: 20
-                  },
-                  1024: {
-                    slidesPerView: Math.min(7, item.books.length),
-                    spaceBetween: 30
-                  }
-                }}
-                modules={[FreeMode, Pagination]}
-                className='mySwiper'
+                slidesPerView="auto"
+                spaceBetween={0}
+                className="!flex !p-0"
               >
                 {item.books.map(book => (
-                  <SwiperSlide key={book.id}>
+                  <SwiperSlide
+                    key={item.id}
+                    className="!w-fit !m-0 !p-0"
+                  >
                     <Card
                       id={book.id}
                       title={book.title}
