@@ -38,6 +38,7 @@ import {
   Archive,
   File,
   List,
+  MoveLeft,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -151,141 +152,117 @@ export default function Header() {
                     </svg>
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="w-72 sm:w-80">
-                  <SheetHeader>
-                    <SheetTitle className="text-right flex justify-between items-center">
-                      <Link href={'/'} onClick={() => {
-                        setOpen(false)
-                      }}>رواق</Link>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                          setTheme(theme === "dark" ? "light" : "dark")
-                        }
-                      >
-                        <Moon className="dark:hidden" />
-                        <Sun className="hidden dark:inline-block" />
-                      </Button>
-                    </SheetTitle>
-                  </SheetHeader>
-                  <div className="mt-4 flex flex-col gap-3">
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => {
-                          setOpen(false);
-                        }}
-                        className="flex  items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
-                      >
-                        {link.icon}
-                        {link.text}
-                      </Link>
-                    ))}
-
-                    <Sheet open={openCategories} onOpenChange={setOpenCategories}>
-                      <div className="md:hidden relative">
-                        <SheetTrigger asChild>
-                          <button
-                            className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
-                          >
-                            <div className="flex gap-2 justify-center items-center">
-                              <List className="w-4 h-4" />
-                              <span>دسته بندی</span>
-                            </div>
-                          </button>
-                        </SheetTrigger>
-
-                        <SheetContent side="right" className="w-[200px]">
-                          <h4 className="text-sm mt-3 px-4 font-medium text-right">لیست دسته بندی</h4>
-                          <Separator />
-                          <ScrollArea className="min-h-screen">
-                            <div className="mt-4 space-y-2" dir="rtl">
-                              {categories.map((item) => (
-                                <Link
-                                  key={item.id}
-                                  href={`/category/${item.id}`}
-                                  onClick={() => {
-                                    setOpenCategories(false)
-                                    setOpen(false)
-                                  }}
-                                  className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
-                                >
-                                  {item.icon}
-                                  {item.title}
-                                </Link>
-                              ))}
-                            </div>
-                          </ScrollArea>
-                        </SheetContent>
-                      </div>
-                    </Sheet>
-
-                    {/* دسکتاپ - نمایش با هاور */}
-                    <div className="hidden md:block group relative">
-                      <span className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm cursor-pointer">
-                        دسته بندی
-                      </span>
-                      <div className="absolute z-50 hidden group-hover:block mt-2 w-64 rounded-md border bg-white dark:bg-black shadow-lg">
-                        <ScrollArea className="h-72">
-                          <div className="p-4">
-                            <h4 className="mb-4 text-sm font-medium">
-                              لیست دسته بندی
-                            </h4>
-                            {categories.map((item) => (
-                              <Link
-                                key={item.id}
-                                href={`/category/${item.id}`}
-                                className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
-                              >
-                                {item.icon}
-                                {item.title}
-                              </Link>
-                            ))}
-                          </div>
-                        </ScrollArea>
-                      </div>
+                {openCategories
+                  ?
+                  <SheetContent side="right" className="w-72 sm:w-80">
+                    <div className="w-full flex justify-between items-center relative">
+                      <h4 className="text-sm mt-3 px-4 font-medium text-right">لیست دسته بندی</h4>
+                      <button className="text-[20px] absolute top-4 left-5" onClick={() => { setOpenCategories(false) }}><MoveLeft size={15} /></button>
                     </div>
+                    <Separator />
+                    <ScrollArea className="min-h-screen">
+                      <div className="mt-4 space-y-2" dir="rtl">
+                        {categories.map((item) => (
+                          <Link
+                            key={item.id}
+                            href={`/category/${item.id}`}
+                            onClick={() => {
+                              setOpenCategories(false)
+                              setOpen(false)
+                            }}
+                            className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                          >
+                            {item.icon}
+                            {item.title}
+                          </Link>
+                        ))}
+                      </div>
+                      <button
+                        className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                      >
+                      </button>
+                    </ScrollArea>
+                  </SheetContent>
+                  :
+                  <SheetContent side="right" className="w-72 sm:w-80">
+                    <SheetHeader>
+                      <SheetTitle className="text-right flex justify-between items-center">
+                        <Link href={'/'} onClick={() => {
+                          setOpen(false)
+                        }}>رواق</Link>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            setTheme(theme === "dark" ? "light" : "dark")
+                          }
+                        >
+                          <Moon className="dark:hidden" />
+                          <Sun className="hidden dark:inline-block" />
+                        </Button>
+                      </SheetTitle>
+                    </SheetHeader>
+                    <div className="mt-4 flex flex-col gap-3">
+                      {navLinks.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => {
+                            setOpen(false);
+                          }}
+                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
+                        >
+                          {link.icon}
+                          {link.text}
+                        </Link>
+                      ))}
 
-                    {access && (
-                      <Link
-                        onClick={() => {
-                          setOpen(false);
-                        }}
-                        href="/post"
-                        className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
-                      >
-                        <BookPlus size={18} />
-                        افزودن کتاب جدید
-                      </Link>
-                    )}
-                  </div>
-                  <div className="mt-6 mx-3">
-                    {access ? (
-                      <Button
-                        onClick={() => {
-                          logout();
-                          setOpen(false);
-                        }}
-                        variant="destructive"
-                        className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
-                      >
-                        خروج از حساب
-                      </Button>
-                    ) : (
-                      <Button
-                        onClick={() => {
-                          router.push("/login");
-                          setOpen(false);
-                        }}
-                        className="w-full  bg-[#00A693] hover:bg-[#008974]"
-                      >
-                        ورود / ثبت‌نام
-                      </Button>
-                    )}
-                  </div>
-                </SheetContent>
+                      <button
+                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
+                        <List className="w-4 h-4" />
+                        <span>دسته بندی</span>
+                      </button>
+
+                      {access && (
+                        <Link
+                          onClick={() => {
+                            setOpen(false);
+                          }}
+                          href="/post"
+                          className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
+                        >
+                          <BookPlus size={18} />
+                          افزودن کتاب جدید
+                        </Link>
+                      )}
+                    </div>
+                    <div className="mt-6 mx-3">
+                      {access ? (
+                        <Button
+                          onClick={() => {
+                            logout();
+                            setOpen(false);
+                          }}
+                          variant="destructive"
+                          className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
+                        >
+                          خروج از حساب
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={() => {
+                            router.push("/login");
+                            setOpen(false);
+                          }}
+                          className="w-full  bg-[#00A693] hover:bg-[#008974]"
+                        >
+                          ورود / ثبت‌نام
+                        </Button>
+                      )}
+                    </div>
+                  </SheetContent>
+                }
+
               </Sheet>
 
               {/* Desktop Auth Buttons */}
