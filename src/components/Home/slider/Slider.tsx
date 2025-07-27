@@ -53,9 +53,9 @@ export default function Slider({ data }: { data: Item[] }) {
                 spaceBetween={0}
                 className="!flex !p-0"
               >
-                {item.books.map(book => (
+                {item.books.map((book,index) => (
                   <SwiperSlide
-                    key={item.id}
+                    key={index}
                     className="!w-fit !m-0 !p-0"
                   >
                     <Card
