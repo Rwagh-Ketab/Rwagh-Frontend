@@ -155,7 +155,8 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-whit rounded-xl transition-all      ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
+        className={`w-full sm:w-40 flex items-center justify-center px-4 py-3 text-sm font-medium bg-[#00A693] text-whit rounded-xl transition-all 
+          ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
       ${loading ? 'opacity-50 cursor-not-allowed' : ''}
     `}
       >
