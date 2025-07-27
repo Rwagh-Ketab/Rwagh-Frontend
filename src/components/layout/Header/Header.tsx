@@ -104,7 +104,7 @@ export default function Header() {
       localStorage.removeItem("refresh");
       setAccess('');
       toast.success("!با موفقیت خارج شدید");
-    } catch {}
+    } catch { }
   };
 
   const navLinks = [
@@ -186,10 +186,12 @@ export default function Header() {
                   </svg>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-72 sm:w-80">
+              <SheetContent side="right" className="w-72 sm:w-80">
                 <SheetHeader>
                   <SheetTitle className="text-right flex justify-between items-center">
-                    <span>منو</span>
+                    <Link href={'/'} onClick={() => {
+                      setOpen(false)
+                    }}>رواق</Link>
                     <Button
                       variant="ghost"
                       size="icon"
