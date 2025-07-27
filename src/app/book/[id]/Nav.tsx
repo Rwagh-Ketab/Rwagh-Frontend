@@ -155,8 +155,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-64 flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold duration-200
-      ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
+        className={`w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-whit rounded-xl transition-all      ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
       ${loading ? 'opacity-50 cursor-not-allowed' : ''}
     `}
       >
@@ -176,7 +175,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
         isMine && (
           <button
             onClick={() => router.push(`/book/${id}/update`)}
-            className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white dark:bg-blue-700 dark:hover:bg-blue-600 rounded-xl transition-all"
+            className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-whit rounded-xl transition-all"
           >
             بروزرسانی کتاب
           </button>
