@@ -8,6 +8,10 @@ import Link from 'next/link'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
+import { useFormik } from 'formik'
+import * as Yup from 'yup'
+import toPersianDigits from '@/toPersionDigit'
+import toEnglishDigits from '@/toEnglishDigit'
 
 interface Order {
     id: number
@@ -40,8 +44,62 @@ function Form({ id }: { id: number }) {
     const { access } = useContext(AppContext)
     const [data, setData] = useState<Order>()
     const [loading, setLoading] = useState(true)
-    const [shipping_cost, setShipping] = useState<number>(0)
 
+    const formik = useFormik({
+        initialValues: {
+            shipping_cost: ''
+        },
+        validationSchema: Yup.object({
+            shipping_cost: Yup.string().required('نباید این فیلد خالی باشید')
+        }),
+        onSubmit: (values) => {
+
+            const finish_buy = async () => {
+                try {
+                    const res = await axios.post(
+                        `${BASE_URL}/payment/invoices/${id}/action/`,
+                        {
+                            action: 'approve',
+                            shipping_cost: values.shipping_cost,
+                        },
+                        {
+                            headers: {
+                                ...(access && { Authorization: `Bearer ${access}` }),
+                            },
+                        }
+                    )
+                    console.log('res is:::');
+
+                    console.log(res)
+
+                    setData((pre) => pre ? { ...pre, status: 2, status_display: 'تایید پیش فاکتور' } : pre)
+
+                } catch (err) {
+                    console.error(err)
+                    if (axios.isAxiosError(err) && err.response?.status == 409) {
+                        const books = err.response.data.invoiced_books;
+                        let invoiced_books_name = ''
+
+                        for (let index = 0; index < books.length; index++) {
+                            const element = books[index];
+
+                            invoiced_books_name += element.title
+                            if (index < books.length - 1)
+                                invoiced_books_name += ','
+                        }
+                        console.log(invoiced_books_name);
+
+                        toast.error(`کتاب  '${invoiced_books_name}'  قبلا رزرو شده است`, {
+                            style: {
+                                fontSize: '12px'
+                            }
+                        })
+                    }
+                }
+            }
+            finish_buy()
+        }
+    })
 
     useEffect(() => {
         const fetchData = async () => {
@@ -49,6 +107,8 @@ function Form({ id }: { id: number }) {
                 const res = await axios.get(`${BASE_URL}/payment/seller-invoices/${id}/`, {
                     headers: { ...(access && { Authorization: `Bearer ${access}` }) }
                 })
+                console.log(res.data);
+
                 setData(res.data)
             } catch (err) {
                 console.error(err)
@@ -59,53 +119,6 @@ function Form({ id }: { id: number }) {
 
         fetchData()
     }, [access, id])
-
-
-    const finish_buy = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        try {
-            const res = await axios.post(
-                `${BASE_URL}/payment/invoices/${id}/action/`,
-                {
-                    action: 'approve',
-                    shipping_cost: shipping_cost,
-                },
-                {
-                    headers: {
-                        ...(access && { Authorization: `Bearer ${access}` }),
-                    },
-                }
-            )
-            console.log('res is:::');
-
-            console.log(res)
-
-            setData((pre) => pre ? { ...pre, status: 2, status_display: 'تایید پیش فاکتور' } : pre)
-
-            // toast.success(`پیش‌فاکتور برای ${data?.buyer.first_name} ${data?.buyer.last_name} تایید شد. لطفاً منتظر پرداخت خریدار بمانید.`)
-        } catch (err) {
-            console.error(err)
-            if (axios.isAxiosError(err) && err.response?.status == 409) {
-                const books = err.response.data.invoiced_books;
-                let invoiced_books_name = ''
-
-                for (let index = 0; index < books.length; index++) {
-                    const element = books[index];
-
-                    invoiced_books_name += element.title
-                    if (index < books.length - 1)
-                        invoiced_books_name += ','
-                }
-                console.log(invoiced_books_name);
-
-                toast.error(`کتاب  '${invoiced_books_name}'  قبلا رزرو شده است`, {
-                    style: {
-                        fontSize: '12px'
-                    }
-                })
-            }
-        }
-    }
 
 
     if (loading) {
@@ -187,18 +200,27 @@ function Form({ id }: { id: number }) {
             </table>
 
             {data.status === 1 && (
-                <form onSubmit={finish_buy} className="mt-6 space-y-4 print:hidden">
+                <form onSubmit={formik.handleSubmit} className="mt-6 space-y-4 print:hidden">
                     <label htmlFor="shipping" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                         هزینه حمل و نقل: (تومان)
                     </label>
                     <input
-                        id="shipping"
+                        id="shipping_cost"
                         type="number"
-                        onChange={(e) => setShipping(Number(e.target.value))}
-                        value={shipping_cost}
-                        className="w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white"
-                        placeholder="به تومان"
+                        onBlur={formik.handleBlur}
+                        onChange={(e) =>
+                            formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))
+                        }
+                        value={toPersianDigits(formik.values.shipping_cost)}
+                        className={`${formik.errors.shipping_cost && formik.touched.shipping_cost
+                                ? 'border-red-600'
+                                : 'border-gray-300'
+                            } w-full p-2 border dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white`}
+                        placeholder="هزینه ارسال"
                     />
+                    {formik.errors.shipping_cost && formik.touched.shipping_cost && (
+                        <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
+                    )}
                     <button
                         type="submit"
                         className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition"
