@@ -36,7 +36,9 @@ import {
   Coffee,
   Feather,
   Archive,
-  File
+  File,
+  List,
+  ChevronRight
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -219,54 +221,32 @@ export default function Header() {
                     </Link>
                   ))}
 
-                  {/* دسته بندی‌ها */}
-                  <div className="relative w-fit">
-                    {/* موبایل - باز/بسته با کلیک */}
-                    <div className="md:hidden">
-                      <button
-                        onClick={() => setOpenCategories((prev) => !prev)}
-                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
-                      >
-                        دسته بندی
-                      </button>
-                      {openCategories && (
-                        <ScrollArea className="h-72 mt-2 w-full rounded-md border">
+
+                  <div className="md:hidden relative">
+                    <button
+                      onClick={() => setOpenCategories((prev) => !prev)}
+                      className="flex items-center justify-between border px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                    >
+                      <div className="flex gap-2 justify-center items-center">
+                        <List className="w-4 h-4" />
+                        <span>دسته بندی</span>
+                      </div>
+                      <ChevronRight
+                        className={`w-5 h-5 transform transition-all duration-300 ease-in-out
+    ${openCategories ? 'rotate-90 opacity-100' : 'rotate-0 opacity-70'}`}
+                      />
+                    </button>
+
+                    {openCategories && (
+                      <div className="absolute top-full left-0 z-50 mt-2 w-full">
+                        <ScrollArea className="h-72 w-full rounded-md border bg-white shadow-md dark:bg-gray-900">
                           <div className="p-4">
-                            <h4 className="mb-4 text-sm font-medium">
-                              لیست دسته بندی
-                            </h4>
                             {categories.map((item) => (
                               <Link
                                 key={item.id}
                                 href={`/category/${item.id}`}
                                 onClick={() => setOpen(false)}
-                                className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
-                              >
-                                {item.icon}
-                                {item.title}
-                              </Link>
-                            ))}
-                          </div>
-                        </ScrollArea>
-                      )}
-                    </div>
-
-                    {/* دسکتاپ - نمایش با هاور */}
-                    <div className="hidden md:block group relative">
-                      <span className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm cursor-pointer">
-                        دسته بندی
-                      </span>
-                      <div className="absolute z-50 hidden group-hover:block mt-2 w-64 rounded-md border bg-white dark:bg-black shadow-lg">
-                        <ScrollArea className="h-72">
-                          <div className="p-4">
-                            <h4 className="mb-4 text-sm font-medium">
-                              لیست دسته بندی
-                            </h4>
-                            {categories.map((item) => (
-                              <Link
-                                key={item.id}
-                                href={`/category/${item.id}`}
-                                className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                                className="flex flex-row-reverse items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
                               >
                                 {item.icon}
                                 {item.title}
@@ -275,6 +255,32 @@ export default function Header() {
                           </div>
                         </ScrollArea>
                       </div>
+                    )}
+                  </div>
+
+                  {/* دسکتاپ - نمایش با هاور */}
+                  <div className="hidden md:block group relative">
+                    <span className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm cursor-pointer">
+                      دسته بندی
+                    </span>
+                    <div className="absolute z-50 hidden group-hover:block mt-2 w-64 rounded-md border bg-white dark:bg-black shadow-lg">
+                      <ScrollArea className="h-72">
+                        <div className="p-4">
+                          <h4 className="mb-4 text-sm font-medium">
+                            لیست دسته بندی
+                          </h4>
+                          {categories.map((item) => (
+                            <Link
+                              key={item.id}
+                              href={`/category/${item.id}`}
+                              className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                            >
+                              {item.icon}
+                              {item.title}
+                            </Link>
+                          ))}
+                        </div>
+                      </ScrollArea>
                     </div>
                   </div>
 
