@@ -191,7 +191,7 @@ function FormSection() {
               <Button
                 type='submit'
                 disabled={loading}
-                className='w-full text-white bg-[#00A693] dark:bg-[#00A693] hover:opacity-90 hover:bg-[#00A693] transition'
+                className='w-full text-white bg-[#00A693] hover:opacity-90 transition'
               >
                 {loading ? 'در حال ثبت‌نام...' : 'ثبت‌نام'}
               </Button>

@@ -147,7 +147,7 @@ function Form({ id }: { id: number }) {
                 <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
                 <p>📍 آدرس: {data.address.address_line}</p>
                 <p>🏤 کدپستی: {data.address.postal_code}</p>
-                <p>💰 مبلغ کل: <strong className="text-green-600 dark:text-green-400">
+                <p>💰 مبلغ کل: <strong className="text-[#00A693]">
                     {toPersianNumber(data.total_price).toLocaleString()} تومان
                 </strong></p>
             </section>

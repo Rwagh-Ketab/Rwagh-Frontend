@@ -104,7 +104,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
               <div className="flex justify-center gap-4">
                 <button
                   onClick={() => { if (!loading) delete_by_force() }}
-                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
+                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-[#00A693] hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
                 >
                   ادامه
                 </button>
@@ -150,14 +150,14 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
         peeking: { y: '0%', cursor: 'pointer' }
       }}
       transition={{ duration: 0.2 }}
-      className="bottom-0 z-10 w-full backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 flex flex-col sm:flex-row justify-center items-center gap-3"
+      className="bottom-0 z-10 w-full backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 flex  sm:flex-row justify-center items-center gap-3"
     >
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-64 flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold transition-colors duration-200
-      ${isMine || in_cart ? 'bg-red-600 hover:bg-red-700' : 'bg-green-500 dark:bg-green-700 hover:bg-green-600 dark:hover:bg-green-600'}
-      ${loading ? 'opacity-50 cursor-not-allowed' : 'text-white dark:text-gray-100'}
+        className={`w-full sm:w-64 flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold duration-200
+      ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
+      ${loading ? 'opacity-50 cursor-not-allowed' : ''}
     `}
       >
         {loading && (

@@ -90,7 +90,7 @@ function Page() {
               <Link href={`/cart/buyer-invoices/${order.id}`} className="flex flex-col space-y-2">
                 <h2 className="text-xl font-bold text-gray-800 dark:text-white">
                   مبلغ کل:{' '}
-                  <span className="text-green-600">
+                  <span className="text-[#00A693]">
                     {toPersianNumber(order.total_price).toLocaleString()}
                   </span>{' '}
                   تومان

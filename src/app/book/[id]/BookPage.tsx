@@ -88,7 +88,7 @@ export default function BookPage({ id }: { id: number }) {
               <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
               <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
             </div>
-            <button className='text-[#52CC6D] dark:text-green-500 text-xl/relaxed'>
+            <button className='text-[#00A693] text-xl/relaxed'>
               {toPersianNumber(data.sale_price)} تومان
             </button>
           </div>

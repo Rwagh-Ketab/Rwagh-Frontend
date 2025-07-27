@@ -216,7 +216,7 @@ function Cart() {
                             <div key={order.id} className="dark:bg-gray-800 dark:border-gray-700 border rounded-3xl p-3 bg-white space-y-4 transition-all duration-300">
                                 <div className="relative flex justify-between">
                                     <div className="absolute top-5 z-30 left-5 flex justify-between">
-                                        <h2 className="text-xl font-bold text-gray-800 dark:text-gray-700 text-[13px] p-2 rounded-2xl px-4 bg-gray-300">
+                                        <h2 className="text-xl font-bold text-[#00A693] text-[13px] p-2 rounded-2xl px-4 bg-gray-300">
                                             <span className="">{toPersianNumber(order.total_price).toLocaleString()}</span> تومان
                                         </h2>
                                     </div>
