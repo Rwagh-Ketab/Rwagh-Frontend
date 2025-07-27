@@ -46,7 +46,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
         fetchPosts(page)
     }, [page])
 
-    if (!posts) {
+    if (posts.length == 0) {
         return (<div className='w-full flex justify-center items-center'>
             <EmptyComponent />
         </div>)

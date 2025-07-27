@@ -45,7 +45,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
     fetchPosts(page)
   }, [page])
 
-  if (!posts) {
+  if (posts.length == 0) {
     return (<div className='w-full flex justify-center items-center'>
       <EmptyComponent />
     </div>)
