@@ -10,7 +10,6 @@ import BASE_URL from '@/const/config'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import { ArrowRight } from 'lucide-react'
-import { Button } from '../ui/button'
 
 export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Dispatch<SetStateAction<number>> }) {
     const { access } = useContext(AppContext)
@@ -79,9 +78,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                 </strong></p>
             </section>
 
-            <Button variant={'link'} onClick={() => { setId(-1) }} className='absolute top-3 right-3'>
-                برگشتن به صفحه فاکتورها <ArrowRight />
-            </Button>
+            <ArrowRight size={25} onClick={() => { setId(-1) }} className='absolute top-8 right-5' />
 
 
             <table className="w-full text-sm border-t border-gray-300 dark:border-gray-600">

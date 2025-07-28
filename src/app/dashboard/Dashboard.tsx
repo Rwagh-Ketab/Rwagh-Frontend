@@ -98,7 +98,7 @@ function Dashboard() {
               </Card>
             </Link>
 
-            <Link href="/dashboard/mybook">
+            <Link href="/invoices">
               <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
                 <CardHeader>
                   <p className="text-sm text-muted-foreground font-medium">مشاهده فاکتورهای من</p>

@@ -41,17 +41,17 @@ export default function InvoiceList() {
                         <button
                             onClick={() => setId(index)}
                             key={index}
-                            className="relative w-full bg-white dark:bg-gray-800 justify-start rounded p-4 gap-4 flex"
+                            className="relative w-full bg-white dark:bg-gray-800 rounded p-4 gap-4 flex"
                         >
-                            <div>
-                                <p className="text-sm text-gray-500 dark:text-gray-300">
+                            <div className='flex flex-col'>
+                                <p className="text-sm flex-start text-gray-500 dark:text-gray-300">
                                     شماره فاکتور: <span className="font-bold text-gray-900 dark:text-white">{invoice.id}</span>
                                 </p>
                                 <p className="text-sm mt-1 text-gray-600 dark:text-gray-400">
                                     وضعیت: <span className="font-medium">{invoice.status_display}</span>
                                 </p>
                             </div>
-                            <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                            <div className="text-[12px] absolute top-5 left-5 flex flex-wrap items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                                 <span className="font-medium">
                                     {invoice.tag === 'seller' ? 'فروشنده' : 'خریدار'}
                                 </span>

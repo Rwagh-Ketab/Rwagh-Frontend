@@ -11,7 +11,6 @@ import * as Yup from 'yup'
 import toEnglishDigits from '@/toEnglishDigit'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
-import { Button } from '../ui/button'
 import { ArrowRight } from 'lucide-react'
 
 export default function SellerInvoice({ data, setId }: { data: invoice, setId: Dispatch<SetStateAction<number>> }) {
@@ -102,9 +101,7 @@ export default function SellerInvoice({ data, setId }: { data: invoice, setId: D
                 </p>
             </section>
 
-            <Button variant={'link'} onClick={() => { setId(-1) }} className='absolute top-3 right-3'>
-                برگشتن به صفحه فاکتورها <ArrowRight />
-            </Button>
+            <ArrowRight size={25} onClick={() => { setId(-1) }} className='absolute top-8 right-5' />
 
 
             <table className="w-full text-sm border-t border-gray-300 dark:border-gray-600">
