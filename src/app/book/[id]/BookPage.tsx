@@ -30,9 +30,9 @@ export default function BookPage({ id }: { id: number }) {
             ...(access && { Authorization: `Bearer ${access}` })
           }
         })
-        const relatedBookData = await axios.get(`${BASE_URL}/bookcase/books/${data.id}/related/`)
-        console.log('ralated book data : ');
-        console.log(relatedBookData.data.results);
+
+        const relatedBookData = await axios.get(`${BASE_URL}/bookcase/books/${data.id}/related/`,
+          { headers: { Authorization: `Bearer ${access}` } })
 
         setData(data)
         setRelatedBook(relatedBookData.data.results)

@@ -116,7 +116,7 @@ export default function SellerInvoice({ data, setId }: { data: invoice, setId: D
                     {data.cart.items.map(item => (
                         <tr key={item.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
                             <td className="py-2 px-3 text-right">
-                                <Link href={`/book/${item.id}`}>
+                                <Link href={`/book/${item.book.id}`}>
                                     {item.book.title}
                                 </Link>
                             </td>
