@@ -11,8 +11,11 @@ import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
 import { Funnel } from 'lucide-react'
-import { Drawer, DrawerContent, DrawerHeader } from '@/components/ui/drawer'
+import { Drawer, DrawerContent, DrawerFooter, DrawerHeader } from '@/components/ui/drawer'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
+import { Button } from '@/components/ui/button'
+import { category } from '../post/category'
+import { province } from '../post/province'
 
 interface Post {
   id: number
@@ -36,6 +39,11 @@ const Infinite = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const controllerRef = useRef<AbortController | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(true)
+
+  // state for filter data
+  const [priceRange, setPriceRange] = useState<number[]>([20000, 60000]);
+  const [categoryNumber, setCategoryNumber] = useState<number | string>('')
+  const [provinceFilter, setProvinceFilter] = useState<string>('')
 
   const [debouncedSearch] = useDebounce(searchTerm, 500)
 
@@ -184,41 +192,59 @@ const Infinite = () => {
       )}
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <DrawerHeader>
+        <DrawerHeader className="text-xl font-semibold p-6 border-b border-gray-200">
           فیلترکردن
         </DrawerHeader>
-        <DrawerContent>
-          <div className='w-full flex p-6 gap-3'>
-            <div className='w-[50%]'>
-              <select className='w-full'>
-                <option>
-                  یزد
-                </option>
-                <option>
-                  تهران
-                </option>
+
+        <DrawerContent className="p-6 space-y-6">
+          <div className="flex gap-4">
+            <div className="w-1/2">
+              <select
+                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                onChange={(e) => setProvinceFilter(e.target.value)}
+              >
+                <option value=''>انتخاب شهر</option>
+                {province.map((item, index) => (
+                  <option value={item.value} key={index}>
+                    {item.display_name}
+                  </option>
+                ))}
               </select>
             </div>
-            <div className='w-[50%]'>
-              <select className='w-full'>
-                <option>
-                  انتخاب دسته بندی
-                </option>
-                <option>
-                  آموزشی
-                </option>
-                <option>
-                  درسی
-                </option>
+
+            <div className="w-1/2">
+              <select
+                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                onChange={(e) => setCategoryNumber(e.target.value)}
+              >
+                <option value=''>انتخاب دسته بندی</option>
+                {category.map((item, index) => (
+                  <option value={item.value} key={index}>
+                    {item.display_name}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
-          <PriceRangeSlider />
+
+          <PriceRangeSlider value={priceRange} setValue={setPriceRange} />
+
+          <DrawerFooter className="pt-4 border-t border-gray-200">
+            <Button
+              className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition-colors"
+              onClick={() => {
+                console.log(priceRange);
+                console.log(provinceFilter);
+                console.log(categoryNumber);
+              }}
+            >
+              اعمال فیلتر
+            </Button>
+          </DrawerFooter>
         </DrawerContent>
       </Drawer>
 
     </div>
-
   )
 }
 

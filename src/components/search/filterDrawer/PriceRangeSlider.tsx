@@ -1,11 +1,10 @@
 'use client'
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import Slider from '@mui/material/Slider';
 import Box from '@mui/material/Box';
 import toPersianDigits from '@/toPersionDigit';
 
-export default function PriceRangeSlider() {
-  const [value, setValue] = React.useState<number[]>([20000, 60000]);
+export default function PriceRangeSlider({ value, setValue }: { value: number[], setValue: Dispatch<SetStateAction<number[]>> }) {
 
   const handleChange = (_event: Event, newValue: number | number[]) => {
     setValue(newValue as number[]);
