@@ -2,6 +2,7 @@
 import React from 'react';
 import Slider from '@mui/material/Slider';
 import Box from '@mui/material/Box';
+import toPersianDigits from '@/toPersionDigit';
 
 export default function PriceRangeSlider() {
   const [value, setValue] = React.useState<number[]>([20000, 60000]);
@@ -11,7 +12,7 @@ export default function PriceRangeSlider() {
   };
 
   const formatCurrency = (value: number): string => {
-    return `${value.toLocaleString()} تومان`;
+    return `${toPersianDigits(String(value)).toLocaleString()} تومان`;
   };
 
   return (
@@ -25,16 +26,9 @@ export default function PriceRangeSlider() {
         max={100000}
         step={1000}
       />
-      <div style={{ marginTop: 16 }}>
-        محدوده قیمت: {formatCurrency(value[0])} - {formatCurrency(value[1])}
+      <div className=''>
+        محدوده قیمت: {formatCurrency(value[0])} تا {formatCurrency(value[1])}
       </div>
-
-      <button
-        onClick={() => {
-          console.log(value);
-        }}>
-        click me
-      </button>
     </Box>
   );
 }

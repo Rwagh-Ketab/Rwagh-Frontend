@@ -1,7 +1,5 @@
 'use client'
-import TopFooter from '@/components/Home/slider/Slider'
 import type React from 'react'
-
 import { toPersianNumber } from '../../convertNumberToPersion'
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
@@ -12,6 +10,9 @@ import Image from 'next/image'
 import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
+import { Funnel } from 'lucide-react'
+import { Drawer, DrawerContent, DrawerHeader } from '@/components/ui/drawer'
+import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 
 interface Post {
   id: number
@@ -33,8 +34,8 @@ const Infinite = () => {
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const [footerData, setFooterData] = useState([])
   const controllerRef = useRef<AbortController | null>(null)
+  const [drawerOpen, setDrawerOpen] = useState(true)
 
   const [debouncedSearch] = useDebounce(searchTerm, 500)
 
@@ -76,20 +77,6 @@ const Infinite = () => {
     fetchPosts(page, debouncedSearch)
   }, [page, debouncedSearch])
 
-  useEffect(() => {
-    const fetch_footerData = async () => {
-      try {
-        const data = await axios.get(`${BASE_URL}/api/v1/bookcase/books/?page_size=100`)
-        setFooterData(data.data.results)
-      } catch (error) {
-        console.error('Failed to fetch footer data:', error)
-        setFooterData([])
-      }
-    }
-
-    fetch_footerData()
-  }, [])
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchTerm.length > 0) {
       setPosts([])
@@ -122,14 +109,12 @@ const Infinite = () => {
           }}
           onKeyDown={handleKeyDown}
         />
-        {searchTerm && (
-          <button
-            onClick={() => setSearchTerm('')}
-            className='absolute top-3 left-3 text-xl text-gray-500 hover:text-red-500'
-          >
-            ×
-          </button>
-        )}
+        <button
+          onClick={() => setDrawerOpen(true)}
+          className='absolute top-3 left-3 text-xl text-gray-500 hover:text-red-500'
+        >
+          <Funnel />
+        </button>
       </motion.div>
 
       {/* Posts Grid */}
@@ -139,13 +124,13 @@ const Infinite = () => {
         hasMore={hasMore}
         loader={<LoadingSkeleton />}
         endMessage={
-          <div className='text-center py-4 text-gray-400'>پایان لیست</div>
+          <div></div>
         }
       >
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
           {posts.map((post, index) => (
             <motion.div
-              key={post.id}
+              key={index}
               variants={cardVariants}
               initial='hidden'
               animate='visible'
@@ -198,13 +183,42 @@ const Infinite = () => {
         </motion.div>
       )}
 
-      {/* Footer */}
-      {footerData.length > 0 && (
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}>
-          <TopFooter data={footerData} />
-        </motion.div>
-      )}
+      <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <DrawerHeader>
+          فیلترکردن
+        </DrawerHeader>
+        <DrawerContent>
+          <div className='w-full flex p-6 gap-3'>
+            <div className='w-[50%]'>
+              <select className='w-full'>
+                <option>
+                  یزد
+                </option>
+                <option>
+                  تهران
+                </option>
+              </select>
+            </div>
+            <div className='w-[50%]'>
+              <select className='w-full'>
+                <option>
+                  انتخاب دسته بندی
+                </option>
+                <option>
+                  آموزشی
+                </option>
+                <option>
+                  درسی
+                </option>
+              </select>
+            </div>
+          </div>
+          <PriceRangeSlider />
+        </DrawerContent>
+      </Drawer>
+
     </div>
+
   )
 }
 
