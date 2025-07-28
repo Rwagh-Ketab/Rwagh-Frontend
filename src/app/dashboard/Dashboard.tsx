@@ -87,7 +87,7 @@ function Dashboard() {
               <CardContent className="text-foreground font-semibold">{toPersianDigits(data.phone_number)}</CardContent>
             </Card>
 
-            <Link href="/dashboard/mybook">
+            <Link href="/invoices">
               <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
                 <CardHeader>
                   <p className="text-sm text-muted-foreground font-medium">مشاهده کتاب های من</p>
