@@ -37,8 +37,14 @@ export interface Book {
     author: string;
     sale_price: number;
     province: string;
-    front_image: string;
-    back_image: string;
+    front_image_details: {
+        id: number,
+        image: string
+    };
+    back_image_details: {
+        id: number,
+        image: string
+    };
     description: string;
     created_at: string;
     updated_at: string;
@@ -222,7 +228,7 @@ function Cart() {
                                     </div>
                                     <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">
                                         <Link href={`/book/${order.id}/${order.seller.id}?first_name=${order.seller.first_name}&last_name=${order.seller.last_name}`}>
-                                            <Store size={25}/>
+                                            <Store size={25} />
                                         </Link>
                                         <div className="flex flex-col gap-0 space-y-2 text-[12px]">
                                             <span>{order.seller.first_name} {order.seller.last_name}</span>
@@ -248,7 +254,7 @@ function Cart() {
                                                     <div className="w-full flex gap-4">
                                                         <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 shadow-sm group-hover:scale-105 transition-transform duration-300">
                                                             <Image
-                                                                src={item.book.front_image}
+                                                                src={item.book.front_image_details.image}
                                                                 alt={item.book.title}
                                                                 fill
                                                                 className="object-cover rounded-xl"

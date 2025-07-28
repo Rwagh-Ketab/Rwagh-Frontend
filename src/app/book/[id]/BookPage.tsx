@@ -147,7 +147,7 @@ export default function BookPage({ id }: { id: number }) {
                   <Card
                     id={book.id}
                     title={book.title}
-                    front_image={book.front_image}
+                    front_image={book.front_image_details.image}
                     sale_price={book.sale_price}
                     author={book.author}
                     province={book.province}
