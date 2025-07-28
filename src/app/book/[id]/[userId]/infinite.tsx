@@ -8,21 +8,13 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import { useSearchParams } from 'next/navigation'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
-
-type Post = {
-    id: string
-    front_image: string
-    title: string
-    author: string
-    province: string
-    sale_price: number
-}
+import { Tbook } from '@/components/types/Book'
 
 const Infinite = ({ id_person }: { id_person: number }) => {
     const searchParams = useSearchParams();
     const first_name = searchParams.get('first_name')
     const last_name = searchParams.get('last_name')
-    const [posts, setPosts] = useState<Post[]>([])
+    const [posts, setPosts] = useState<Tbook[]>([])
     const [hasMore, setHasMore] = useState(true)
     const [page, setPage] = useState(1)
 
@@ -98,7 +90,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                                 <Image
                                     width={300}
                                     height={192}
-                                    src={post.front_image}
+                                    src={post.front_image_details.image}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     alt={`Cover of ${post.title}`}
                                     priority={false}

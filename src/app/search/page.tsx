@@ -16,15 +16,7 @@ import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import { Button } from '@/components/ui/button'
 import { category } from '../post/category'
 import { province } from '../post/province'
-
-interface Post {
-  id: number
-  title: string
-  author: string
-  province: string
-  sale_price: number
-  front_image: string
-}
+import { Tbook } from '@/components/types/Book'
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95 },
@@ -32,7 +24,7 @@ const cardVariants = {
 }
 
 const Infinite = () => {
-  const [posts, setPosts] = useState<Post[]>([])
+  const [posts, setPosts] = useState<Tbook[]>([])
   const [hasMore, setHasMore] = useState(true)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
@@ -152,7 +144,7 @@ const Infinite = () => {
                 className='bg-white dark:bg-gray-800 rounded-xl shadow-md p-3 flex gap-3 hover:shadow-xl transition duration-300'
               >
                 <Image
-                  src={post.front_image}
+                  src={post.front_image_details.image}
                   alt={post.title}
                   width={10000}
                   height={1400000}

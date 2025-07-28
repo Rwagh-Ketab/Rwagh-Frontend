@@ -6,12 +6,12 @@ import CardSkeleton from './CardSkeleton'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import Link from 'next/link'
-import { Tdata } from '@/app/book/[id]/BookPage'
+import { Tbook } from '@/components/types/Book'
 
 interface Item {
   id: string
   title: string
-  books: Tdata[]
+  books: Tbook[]
 }
 
 export default function Slider({ data }: { data: Item[] }) {

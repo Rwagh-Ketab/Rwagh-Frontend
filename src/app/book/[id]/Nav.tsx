@@ -6,11 +6,11 @@ import { AppContext } from '../../../context/AppContext'
 import toast from 'react-hot-toast'
 import Image from 'next/image'
 import loadingSvg from '../../../assets/loading.svg'
-import { Tdata } from './BookPage'
 import { useRouter } from 'next/navigation'
 import BASE_URL from '@/const/config'
+import { Tbook } from '@/components/types/Book'
 
-export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tdata, setData: React.Dispatch<React.SetStateAction<Tdata | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
+export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
   const [loading, setLoading] = useState(false)
   const { scrollY } = useScroll()

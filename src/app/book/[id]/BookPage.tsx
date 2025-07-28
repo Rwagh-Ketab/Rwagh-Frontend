@@ -14,43 +14,10 @@ import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Book } from '@/app/cart/page'
-
-export type Tdata = {
-  id: number
-  title: string
-  author: string
-  sale_price: number
-  category: number
-  category_title: string
-  description: string
-  province: string
-  front_image_details: {
-    id: number,
-    image: string
-  }
-  back_image_details: {
-    id: number,
-    image: string
-  }
-  condition: string
-  page_number: string
-  publish_year: string
-  publisher: string
-  real_price: number
-  traslator: string
-  is_mine: boolean
-  in_cart: boolean
-  in_invoice: boolean
-  created_by: {
-    last_name: string
-    first_name: string
-    phone_number: string
-    id: number
-  }
-}
+import { Tbook } from '@/components/types/Book'
 
 export default function BookPage({ id }: { id: number }) {
-  const [data, setData] = useState<Tdata>()
+  const [data, setData] = useState<Tbook>()
   const [loading, setLoading] = useState(true)
   const [relatedBook, setRelatedBook] = useState<Book[]>([])
   const { access } = useContext(AppContext)

@@ -7,18 +7,10 @@ import { useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
-
-type post = {
-  id: string
-  front_image: string
-  title: string
-  author: string
-  province: string
-  sale_price: number
-}
+import { Tbook } from '@/components/types/Book'
 
 const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
-  const [posts, setPosts] = useState<post[]>([])
+  const [posts, setPosts] = useState<Tbook[]>([])
   const [hasMore, setHasMore] = useState(true)
   const [page, setPage] = useState(1)
 
@@ -97,7 +89,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
               <Image
                 width={100}
                 height={10}
-                src={post.front_image}
+                src={post.front_image_details.image}
                 className='rounded w-[100px] h-[160px]'
                 alt={post.title} // Use the title as an alt text for better accessibility
               />

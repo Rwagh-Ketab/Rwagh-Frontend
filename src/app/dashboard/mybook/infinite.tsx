@@ -8,19 +8,11 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
+import { Tbook } from '@/components/types/Book'
 
-type post = {
-  id: string
-  front_image: string
-  title: string
-  author: string
-  province: string
-  sale_price: number
-  status: number
-}
 
 const Infinite = () => {
-  const [posts, setPosts] = useState<post[]>([])
+  const [posts, setPosts] = useState<Tbook[]>([])
   const [hasMore, setHasMore] = useState(true)
   const [page, setPage] = useState(1)
   const { access } = useContext(AppContext)
@@ -108,7 +100,7 @@ const Infinite = () => {
               <Image
                 width={100}
                 height={10}
-                src={post.front_image}
+                src={post.front_image_details.image}
                 className='rounded w-[100px] h-[160px]'
                 alt={post.title} // Use the title as an alt text for better accessibility
               />
