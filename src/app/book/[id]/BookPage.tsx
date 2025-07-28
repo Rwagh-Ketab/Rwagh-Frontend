@@ -24,8 +24,14 @@ export type Tdata = {
   category_title: string
   description: string
   province: string
-  front_image: string
-  back_image: string
+  front_image_details: {
+    id: number,
+    image: string
+  }
+  back_image_details: {
+    id: number,
+    image: string
+  }
   condition: string
   page_number: string
   publish_year: string

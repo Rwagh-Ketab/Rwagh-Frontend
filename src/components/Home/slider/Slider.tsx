@@ -53,7 +53,7 @@ export default function Slider({ data }: { data: Item[] }) {
                 spaceBetween={0}
                 className="!flex !p-0"
               >
-                {item.books.map((book,index) => (
+                {item.books.map((book, index) => (
                   <SwiperSlide
                     key={index}
                     className="!w-fit !m-0 !p-0"
@@ -61,7 +61,7 @@ export default function Slider({ data }: { data: Item[] }) {
                     <Card
                       id={book.id}
                       title={book.title}
-                      front_image={book.front_image}
+                      front_image={book.front_image_details.image}
                       sale_price={book.sale_price}
                       author={book.author}
                       province={book.province}

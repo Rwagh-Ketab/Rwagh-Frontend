@@ -14,6 +14,7 @@ export default function Home() {
     const fetchData = async () => {
       await axios.get(`${BASE_URL}/bookcase/featured-categories/`)
         .then((res) => {
+          console.log(res.data);
           setBooks(res.data)
         })
     };

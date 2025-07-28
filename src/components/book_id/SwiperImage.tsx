@@ -12,13 +12,19 @@ import Image from 'next/image'
 
 type SwiperProps = {
   data: {
-    front_image: string
-    back_image: string
+    front_image_details: {
+      id: number,
+      image: string
+    }
+    back_image_details: {
+      id: number,
+      image: string
+    }
   }
 }
 
 export default function SwiperImage({ data }: SwiperProps) {
-  if (!data || (!data.front_image && !data.back_image)) {
+  if (!data || (!data.front_image_details && !data.back_image_details)) {
     return <div className='text-center p-4 text-gray-500'>تصویری موجود نیست</div>
   }
 
@@ -31,11 +37,11 @@ export default function SwiperImage({ data }: SwiperProps) {
         modules={[Pagination]}
         className='mySwiper'
       >
-        {data.front_image && (
+        {data.front_image_details && (
           <SwiperSlide>
             <div className='relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-lg overflow-hidden'>
               <Image
-                src={data.front_image}
+                src={data.front_image_details.image}
                 alt='جلد جلو'
                 fill
                 className='object-contain'
@@ -44,11 +50,11 @@ export default function SwiperImage({ data }: SwiperProps) {
           </SwiperSlide>
         )}
 
-        {data.back_image && (
+        {data.back_image_details && (
           <SwiperSlide>
             <div className='relative w-full h-[300px] sm:h-[400px] md:h-[500px] rounded-lg overflow-hidden'>
               <Image
-                src={data.back_image}
+                src={data.back_image_details.image}
                 alt='جلد پشت'
                 fill
                 className='object-contain'
