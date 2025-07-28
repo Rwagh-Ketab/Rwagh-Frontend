@@ -1,7 +1,5 @@
 'use client'
-import TopFooter from '@/components/Home/slider/Slider'
 import type React from 'react'
-
 import { toPersianNumber } from '../../convertNumberToPersion'
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
@@ -12,6 +10,12 @@ import Image from 'next/image'
 import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
+import { Funnel } from 'lucide-react'
+import { Drawer, DrawerContent, DrawerFooter } from '@/components/ui/drawer'
+import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
+import { Button } from '@/components/ui/button'
+import { category } from '../post/category'
+import { province } from '../post/province'
 
 interface Post {
   id: number
@@ -33,8 +37,13 @@ const Infinite = () => {
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const [footerData, setFooterData] = useState([])
   const controllerRef = useRef<AbortController | null>(null)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  // state for filter data
+  const [priceRange, setPriceRange] = useState<number[]>([20000, 60000]);
+  const [categoryNumber, setCategoryNumber] = useState<number | string>('')
+  const [provinceFilter, setProvinceFilter] = useState<string>('')
 
   const [debouncedSearch] = useDebounce(searchTerm, 500)
 
@@ -49,11 +58,14 @@ const Infinite = () => {
 
     try {
       const { data } = await axios.get(
-        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}`,
+        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`,
         { signal: newController.signal }
       )
 
-      if (search && pageNum === 1) {
+      console.log(data);
+
+
+      if (pageNum === 1) {
         setPosts(data.results)
       } else {
         setPosts(prevPosts => [...prevPosts, ...data.results])
@@ -75,20 +87,6 @@ const Infinite = () => {
   useEffect(() => {
     fetchPosts(page, debouncedSearch)
   }, [page, debouncedSearch])
-
-  useEffect(() => {
-    const fetch_footerData = async () => {
-      try {
-        const data = await axios.get(`${BASE_URL}/api/v1/bookcase/books/?page_size=100`)
-        setFooterData(data.data.results)
-      } catch (error) {
-        console.error('Failed to fetch footer data:', error)
-        setFooterData([])
-      }
-    }
-
-    fetch_footerData()
-  }, [])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchTerm.length > 0) {
@@ -122,14 +120,12 @@ const Infinite = () => {
           }}
           onKeyDown={handleKeyDown}
         />
-        {searchTerm && (
-          <button
-            onClick={() => setSearchTerm('')}
-            className='absolute top-3 left-3 text-xl text-gray-500 hover:text-red-500'
-          >
-            ×
-          </button>
-        )}
+        <button
+          onClick={() => setDrawerOpen(true)}
+          className='absolute top-3 left-3 text-xl text-gray-500 hover:text-[#00A693]'
+        >
+          <Funnel />
+        </button>
       </motion.div>
 
       {/* Posts Grid */}
@@ -139,13 +135,13 @@ const Infinite = () => {
         hasMore={hasMore}
         loader={<LoadingSkeleton />}
         endMessage={
-          <div className='text-center py-4 text-gray-400'>پایان لیست</div>
+          <div></div>
         }
       >
         <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
           {posts.map((post, index) => (
             <motion.div
-              key={post.id}
+              key={index}
               variants={cardVariants}
               initial='hidden'
               animate='visible'
@@ -198,12 +194,63 @@ const Infinite = () => {
         </motion.div>
       )}
 
-      {/* Footer */}
-      {footerData.length > 0 && (
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}>
-          <TopFooter data={footerData} />
-        </motion.div>
-      )}
+      <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
+
+        <DrawerContent className="p-6 space-y-6">
+          <div className="flex gap-4">
+            <div className="w-1/2">
+              <select
+                value={provinceFilter}
+                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                onChange={(e) => setProvinceFilter(e.target.value)}
+              >
+                <option value=''>انتخاب شهر</option>
+                {province.map((item, index) => (
+                  <option value={item.value} key={index}>
+                    {item.display_name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="w-1/2">
+              <select
+                value={categoryNumber}
+                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                onChange={(e) => setCategoryNumber(e.target.value)}
+              >
+                <option value=''>انتخاب دسته بندی</option>
+                {category.map((item, index) => (
+                  <option value={item.value} key={index}>
+                    {item.display_name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <PriceRangeSlider value={priceRange} setValue={setPriceRange} />
+
+          <DrawerFooter className="pt-4 border-t border-gray-200">
+            <Button
+              className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition-colors"
+              onClick={() => {
+                console.log(priceRange);
+                console.log(provinceFilter);
+                console.log(categoryNumber);
+                setPage(1)
+                setDrawerOpen(false)
+                setLoading(true)
+
+                fetchPosts(1, debouncedSearch)
+              }}
+            >
+              اعمال فیلتر
+            </Button>
+          </DrawerFooter>
+        </DrawerContent>
+      </Drawer>
+
     </div>
   )
 }
