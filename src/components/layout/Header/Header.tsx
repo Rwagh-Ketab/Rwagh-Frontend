@@ -162,7 +162,8 @@ export default function Header() {
                         {categories.map((item) => (
                           <Link
                             key={item.id}
-                            href={`/category/${item.id}`}
+                            // href={`/category/${item.id}`}
+                            href={'/search?category'}
                             onClick={() => {
                               setOpenCategories(false)
                               setOpen(false)

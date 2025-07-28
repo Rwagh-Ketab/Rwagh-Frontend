@@ -4,12 +4,12 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: iran;
-  src: url(../font/Vazirmatn-Regular.ttf);
+  font-family: shabnam;
+  src: url(../font/Shabnam.ttf);
 }
 
 body {
-  font-family: iran;
+  font-family: 'shabnam';
   direction: rtl;
 }
 
