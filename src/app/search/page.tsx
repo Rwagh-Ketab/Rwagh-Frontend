@@ -11,7 +11,7 @@ import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
 import { Funnel } from 'lucide-react'
-import { Drawer, DrawerContent, DrawerFooter, DrawerHeader } from '@/components/ui/drawer'
+import { Drawer, DrawerContent, DrawerFooter } from '@/components/ui/drawer'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import { Button } from '@/components/ui/button'
 import { category } from '../post/category'
@@ -38,7 +38,7 @@ const Infinite = () => {
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
   const controllerRef = useRef<AbortController | null>(null)
-  const [drawerOpen, setDrawerOpen] = useState(true)
+  const [drawerOpen, setDrawerOpen] = useState(false)
 
   // state for filter data
   const [priceRange, setPriceRange] = useState<number[]>([20000, 60000]);
@@ -58,11 +58,14 @@ const Infinite = () => {
 
     try {
       const { data } = await axios.get(
-        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}`,
+        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`,
         { signal: newController.signal }
       )
 
-      if (search && pageNum === 1) {
+      console.log(data);
+
+
+      if (pageNum === 1) {
         setPosts(data.results)
       } else {
         setPosts(prevPosts => [...prevPosts, ...data.results])
@@ -119,7 +122,7 @@ const Infinite = () => {
         />
         <button
           onClick={() => setDrawerOpen(true)}
-          className='absolute top-3 left-3 text-xl text-gray-500 hover:text-red-500'
+          className='absolute top-3 left-3 text-xl text-gray-500 hover:text-[#00A693]'
         >
           <Funnel />
         </button>
@@ -192,14 +195,12 @@ const Infinite = () => {
       )}
 
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <DrawerHeader className="text-xl font-semibold p-6 border-b border-gray-200">
-          فیلترکردن
-        </DrawerHeader>
 
         <DrawerContent className="p-6 space-y-6">
           <div className="flex gap-4">
             <div className="w-1/2">
               <select
+                value={provinceFilter}
                 className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 onChange={(e) => setProvinceFilter(e.target.value)}
               >
@@ -214,6 +215,7 @@ const Infinite = () => {
 
             <div className="w-1/2">
               <select
+                value={categoryNumber}
                 className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 onChange={(e) => setCategoryNumber(e.target.value)}
               >
@@ -236,6 +238,11 @@ const Infinite = () => {
                 console.log(priceRange);
                 console.log(provinceFilter);
                 console.log(categoryNumber);
+                setPage(1)
+                setDrawerOpen(false)
+                setLoading(true)
+
+                fetchPosts(1, debouncedSearch)
               }}
             >
               اعمال فیلتر
