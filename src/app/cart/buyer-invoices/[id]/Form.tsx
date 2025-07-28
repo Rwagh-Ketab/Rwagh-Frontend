@@ -176,7 +176,7 @@ function Form({ id }: { id: number }) {
                                 </Link>
                             </td>
 
-                            <td className="py-2 px-3 text-right text-green-700 dark:text-green-400">
+                            <td className="py-2 px-3 text-right">
                                 {toPersianNumber(item.book.sale_price).toLocaleString()} تومان
                             </td>
                         </tr>

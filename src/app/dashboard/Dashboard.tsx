@@ -97,6 +97,17 @@ function Dashboard() {
                 </CardContent>
               </Card>
             </Link>
+
+            <Link href="/dashboard/mybook">
+              <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
+                <CardHeader>
+                  <p className="text-sm text-muted-foreground font-medium">مشاهده فاکتورهای من</p>
+                </CardHeader>
+                <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
+                  رفتن به فاکتورها →
+                </CardContent>
+              </Card>
+            </Link>
           </div>
         )}
 

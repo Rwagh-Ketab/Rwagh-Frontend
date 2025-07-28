@@ -249,10 +249,10 @@ function Cart() {
                                             key={item.id}
                                             className="!w-fit !m-0 !p-0"
                                         >
-                                            <div className="group flex flex-col gap-4 items-start p-4 rounded relative shadow-md hover:shadow-xl transition-all duration-300">
+                                            <div className="group flex flex-col gap-4 items-start p-4 rounded relative transition-all duration-300">
                                                 <Link href={`/book/${item.book.id}`}>
                                                     <div className="w-full flex gap-4">
-                                                        <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 shadow-sm group-hover:scale-105 transition-transform duration-300">
+                                                        <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 group-hover:scale-105 transition-transform duration-300">
                                                             <Image
                                                                 src={item.book.front_image_details.image}
                                                                 alt={item.book.title}

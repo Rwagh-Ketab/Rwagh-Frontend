@@ -10,7 +10,6 @@ import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import toPersianDigits from '@/toPersionDigit'
 import toEnglishDigits from '@/toEnglishDigit'
 
 interface Order {
@@ -24,6 +23,7 @@ interface Order {
         first_name: string
         last_name: string
     }
+    shipping_cost: number
     status: number
     status_display: string
     cart: {
@@ -72,7 +72,17 @@ function Form({ id }: { id: number }) {
 
                     console.log(res)
 
-                    setData((pre) => pre ? { ...pre, status: 2, status_display: 'تایید پیش فاکتور' } : pre)
+                    setData((pre) =>
+                        pre
+                            ? {
+                                ...pre,
+                                status: 2,
+                                status_display: 'تایید پیش فاکتور',
+                                shipping_cost: Number(values.shipping_cost),
+                                total_price: pre.total_price + Number(values.shipping_cost),
+                            }
+                            : pre
+                    )
 
                 } catch (err) {
                     console.error(err)
@@ -162,9 +172,11 @@ function Form({ id }: { id: number }) {
                 <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
                 <p>📍 آدرس: {data.address.address_line}</p>
                 <p>🏤 کدپستی: {data.address.postal_code}</p>
+                <p>🚚 هزینه ارسال: {toPersianNumber(data.shipping_cost)} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
                     {toPersianNumber(data.total_price).toLocaleString()} تومان
-                </strong></p>
+                </strong>
+                </p>
             </section>
 
 
@@ -191,7 +203,7 @@ function Form({ id }: { id: number }) {
                                 </Link>
                             </td>
 
-                            <td className="py-2 px-3 text-right text-green-700 dark:text-green-400">
+                            <td className="py-2 px-3 text-right">
                                 {toPersianNumber(item.book.sale_price).toLocaleString()} تومان
                             </td>
                         </tr>
@@ -206,15 +218,16 @@ function Form({ id }: { id: number }) {
                     </label>
                     <input
                         id="shipping_cost"
-                        type="number"
-                        onBlur={formik.handleBlur}
-                        onChange={(e) =>
+                        type="text"
+                        inputMode="numeric"
+                        value={formik.values.shipping_cost}
+                        onChange={(e) => {
                             formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))
-                        }
-                        value={toPersianDigits(formik.values.shipping_cost)}
+                        }}
+                        onBlur={formik.handleBlur}
                         className={`${formik.errors.shipping_cost && formik.touched.shipping_cost
-                                ? 'border-red-600'
-                                : 'border-gray-300'
+                            ? 'border-red-600'
+                            : 'border-gray-300'
                             } w-full p-2 border dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white`}
                         placeholder="هزینه ارسال"
                     />

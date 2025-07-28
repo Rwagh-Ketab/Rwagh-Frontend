@@ -185,15 +185,13 @@ const Infinite = () => {
           <Empty />
         </motion.div>
       )}
-
       <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
-
-        <DrawerContent className="p-6 space-y-6">
+        <DrawerContent className="p-6 space-y-6 bg-white dark:bg-gray-900 text-black dark:text-white">
           <div className="flex gap-4">
             <div className="w-1/2">
               <select
                 value={provinceFilter}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-black dark:text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 onChange={(e) => setProvinceFilter(e.target.value)}
               >
                 <option value=''>انتخاب شهر</option>
@@ -208,7 +206,7 @@ const Infinite = () => {
             <div className="w-1/2">
               <select
                 value={categoryNumber}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-black dark:text-white rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                 onChange={(e) => setCategoryNumber(e.target.value)}
               >
                 <option value=''>انتخاب دسته بندی</option>
@@ -223,17 +221,16 @@ const Infinite = () => {
 
           <PriceRangeSlider value={priceRange} setValue={setPriceRange} />
 
-          <DrawerFooter className="pt-4 border-t border-gray-200">
+          <DrawerFooter className="pt-4 border-t border-gray-200 dark:border-gray-700">
             <Button
               className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition-colors"
               onClick={() => {
+                setPosts([])
                 console.log(priceRange);
                 console.log(provinceFilter);
                 console.log(categoryNumber);
                 setPage(1)
                 setDrawerOpen(false)
-                setLoading(true)
-
                 fetchPosts(1, debouncedSearch)
               }}
             >
