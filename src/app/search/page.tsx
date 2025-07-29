@@ -10,7 +10,7 @@ import Image from 'next/image'
 import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
-import { Funnel } from 'lucide-react'
+import { CircleXIcon, Funnel } from 'lucide-react'
 import { Drawer, DrawerContent, DrawerFooter } from '@/components/ui/drawer'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import { Button } from '@/components/ui/button'
@@ -18,6 +18,7 @@ import { category } from '../post/category'
 import { province } from '../post/province'
 import { Tbook } from '@/components/types/Book'
 import { useSearchParams } from 'next/navigation'
+import toPersianDigits from '@/toPersionDigit'
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95 },
@@ -36,7 +37,7 @@ const Infinite = () => {
 
   // state for filter data
   const [priceRange, setPriceRange] = useState<number[]>([0, 10000000]);
-  const [categoryNumber, setCategoryNumber] = useState<number | string>('')
+  const [categoryNumber, setCategoryNumber] = useState<string>('')
   const [provinceFilter, setProvinceFilter] = useState<string>('')
 
   const [debouncedSearch] = useDebounce(searchTerm, 500)
@@ -79,15 +80,15 @@ const Infinite = () => {
   }
 
   useEffect(() => {
-    const categorySearchParam = searchParams.get('category')
+    const cat = searchParams.get('category')
+    if (cat) setCategoryNumber(cat)
+  }, [searchParams])
 
-    if (categorySearchParam) {
-      setDrawerOpen(true)
-      setCategoryNumber(categorySearchParam)
-    }
-
-    fetchPosts(page, debouncedSearch)
-  }, [page, debouncedSearch , searchParams.get('category')])
+  useEffect(() => {
+    setPosts([])
+    setPage(1)
+    fetchPosts(1, debouncedSearch)
+  }, [page, debouncedSearch, categoryNumber, provinceFilter, priceRange])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchTerm.length > 0) {
@@ -104,7 +105,7 @@ const Infinite = () => {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className='relative my-4'
+        className='relative mt-4'
       >
         <input
           type='text'
@@ -128,6 +129,39 @@ const Infinite = () => {
           <Funnel />
         </button>
       </motion.div>
+
+      <div className='w-full my-2 gap-2 grid grid-cols-2'>
+        {categoryNumber.length != 0 && (
+          <Button onClick={() => { setCategoryNumber('') }} className=' bg-gray-500 dark:bg-gray-700 dark:text-gray-200 flex gap-2 p-2 rounded-3xl justify-center items-center'>
+            <span className='pr-1'>{category[Number(categoryNumber) - 1].display_name}</span>
+            <CircleXIcon size={20} />
+          </Button>
+        )}
+        {provinceFilter.length != 0 && (
+          <Button onClick={() => { setProvinceFilter('') }} className='bg-gray-500 dark:bg-gray-700 dark:text-gray-200 flex gap-2 p-2 rounded-3xl justify-center items-center'>
+            <span className='pr-1'>{provinceFilter}</span>
+            <CircleXIcon size={20} />
+          </Button>
+        )}
+        {priceRange[0] != 0 && (
+          <Button
+            onClick={() => setPriceRange([0, priceRange[1]])}
+            className='bg-gray-500 dark:bg-gray-700 dark:text-gray-200 flex gap-2 p-2 rounded-3xl justify-center items-center'
+          >
+            <span className='pr-1'>حداقل قیمت: {toPersianDigits(priceRange[0].toLocaleString())}</span>
+            <CircleXIcon size={20} />
+          </Button>
+        )}
+        {priceRange[1] != 10000000 && (
+          <Button
+            onClick={() => setPriceRange([priceRange[0], 10000000])}
+            className='bg-gray-500 dark:bg-gray-700 dark:text-gray-200 flex gap-2 p-2 rounded-3xl justify-center items-center'
+          >
+            <span className='pr-1'>حداکثر قیمت: {toPersianDigits(priceRange[1].toLocaleString())}</span>
+            <CircleXIcon size={20} />
+          </Button>
+        )}
+      </div>
 
       {/* Posts Grid */}
       <InfiniteScroll
