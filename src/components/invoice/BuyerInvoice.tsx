@@ -73,6 +73,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                 <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
                 <p>📍 آدرس: {data.address.address_line}</p>
                 <p>🏤 کدپستی: {data.address.postal_code}</p>
+                <p>🚚 هزینه ارسال: {toPersianNumber(data.shipping_cost)} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
                     {toPersianNumber(data.total_price).toLocaleString()} تومان
                 </strong></p>
