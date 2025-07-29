@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { category } from '../post/category'
 import { province } from '../post/province'
 import { Tbook } from '@/components/types/Book'
+import { useSearchParams } from 'next/navigation'
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95 },
@@ -31,6 +32,7 @@ const Infinite = () => {
   const [searchTerm, setSearchTerm] = useState('')
   const controllerRef = useRef<AbortController | null>(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const searchParams = useSearchParams()
 
   // state for filter data
   const [priceRange, setPriceRange] = useState<number[]>([0, 10000000]);
@@ -77,8 +79,15 @@ const Infinite = () => {
   }
 
   useEffect(() => {
+    const categorySearchParam = searchParams.get('category')
+
+    if (categorySearchParam) {
+      setDrawerOpen(true)
+      setCategoryNumber(categorySearchParam)
+    }
+
     fetchPosts(page, debouncedSearch)
-  }, [page, debouncedSearch])
+  }, [page, debouncedSearch , searchParams.get('category')])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchTerm.length > 0) {

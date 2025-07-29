@@ -39,7 +39,7 @@ export default function Slider({ data }: { data: Item[] }) {
                 {item.title}
               </h2>
               <Link
-                href={`/category/${item.id}`}
+                href={`/search?category=${item.id}`}
                 className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
               >
                 مشاهده‌همه {'>'}
@@ -72,7 +72,8 @@ export default function Slider({ data }: { data: Item[] }) {
             </div>
           </div>
         ))
-      )}
-    </div>
+      )
+      }
+    </div >
   )
 }

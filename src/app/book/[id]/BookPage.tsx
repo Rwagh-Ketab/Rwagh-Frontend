@@ -92,7 +92,7 @@ export default function BookPage({ id }: { id: number }) {
               دسته بندی مرتبط
             </h2>
             <Link
-              href={`/category/${data.category}`}
+              href={`/search?category=${data.category}`}
               className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
             >
               مشاهده‌همه {'>'}
