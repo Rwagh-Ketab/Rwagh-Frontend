@@ -11,7 +11,7 @@ export default function PriceRangeSlider({ value, setValue }: { value: number[],
   };
 
   const formatCurrency = (value: number): string => {
-    return `${toPersianDigits(String(value)).toLocaleString()} تومان`;
+    return `${toPersianDigits(String(value).toLocaleString())} تومان`;
   };
 
   return (
@@ -22,11 +22,11 @@ export default function PriceRangeSlider({ value, setValue }: { value: number[],
         valueLabelDisplay="on"
         valueLabelFormat={formatCurrency}
         min={0}
-        max={100000}
-        step={1000}
+        max={10000000}
+        step={100000}
       />
       <div className=''>
-        محدوده قیمت: {formatCurrency(value[0])} تا {formatCurrency(value[1])}
+        محدوده قیمت: {toPersianDigits(value[0].toLocaleString())} تا {toPersianDigits(value[1].toLocaleString())}
       </div>
     </Box>
   );

@@ -33,7 +33,7 @@ const Infinite = () => {
   const [drawerOpen, setDrawerOpen] = useState(false)
 
   // state for filter data
-  const [priceRange, setPriceRange] = useState<number[]>([20000, 60000]);
+  const [priceRange, setPriceRange] = useState<number[]>([0, 10000000]);
   const [categoryNumber, setCategoryNumber] = useState<number | string>('')
   const [provinceFilter, setProvinceFilter] = useState<string>('')
 
