@@ -177,7 +177,7 @@ const BookForm = () => {
               {...formik.getFieldProps(id)}
               className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent text-gray-800 dark:text-white appearance-none'
             >
-              {data.map((item: { value: string; display_name: string }) => (
+              {data.map((item) => (
                 <option key={item.value} value={item.value}>
                   {item.display_name}
                 </option>
