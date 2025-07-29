@@ -11,7 +11,7 @@ import Empty from '../../assets/Empty/Empty'
 import { useDebounce } from 'use-debounce'
 import BASE_URL from '../../const/config'
 import { CircleXIcon, Funnel } from 'lucide-react'
-import { Drawer, DrawerContent, DrawerFooter } from '@/components/ui/drawer'
+import { Drawer, DrawerContent } from '@/components/ui/drawer'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import { Button } from '@/components/ui/button'
 import { category } from '../post/category'
@@ -88,7 +88,12 @@ const Infinite = () => {
     setPosts([])
     setPage(1)
     fetchPosts(1, debouncedSearch)
-  }, [page, debouncedSearch, categoryNumber, provinceFilter, priceRange])
+  }, [categoryNumber, provinceFilter, priceRange])
+
+
+  useEffect(() => {
+    fetchPosts(page, debouncedSearch)
+  }, [page, debouncedSearch])
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchTerm.length > 0) {
@@ -263,23 +268,6 @@ const Infinite = () => {
           </div>
 
           <PriceRangeSlider value={priceRange} setValue={setPriceRange} />
-
-          <DrawerFooter className="pt-4 border-t border-gray-200 dark:border-gray-700">
-            <Button
-              className="w-full bg-blue-600 text-white py-3 rounded-md hover:bg-blue-700 transition-colors"
-              onClick={() => {
-                setPosts([])
-                console.log(priceRange);
-                console.log(provinceFilter);
-                console.log(categoryNumber);
-                setPage(1)
-                setDrawerOpen(false)
-                fetchPosts(1, debouncedSearch)
-              }}
-            >
-              اعمال فیلتر
-            </Button>
-          </DrawerFooter>
         </DrawerContent>
       </Drawer>
 
