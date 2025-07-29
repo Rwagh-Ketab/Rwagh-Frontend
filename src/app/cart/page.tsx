@@ -223,7 +223,7 @@ function Cart() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-7">
+                                <div className="grid grid-cols-4 ml-10 md:grid-cols-7">
                                     {order.items.map((item, index) => (
                                         <div key={index} className="p-4 relative">
                                             <Link href={`/book/${item.book.id}`}>
