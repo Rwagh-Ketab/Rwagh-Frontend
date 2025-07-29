@@ -6,10 +6,7 @@ import { AppContext } from "../../context/AppContext"
 import Image from "next/image"
 import { toPersianNumber } from "@/convertNumberToPersion"
 import { ArrowLeft, Store, Trash2 } from 'lucide-react'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { FreeMode } from "swiper/modules"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import loading_img from '../../assets/loading.svg'
 import Modal, { addressT } from "@/components/Modal/modal"
 import BASE_URL from "@/const/config"
@@ -87,7 +84,6 @@ function Cart() {
     const { access } = useContext(AppContext)
     const [data, setData] = useState<Order[]>([])
     const [loading, setLoading] = useState(true)
-    const router = useRouter()
     const [loading_button, set_loading_button] = useState(false)
     const [showModal, setShowModal] = useState(false)
     const [select_cart_id, set_select_cart_id] = useState<number | null>(null)
@@ -203,16 +199,7 @@ function Cart() {
                     ))}
                 </div>
             ) : (
-                <>
-                    <div className="flex w-full justify-center gap-4 mt-4">
-                        <button onClick={() => { router.push('/cart/seller-invoices') }} className="bg-blue-600 text-white px-6 py-2 rounded-xl shadow-md hover:bg-blue-700 transition-all duration-200  text-[14px]">
-                            فاکتورهای خریدار
-                        </button>
-                        <button onClick={() => { router.push('/cart/buyer-invoices') }} className="bg-gray-100 text-gray-800 px-6 py-2 rounded-xl shadow-md hover:bg-gray-200 transition-all duration-200 text-[14px]">
-                            فاکتورهایی فروشنده
-                        </button>
-                    </div>
-
+                <div>
                     {data.length === 0 ? (
                         <div className='w-full flex justify-center items-center'>
                             <EmptyComponent />
@@ -222,7 +209,7 @@ function Cart() {
                             <div key={order.id} className="dark:bg-gray-800 dark:border-gray-700 border rounded-3xl p-3 bg-white space-y-4 transition-all duration-300">
                                 <div className="relative flex justify-between">
                                     <div className="absolute top-5 z-30 left-5 flex justify-between">
-                                        <h2 className="text-xl font-bold text-[#00A693] text-[13px] p-2 rounded-2xl px-4 bg-gray-300">
+                                        <h2 className="text-xl font-bold text-[#00A693] text-[13px] p-2 rounded-2xl px-4 bg-gray-300 dark:bg-gray-700">
                                             <span className="">{toPersianNumber(order.total_price).toLocaleString()}</span> تومان
                                         </h2>
                                     </div>
@@ -236,43 +223,31 @@ function Cart() {
                                         </div>
                                     </div>
                                 </div>
-
-                                <Swiper
-                                    modules={[FreeMode]}
-                                    freeMode={true}
-                                    slidesPerView="auto"
-                                    spaceBetween={0}
-                                    className="!flex !p-0"
-                                >
-                                    {order.items.map((item) => (
-                                        <SwiperSlide
-                                            key={item.id}
-                                            className="!w-fit !m-0 !p-0"
-                                        >
-                                            <div className="group flex flex-col gap-4 items-start p-4 rounded relative transition-all duration-300">
-                                                <Link href={`/book/${item.book.id}`}>
-                                                    <div className="w-full flex gap-4">
-                                                        <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 group-hover:scale-105 transition-transform duration-300">
-                                                            <Image
-                                                                src={item.book.front_image_details.image}
-                                                                alt={item.book.title}
-                                                                fill
-                                                                className="object-cover rounded-xl"
-                                                            />
-                                                        </div>
+                                <div className="grid grid-cols-7">
+                                    {order.items.map((item, index) => (
+                                        <div key={index} className="p-4 relative">
+                                            <Link href={`/book/${item.book.id}`}>
+                                                <div className="">
+                                                    <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 group-hover:scale-105 transition-transform duration-300">
+                                                        <Image
+                                                            src={item.book.front_image_details.image}
+                                                            alt={item.book.title}
+                                                            fill
+                                                            className="object-cover rounded-xl"
+                                                        />
                                                     </div>
-                                                </Link>
-                                                <button
-                                                    onClick={() => delete_book_in_cart(item.book.id)}
-                                                    className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition-colors duration-200 p-2 rounded-full bg-red-50 dark:bg-red-900 hover:bg-red-100 dark:hover:bg-red-800"
-                                                    title="حذف از سبد خرید"
-                                                >
-                                                    <Trash2 size={18} />
-                                                </button>
-                                            </div>
-                                        </SwiperSlide>
+                                                </div>
+                                            </Link>
+                                            <button
+                                                onClick={() => delete_book_in_cart(item.book.id)}
+                                                className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition-colors duration-200 p-2 rounded-full bg-red-50 dark:bg-red-900 hover:bg-red-100 dark:hover:bg-red-800"
+                                                title="حذف از سبد خرید"
+                                            >
+                                                <Trash2 size={18} />
+                                            </button>
+                                        </div>
                                     ))}
-                                </Swiper>
+                                </div>
 
                                 <div className="w-full flex justify-between bg-gray-300 dark:bg-gray-700 p-2 rounded-3xl">
                                     {order.is_invoiced ? (
@@ -300,7 +275,7 @@ function Cart() {
                             </div>
                         ))
                     )}
-                </>
+                </div>
             )}
 
             {/* ✅ Dialog for confirming invoice addition */}
