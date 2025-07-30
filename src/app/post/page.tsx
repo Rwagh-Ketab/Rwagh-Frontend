@@ -45,7 +45,9 @@ const BookForm = () => {
     category: Yup.string().required('دسته بندی نباید خالی باشد'),
     sale_price: Yup.string().required('قیمت کتاب نباید خالی باشد'),
     province: Yup.string().required('استان نباید خالی باشد'),
-    description: Yup.string().max(100, 'به حداکثر رسیدید!')
+    description: Yup.string().max(100, 'به حداکثر رسیدید!'),
+    front_image_asset: Yup.number().min(0, 'ابتدا عکس روی کتاب را بارگذاری کنید').required('تصویر روی کتاب اجباری است.'),
+    back_image_asset: Yup.number().min(0, 'ابتدا عکس پشت کتاب را بارگذاری کنید').required('عکس پشت کتاب اجباری است.')
   })
 
   const formik = useFormik<BookData>({
@@ -181,6 +183,18 @@ const BookForm = () => {
         <ImageCropper formik={formik} tag={'روی کتاب'} formikValue={'front_image_asset'} />
         <ImageCropper formik={formik} tag={'پشت کتاب'} formikValue={'back_image_asset'} />
       </div>
+
+      {formik.errors.front_image_asset && formik.touched.front_image_asset && (
+        <p className='text-red-500 text-xs mt-1 text-right'>
+          {formik.errors.front_image_asset}
+        </p>
+      )}
+
+      {formik.errors.back_image_asset && formik.touched.back_image_asset && (
+        <p className='text-red-500 text-xs mt-1 text-right mb-2'>
+          {formik.errors.back_image_asset}
+        </p>
+      )}
 
       {/* OPTIONAL FIELDS */}
       <div className='mb-6'>
