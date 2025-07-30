@@ -3,12 +3,12 @@
 import React, { useState, useCallback, useContext } from "react";
 import Cropper from "react-easy-crop";
 import Slider from "@mui/material/Slider";
-import Button from "@mui/material/Button";
 import getCroppedImg from "./cropImage";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import axios from "axios";
 import BASE_URL from "@/const/config";
 import { AppContext } from "@/context/AppContext";
+import { Button } from "@/components/ui/button";
 
 const ImageCropper = ({ formik, tag, formikValue }) => {
   const [imageSrc, setImageSrc] = useState(null);
@@ -150,7 +150,11 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
             onChange={(e, value) => setZoom(value)}
           />
 
-          <Button variant="contained" onClick={showCroppedImage}>
+          <Button
+            variant="default"
+            className="bg-blue-700 text-white"
+            onClick={showCroppedImage}
+          >
             کراپ کن
           </Button>
         </DrawerContent>
