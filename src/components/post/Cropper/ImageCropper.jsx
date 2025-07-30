@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useContext } from "react";
 import Cropper from "react-easy-crop";
 import Slider from "@mui/material/Slider";
 import Button from "@mui/material/Button";
@@ -8,8 +8,9 @@ import getCroppedImg from "./cropImage";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import axios from "axios";
 import BASE_URL from "@/const/config";
+import { AppContext } from "@/context/AppContext";
 
-const ImageCropper = ({ setId, tag }) => {
+const ImageCropper = ({ formik, tag, formikValue }) => {
   const [imageSrc, setImageSrc] = useState(null);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
@@ -17,6 +18,7 @@ const ImageCropper = ({ setId, tag }) => {
   const [croppedImage, setCroppedImage] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const { access } = useContext(AppContext);
 
   function base64ToFile(base64, filename) {
     const arr = base64.split(",");
@@ -51,19 +53,19 @@ const ImageCropper = ({ setId, tag }) => {
         .post(`${BASE_URL}/bookcase/images/`, formData, {
           headers: {
             "Content-Type": "multipart/form-data",
-            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUzODU3NDA1LCJpYXQiOjE3NTM4NTU2MDUsImp0aSI6IjFhMGRiMGM0MWYzZjQ4ZDE4YzllNjRkNTQwNTE0YTA1IiwidXNlcl9pZCI6MX0.MX5XJfKQtoIcLKvmgmImlfvJEwfQSYgnUOEJANI0g50`,
+            Authorization: `Bearer ${access}`,
           },
         })
         .then((res) => {
           console.log(res);
-          setId(res.data.id);
+          formik.setFieldValue(formikValue, res.data.id);
         });
     } catch (e) {
       console.error(e);
     } finally {
       setLoading(false);
     }
-  }, [imageSrc, croppedAreaPixels]);
+  }, [imageSrc, croppedAreaPixels, formik, formikValue]);
 
   const onFileChange = async (e) => {
     const file = e.target.files[0];
@@ -77,7 +79,7 @@ const ImageCropper = ({ setId, tag }) => {
   return (
     <div className="space-y-2 flex flex-col items-center">
       <label
-        htmlFor="upload-image"
+        htmlFor={`upload-image-${tag}`}
         className="w-40 h-60 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center"
       >
         {croppedImage ? (
@@ -120,7 +122,7 @@ const ImageCropper = ({ setId, tag }) => {
       <input
         type="file"
         accept="image/*"
-        id="upload-image"
+        id={`upload-image-${tag}`}
         onChange={onFileChange}
         className="hidden"
       />

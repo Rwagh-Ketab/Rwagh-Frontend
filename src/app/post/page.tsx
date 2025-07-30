@@ -13,6 +13,7 @@ import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { condition } from './condition'
 import BASE_URL from '@/const/config'
+import ImageCropper from '../../components/post/Cropper/ImageCropper'
 
 type BookData = {
   title: string
@@ -20,14 +21,14 @@ type BookData = {
   category: string
   sale_price: string
   province: string
-  front_image: File | null
-  back_image: File | null
   description: string
   publisher: string
   publish_year: string
   real_price: string
   translator: string
   page_number: string
+  front_image_asset: number
+  back_image_asset: number
   condition: 'new' | 'like_new' | 'good' | 'acceptable' | 'damaged' | ''
 }
 
@@ -44,29 +45,17 @@ const BookForm = () => {
     category: Yup.string().required('دسته بندی نباید خالی باشد'),
     sale_price: Yup.string().required('قیمت کتاب نباید خالی باشد'),
     province: Yup.string().required('استان نباید خالی باشد'),
-    front_image: Yup.mixed()
-      .required('عکس روی کتاب نباید خالی باشد')
-      .test('fileFormat', 'فرمت فایل باید jpg یا png باشد', value => {
-        if (!value) return false
-        return ['image/jpeg', 'image/png'].includes((value as File).type)
-      }),
-    back_image: Yup.mixed()
-      .required('عکس پشت کتاب نباید خالی باشد')
-      .test('fileFormat', 'فرمت فایل باید jpg یا png باشد', value => {
-        if (!value) return false
-        return ['image/jpeg', 'image/png'].includes((value as File).type)
-      }),
     description: Yup.string().max(100, 'به حداکثر رسیدید!')
   })
 
   const formik = useFormik<BookData>({
     initialValues: {
+      front_image_asset: -1,
+      back_image_asset: -1,
       title: '',
       author: '',
-      back_image: null,
       category: '5',
       description: '',
-      front_image: null,
       province: 'آذربایجان شرقی',
       sale_price: '',
       condition: '',
@@ -78,6 +67,7 @@ const BookForm = () => {
     },
     validationSchema,
     onSubmit: values => {
+
       setLoading(true)
       if (!access) {
         toast.error('ایتدا باید وارد شوید!')
@@ -187,85 +177,10 @@ const BookForm = () => {
         ))}
       </div>
 
-      {/* IMAGE UPLOADS */}
-      {/* IMAGE UPLOADS */}
-      <div className='mb-6'>
-        <h3 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
-          تصاویر کتاب
-        </h3>
-        <div className='flex f md:flex-row gap-4 justify-center items-center'>
-          {[
-            { key: 'front_image', label: 'تصویر روی کتاب' },
-            { key: 'back_image', label: 'تصویر پشت کتاب' }
-          ].map(img => (
-            <div key={img.key} className='space-y-2 flex flex-col items-center'>
-              <label
-                htmlFor={img.key}
-                className='w-40 h-72 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
-              >
-                {formik.values[img.key as keyof BookData] ? (
-                  <Image
-                    width={300}
-                    height={500}
-                    src={URL.createObjectURL(
-                      formik.values[img.key as keyof BookData] as File
-                    )}
-                    alt={img.label}
-                    className='w-full h-full object-contain rounded-lg'
-                  />
-                ) : (
-                  <div className='text-center p-4'>
-                    <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      className='h-10 w-10 mx-auto text-gray-400'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth={1.5}
-                        d='M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'
-                      />
-                    </svg>
-                    <span className='text-sm text-gray-500 dark:text-gray-400 mt-2 block'>
-                      {img.label}
-                    </span>
-                  </div>
-                )}
-              </label>
-              <input
-                type='file'
-                accept='image/*'
-                id={img.key}
-                onChange={e => {
-                  const file = e.currentTarget.files?.[0] || null
-                  formik.setFieldValue(img.key, file)
-                }}
-                className='hidden'
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* نمایش خطاها */}
-        {(formik.errors.front_image || formik.errors.back_image) && (
-          <div className='mt-2 space-y-1 text-right'>
-            {formik.errors.front_image && (
-              <p className='text-red-500 text-xs'>
-                {formik.errors.front_image as string}
-              </p>
-            )}
-            {formik.errors.back_image && (
-              <p className='text-red-500 text-xs'>
-                {formik.errors.back_image as string}
-              </p>
-            )}
-          </div>
-        )}
+      <div className='flex w-full justify-around'>
+        <ImageCropper formik={formik} tag={'روی کتاب'} formikValue={'front_image_asset'} />
+        <ImageCropper formik={formik} tag={'پشت کتاب'} formikValue={'back_image_asset'} />
       </div>
-
 
       {/* OPTIONAL FIELDS */}
       <div className='mb-6'>
