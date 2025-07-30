@@ -61,7 +61,10 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
           formik.setFieldValue(formikValue, res.data.id);
         });
     } catch (e) {
-      console.error(e);
+      console.error("Upload Error:", e);
+      alert(
+        "آپلود با مشکل مواجه شد. لطفاً عکس را دوباره انتخاب کنید یا فرمت آن را بررسی کنید."
+      );
     } finally {
       setLoading(false);
     }
@@ -70,6 +73,12 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
   const onFileChange = async (e) => {
     const file = e.target.files[0];
     if (file) {
+      const validTypes = ["image/jpeg", "image/png"];
+      if (!validTypes.includes(file.type)) {
+        alert("فقط عکس‌های JPG یا PNG پشتیبانی می‌شوند.");
+        return;
+      }
+
       const imageDataUrl = await readFile(file);
       setImageSrc(imageDataUrl);
       setDrawerOpen(true);

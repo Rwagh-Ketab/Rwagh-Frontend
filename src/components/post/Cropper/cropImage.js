@@ -21,7 +21,7 @@ export default function getCroppedImg(imageSrc, pixelCrop) {
         pixelCrop.height
       );
 
-      resolve(canvas.toDataURL("image/jpeg"));
+      resolve(canvas.toDataURL("image/jpeg", 0.5));
     };
   });
 }
