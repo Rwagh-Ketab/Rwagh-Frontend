@@ -4,13 +4,11 @@ import React, { useState, useCallback, useContext } from 'react'
 import Cropper from 'react-easy-crop'
 import Slider from '@mui/material/Slider'
 import getCroppedImg from './cropImage'
-import { Drawer, DrawerContent } from '@/components/ui/drawer'
 import axios from 'axios'
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import { Button } from '@/components/ui/button'
-import Image from 'next/image'
-import loadingSvg from '../../../assets/loading.svg'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
 
 const ImageCropper = ({ formik, tag, formikValue }) => {
   const [imageSrc, setImageSrc] = useState(null)
@@ -153,8 +151,8 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
         className='hidden'
       />
 
-      <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
-        <DrawerContent className='p-4 space-y-4'>
+      <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
+        <DialogContent className='p-4 space-y-4'>
           {imageSrc && (
             <div style={{ position: 'relative', width: '100%', height: 400 }}>
               <Cropper
@@ -183,8 +181,8 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
           >
             کراپ کن
           </Button>
-        </DrawerContent>
-      </Drawer>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }

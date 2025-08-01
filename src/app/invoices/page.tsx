@@ -102,9 +102,6 @@ export default function InvoiceList() {
                                     <span className="text-lg font-bold text-gray-900 dark:text-white">
                                         {toPersianDigits(invoice.total_price.toLocaleString())} تومان
                                     </span>
-                                    <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                        قیمت کل
-                                    </span>
                                 </div>
                             </div>
                         </button>
