@@ -119,7 +119,7 @@ export default function Header() {
 
   return (
     <div>
-      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[120px] mb-10">
+      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px] mb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
@@ -321,7 +321,7 @@ export default function Header() {
           </div>
 
           {/* نوار بالا شامل لوگو، دارک‌مود، جستجو و آیکون‌ها */}
-          <div className="w-full md:flex hidden items-center mt-[32px]">
+          <div className="w-full flex items-center md:mt-[32px]">
             <div className="w-full gap-4 flex justify-between">
               {/* لوگو و سوییچ دارک‌مود */}
               <div className="flex justify-center items-center">
@@ -340,7 +340,7 @@ export default function Header() {
               </div>
 
               {/* کادر جستجو */}
-              <div className="w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center items-center">
+              <div className="w-full md:w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center items-center">
                 <div className="flex-1">
                   <input
                     type="text"
@@ -359,7 +359,7 @@ export default function Header() {
               </div>
 
               {/* آیکون‌های سمت چپ */}
-              <div className="gap-5 flex justify-between items-center">
+              <div className="gap-5 hidden md:flex justify-between items-center">
                 <div className="p-1 rounded-xl border-2 border-[#FAF9F6] dark:border-gray-700">
                   <ShoppingBag color="#FAF9F6" />
                 </div>
