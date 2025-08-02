@@ -1,8 +1,8 @@
-import { toPersianNumber } from '../../../convertNumberToPersion'
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import shadow from '../../../assets/shadow.png'
+import toPersianDigits from '@/toPersionDigit'
 
 interface CardProps {
   title: string
@@ -12,7 +12,6 @@ interface CardProps {
   sale_price: number
   id: number
 }
-
 const Card: React.FC<CardProps> = ({
   id,
   title,
@@ -20,55 +19,50 @@ const Card: React.FC<CardProps> = ({
   province,
   sale_price
 }) => {
-
   return (
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      whileHover="hover"
-      className="relative"
-    >
-      <Link
-        href={`/book/${id}`}
-        className='flex flex-col ml-2 w-[150px] gap-1 p-3 rounded min-h-[280px] hover:shadow transition-all duration-300 overflow-hidden my-1'
-      >
-        {/* Image Container */}
-        <motion.div
-          className="relative w-full h-40 rounded overflow-hidden"
-        >
-          <Image
-            src={front_image}
-            alt='عکس روی کتاب'
-            fill
-            className='object-cover'
-          />
+    <Link href={`/book/${id}`}>
+      <div className='py-10 pl-4 pr-1 sm:py-6 sm:px-2'>
+        <div className="relative flex flex-col 
+          w-[220px] min-h-[311px]
+          rounded-4xl shadow-[0px_0px_10px_rgba(0,0,0,0.225)] 
+          dark:shadow-[0px_0px_6px_rgba(255,255,255,0.15)] 
+          bg-white dark:bg-[#1e1e1e]">
 
-          {/* Province Badge */}
-          <motion.div
-            className="absolute top-2 right-2 bg-gray-600/90 text-gray-300 ml-2 px-2 py-1 rounded text-[10px] font-medium backdrop-blur-sm"
-            whileHover={{ scale: 1.05 }}
-          >
-            {province}
-          </motion.div>
-        </motion.div>
+          {/* بک گراند پشت کتاب */}
+          <div className="w-[201px] h-[143px]  absolute top-[9.87px] right-[9.87px] bg-[#556B2F] rounded-4xl dark:bg-[#4a5e26]"></div>
 
-        {/* Content */}
-        <div className="flex flex-col flex-1 pt-2 m-1">
-          {/* Title - with line clamp for 2 lines */}
-          <h2 className='text-[15px] font-medium   line-clamp-2 leading-snug'>
-            {title}
-          </h2>
+          {/* کتاب و سایه */}
+          <div className="perspective-[400px] w-full absolute top-[50px] right-[50px] z-30">
+            <Image
+              src={shadow}
+              alt="shadow"
+              width={60}
+              height={18.5}
+              className="absolute z-10 top-[130px] left-[65px] rotate-[6deg]"
+            />
 
-          {/* Price */}
-          <div className="mt-auto pt-3">
-            <h3 className='text-[12px] font-bold text-amber-600'>
-              {toPersianNumber(sale_price)}
-              <span className='text-sm text-gray-500'> تومان</span>
-            </h3>
+            <Image
+              src={front_image}
+              alt="عکس روی کتاب"
+              width={110.98}
+              height={173.25}
+              className="absolute rotate-y-[15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30"
+            />
           </div>
+
+          {/* متن */}
+          <div className='mt-[220px] h-full flex gap-1 flex-col z-50 pr-3 sm:pr-2'>
+            <h2 className='text-[#2F2F2F] text-[12px] dark:text-gray-100'>{title}</h2>
+            <h2 className='text-[#979797] text-[8px] dark:text-gray-400'>{province}</h2>
+            <div className='flex items-center mt-3 gap-1 text-[#556B2F] dark:text-lime-400'>
+              <h2>{toPersianDigits(sale_price.toLocaleString())}</h2>
+              <h3>تومان</h3>
+            </div>
+          </div>
+
         </div>
-      </Link>
-    </motion.div>
+      </div>
+    </Link>
   )
 }
 

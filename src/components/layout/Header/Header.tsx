@@ -39,14 +39,17 @@ import {
   File,
   List,
   MoveLeft,
+  ShoppingBag,
+  Info,
+  Phone,
+  Gift,
+  Percent,
 } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 
 export default function Header() {
-  const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
   const { setAccess, access } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
@@ -83,9 +86,6 @@ export default function Header() {
         localStorage.setItem("refresh", data.refresh);
         setAccess(data.access);
       })
-      .finally(() => {
-        setLoading(false);
-      });
   };
 
   useEffect(() => {
@@ -119,12 +119,11 @@ export default function Header() {
 
   return (
     <div>
-      <header className="bg-white dark:bg-black/80 backdrop-blur border-b sticky top-0 z-50">
+      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px] mb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
-              {/* Mobile Menu */}
               <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger asChild>
                   <Button
@@ -186,7 +185,8 @@ export default function Header() {
                       <SheetTitle className="text-right flex justify-between items-center">
                         <Link href={'/'} onClick={() => {
                           setOpen(false)
-                        }}>رواق</Link>
+                        }}>رواق
+                        </Link>
                         <Button
                           variant="ghost"
                           size="icon"
@@ -262,8 +262,7 @@ export default function Header() {
 
               </Sheet>
 
-              {/* Desktop Auth Buttons */}
-              {access ? (
+              {/* {access ? (
                 <Button
                   onClick={logout}
                   size="sm"
@@ -283,49 +282,93 @@ export default function Header() {
                 >
                   ورود / ثبت‌نام
                 </Button>
-              )}
+              )} */}
             </div>
-            <Link href="/" className="text-xl font-bold text-[#00A693]">
-              رواق
-            </Link>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="hidden md:flex h-10 w-10 text-[#00A693]"
-            >
-              <Moon className="dark:hidden" />
-              <Sun className="hidden dark:inline-block" />
-            </Button>
+
           </div>
 
-          {/* Search Box */}
-          <Input
-            placeholder="جستجوی کتاب"
-            className="hidden md:block w-1/3 rounded-md"
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                console.log(e.currentTarget.value);
-              }
-            }}
-          />
+          <div className="absolute hidden md:flex w-full top-[95px] justify-center right-0">
+            <div className="h-[52px] w-[949px] flex justify-between mx-auto bg-[#FFFFFF] dark:bg-[#1f2937] shadow-2xl rounded-3xl px-5">
+              {/* منو سمت راست */}
+              <div className="flex gap-7 justify-center items-center">
+                {[
+                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" /> },
+                  { title: 'محصولات', icon: <ShoppingCart size={16} color="#AFB9BD" /> },
+                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" /> },
+                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" /> },
+                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" /> },
+                ].map((item, index) => (
+                  <Link href={'/'} key={index} className="flex justify-center items-center gap-1">
+                    <div>{item.icon}</div>
+                    <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
+                  </Link>
+                ))}
+              </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="flex items-center gap-2 text-sm text-gray-600 hover:text-[#00A693] transition"
-              >
-                {link.icon}
-                <span>{link.text}</span>
-              </Link>
-            ))}
-          </nav>
+              {/* منو سمت چپ */}
+              <div className="flex gap-3 justify-center items-center">
+                {[
+                  { title: 'هدایای رواق', icon: <Gift color="#BE3B48" size={16} /> },
+                  { title: 'جشنواره تخفیفات', icon: <Percent color="#BE3B48" size={16} /> },
+                ].map((item, index) => (
+                  <div key={index} className="flex justify-center items-center gap-1">
+                    <div>{item.icon}</div>
+                    <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
 
-          {/* Buttons */}
+          {/* نوار بالا شامل لوگو، دارک‌مود، جستجو و آیکون‌ها */}
+          <div className="w-full flex items-center md:mt-[32px]">
+            <div className="w-full gap-4 flex justify-between">
+              {/* لوگو و سوییچ دارک‌مود */}
+              <div className="flex justify-center items-center">
+                <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white">
+                  رواق
+                </Link>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="hidden md:flex h-10 w-10 text-[#EDE7D1] dark:text-white"
+                >
+                  <Moon className="dark:hidden" />
+                  <Sun className="hidden dark:inline-block" />
+                </Button>
+              </div>
 
+              {/* کادر جستجو */}
+              <div className="w-full md:w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center items-center">
+                <div className="flex-1">
+                  <input
+                    type="text"
+                    placeholder="جستجومحصولات"
+                    className="w-full text-[#EDE7D1] dark:text-white text-[12px] bg-transparent outline-none pr-4 placeholder:text-[#EDE7D1] dark:placeholder:text-gray-400"
+                  />
+                </div>
+                <div className="flex justify-center items-center">
+                  <button className="hidden md:flex text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
+                    دسته بندی محصولات
+                  </button>
+                  <div className="p-3">
+                    <Search size={20} color="#FAF9F6" />
+                  </div>
+                </div>
+              </div>
+
+              {/* آیکون‌های سمت چپ */}
+              <div className="gap-5 hidden md:flex justify-between items-center">
+                <div className="p-1 rounded-xl border-2 border-[#FAF9F6] dark:border-gray-700">
+                  <ShoppingBag color="#FAF9F6" />
+                </div>
+                <div className="p-1 rounded-xl border-2 border-[#FAF9F6] dark:border-gray-700">
+                  <User color="#FAF9F6" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 

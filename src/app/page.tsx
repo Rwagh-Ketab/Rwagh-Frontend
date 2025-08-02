@@ -6,6 +6,8 @@ import Image_bottom_Header from '../components/Home/Images_bottom_Header';
 import axios from 'axios';
 import BASE_URL from '../const/config';
 import Slider from '../components/Home/slider/Slider';
+import BookIntroduction from '@/components/Home/BookIntroduction';
+import Publication from '@/components/Home/Publication';
 
 export default function Home() {
   const [books, setBooks] = useState([]);
@@ -23,9 +25,11 @@ export default function Home() {
   }, []);
 
   return (
-    <div className='overflow-hidden'>
+    <div className='overflow-hidden md:w-[80%] mx-auto'>
       <Image_bottom_Header />
+      <Publication/>
       <Slider data={books} />
+      <BookIntroduction />
     </div>
   );
 }
