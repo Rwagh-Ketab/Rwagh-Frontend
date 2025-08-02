@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div dir="rtl">
 
-## Getting Started
+# مستند هویت برند رواق
 
-First, run the development server:
+این سند، راهنمای اصلی برای شناخت و پیاده‌سازی هویت برند «رواق» در تمام محصولات، ارتباطات و فعالیت‌های بازاریابی است. هدف این مستند، ایجاد یکپارچگی در تصویر و صدای برند برای تمام مخاطبان است.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ۱. داستان برند (Brand Story)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+داستان ما، هسته‌ی اصلی هویت «رواق» و چرایی وجود ماست.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> رواق، راهرویی است میان ذهن‌ها. جایی که داستان‌ها و دانش، از قفسه‌ای به قفسه‌ی دیگر، از خواننده‌ای به خواننده‌ی دیگر سفر می‌کنند. ما باور داریم هیچ کتابی نباید در سکوت خاک بخورد. هر کتاب، داستانی دارد که مشتاق بازگو شدن است. رواق بستری است برای این سفر دوباره؛ سفری که هم به نفع جیب شماست، هم به نفع فرهنگ و هم به نفع طبیعت. در رواق، هر کتاب زندگی جدیدی پیدا می‌کند.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ۲. ماموریت (Mission)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+رواق پلتفرمی برای خرید و فروش کتاب‌های دست دوم است که به خوانندگان کمک می‌کند کتاب‌های مورد نیازشان را با قیمت مناسب پیدا کنند و به صاحبان کتاب‌ها امکان می‌دهد کتاب‌های بدون استفاده را به دست علاقه‌مندان جدید برسانند. هدف ما ایجاد چرخه‌ای پایدار، انسانی و مقرون‌به‌صرفه در دنیای کتاب است.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## ۳. چشم‌انداز (Vision)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+رواق می‌خواهد به بستری گسترده برای ترویج فرهنگ کتاب‌خوانی در ایران تبدیل شود — با ایجاد شبکه‌ای از تعامل میان خوانندگان، تسهیل دسترسی به کتاب‌های ارزشمند، و ساختن جامعه‌ای که کتاب را دوباره به بخشی از زندگی روزمره‌اش بازگرداند. آغاز ما با خرید و فروش کتاب‌های دست دوم است، اما چشم‌اندازمان ساختن فضای پایدار و انسانی برای اشتراک دانش، تجربه و داستان است.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## ۴. شعار (Slogan)
+
+شعار ما، چکیده‌ی داستان و باور اصلی ماست:
+
+### **هر کتاب، داستانی‌ست که باید ادامه پیدا کند.**
+
+---
+
+## ۵. ارزش‌های برند (Brand Values)
+
+ارزش‌ها، اصول راهنمای ما در تصمیم‌گیری‌ها و رفتارمان هستند. ما در رواق به موارد زیر پایبندیم:
+
+* **دسترسی برابر به کتاب:** باور داریم کتاب باید برای همه، فارغ از محدودیت‌های جغرافیایی یا مالی، در دسترس باشد.
+* **پایداری محیط زیست:** با ترویج استفاده‌ی دوباره از کتاب‌ها، به حفظ منابع ارزشمند طبیعی و کاهش ردپای کربنی کمک می‌کنیم.
+* **اشتراک دانش:** معتقدیم هر کتاب فروخته‌شده، پلی است برای انتقال تجربه، اندیشه و ساختن جامعه‌ای آگاه‌تر.
+* **اعتماد و صداقت:** متعهد به ساختن بستری شفاف، امن و قابل اتکا برای تعامل و معامله‌ی سالم بین مردم هستیم.
+
+> در یک کلام، رواق باور دارد که ما باید کتاب بخوانیم؛ چون تا نخوانیم و ندانیم، دنیا جای بهتری برای زندگی نمی‌شود.
+
+---
+
+## ۶. شخصیت برند (Brand Personality)
+
+اگر رواق یک انسان بود، این ویژگی‌ها را داشت:
+
+* **انسان‌دوست:** به فکر دیگران است، دغدغه‌های اجتماعی دارد و طبیعتی ساده و مهربان دارد.
+* **باهوش و آگاه:** فرهنگ و کتاب برایش اهمیت دارد. عمیق و اهل مطالعه است.
+* **قابل اعتماد:** قابل اتکاست. به قول‌هایش عمل می‌کند و در رفتار و گفتارش صداقت دارد.
+* **نوستالژیک و اصیل:** به ارزش‌های ریشه‌دار و اصیل احترام می‌گذارد، اما از ابزارهای مدرن برای رسیدن به اهدافش بهره می‌برد.
+
+</div>

@@ -1,18 +1,19 @@
 'use client'
-import { useContext, useLayoutEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
-import { AppContext } from '../../../context/AppContext'
-import loadingSvg from '../signup/loading.svg'
+import { AppContext } from '../../context/AppContext'
+import loadingSvg from '../../assets/loading.svg'
 import Image from 'next/image'
 import { category } from './category'
 import { province } from './province'
 import axios, { AxiosError } from 'axios'
-import config from '../../config'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import { condition } from './condition'
+import BASE_URL from '@/const/config'
+import ImageCropper from '../../components/post/Cropper/ImageCropper'
 
 type BookData = {
   title: string
@@ -20,16 +21,15 @@ type BookData = {
   category: string
   sale_price: string
   province: string
-  front_image: File | null
-  back_image: File | null
   description: string
   publisher: string
   publish_year: string
   real_price: string
   translator: string
   page_number: string
+  front_image_asset: number
+  back_image_asset: number
   condition: 'new' | 'like_new' | 'good' | 'acceptable' | 'damaged' | ''
-  user_anonymous: false | true
 }
 
 const BookForm = () => {
@@ -45,33 +45,19 @@ const BookForm = () => {
     category: Yup.string().required('دسته بندی نباید خالی باشد'),
     sale_price: Yup.string().required('قیمت کتاب نباید خالی باشد'),
     province: Yup.string().required('استان نباید خالی باشد'),
-    front_image: Yup.mixed()
-      .required('عکس روی کتاب نباید خالی باشد')
-      .test('fileFormat', 'فرمت فایل باید jpg یا png باشد', value => {
-        if (!value) return false
-        return ['image/jpeg', 'image/png'].includes((value as File).type)
-      }),
-    back_image: Yup.mixed()
-      .required('عکس پشت کتاب نباید خالی باشد')
-      .test('fileFormat', 'فرمت فایل باید jpg یا png باشد', value => {
-        if (!value) return false
-        return ['image/jpeg', 'image/png'].includes((value as File).type)
-      }),
-    description: Yup.string().max(100, 'به حداکثر رسیدید!')
+    description: Yup.string().max(100, 'به حداکثر رسیدید!'),
+    front_image_asset: Yup.number().min(0, 'ابتدا عکس روی کتاب را بارگذاری کنید').required('تصویر روی کتاب اجباری است.'),
+    back_image_asset: Yup.number().min(0, 'ابتدا عکس پشت کتاب را بارگذاری کنید').required('عکس پشت کتاب اجباری است.')
   })
-
-  useLayoutEffect(() => {
-    if (!access) router.push('/signup')
-  }, [])
 
   const formik = useFormik<BookData>({
     initialValues: {
+      front_image_asset: -1,
+      back_image_asset: -1,
       title: '',
       author: '',
-      back_image: null,
       category: '5',
       description: '',
-      front_image: null,
       province: 'آذربایجان شرقی',
       sale_price: '',
       condition: '',
@@ -80,49 +66,53 @@ const BookForm = () => {
       publisher: '',
       real_price: '',
       translator: '',
-      user_anonymous: false
     },
     validationSchema,
     onSubmit: values => {
+
       setLoading(true)
+      if (!access) {
+        toast.error('ایتدا باید وارد شوید!')
+      }
+      else {
+        const post = async () => {
+          // Inside your function...
+          try {
+            await axios.post(`${BASE_URL}/bookcase/books/`, values, {
+              headers: {
+                'Content-Type': 'multipart/form-data',
+                Authorization: `Bearer ${access}`
+              }
+            })
+            toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
+              duration: 5000,
+              style: {
+                fontSize: '12px'
+              }
+            })
 
-      const post = async () => {
-        // Inside your function...
-        try {
-          await axios.post(`${config.BASE_URL}/bookcase/books/`, values, {
-            headers: {
-              'Content-Type': 'multipart/form-data',
-              Authorization: `Bearer ${access}`
-            }
-          })
-          toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
-            duration: 5000,
-            style: {
-              fontSize: '12px'
-            }
-          })
+            router.push('/')
+          } catch (error) {
+            const axiosError = error as AxiosError<Record<string, string[]>>
+            const errors_value = axiosError.response?.data
 
-          router.push('/')
-        } catch (error) {
-          const axiosError = error as AxiosError<Record<string, string[]>>
-          const errors_value = axiosError.response?.data
+            const allErrors: string[] = []
 
-          const allErrors: string[] = []
-
-          if (errors_value) {
-            for (const key in errors_value) {
-              if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
-                allErrors.push(...errors_value[key])
+            if (errors_value) {
+              for (const key in errors_value) {
+                if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
+                  allErrors.push(...errors_value[key])
+                }
               }
             }
-          }
 
-          setError(allErrors)
-        } finally {
-          setLoading(false)
+            setError(allErrors)
+          } finally {
+            setLoading(false)
+          }
         }
+        post()
       }
-      post()
     }
   })
 
@@ -132,9 +122,9 @@ const BookForm = () => {
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className='max-w-2xl mx-3 my-8 p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700'
+      className='max-w-2xl mx-auto p-6 bg-white  dark:bg-black rounded md:border md:dark:border-gray-800 md:border-gray-100'
     >
-      <h1 className='text-2xl font-bold text-center text-gray-800 dark:text-white mb-8'>
+      <h1 className='text-2xl font-bold text-gray-800 dark:text-white mb-8'>
         افزودن کتاب جدید
       </h1>
 
@@ -155,7 +145,7 @@ const BookForm = () => {
               placeholder={placeholder}
               id={id}
               {...formik.getFieldProps(id)}
-              className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+              className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
             />
             {formik.touched[id as keyof BookData] &&
               formik.errors[id as keyof BookData] && (
@@ -177,9 +167,9 @@ const BookForm = () => {
             <select
               id={id}
               {...formik.getFieldProps(id)}
-              className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent text-gray-800 dark:text-white appearance-none'
+              className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
             >
-              {data.map((item: { value: string; display_name: string }) => (
+              {data.map((item) => (
                 <option key={item.value} value={item.value}>
                   {item.display_name}
                 </option>
@@ -189,115 +179,22 @@ const BookForm = () => {
         ))}
       </div>
 
-      <div className='m-6 flex justify-between '>
-        <label className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2'>
-          انتشار ناشناس؟
-        </label>
-        <div className='flex space-x-6 rtl:space-x-reverse'>
-          <label className='flex items-center space-x-2 rtl:space-x-reverse'>
-            <input
-              type='radio'
-              name='user_anonymous'
-              value='no'
-              checked={formik.values.user_anonymous === false}
-              onChange={() => formik.setFieldValue('user_anonymous', false)}
-              className='form-radio text-green-600'
-            />
-            <span className='text-sm text-gray-700 dark:text-gray-300'>
-              خیر
-            </span>
-          </label>
-          <label className='flex items-center space-x-2 rtl:space-x-reverse'>
-            <input
-              type='radio'
-              name='user_anonymous'
-              value='yes'
-              checked={formik.values.user_anonymous === true}
-              onChange={() => formik.setFieldValue('user_anonymous', true)}
-              className='form-radio text-green-600'
-            />
-            <span className='text-sm text-gray-700 dark:text-gray-300'>
-              بله
-            </span>
-          </label>
-        </div>
+      <div className='flex w-full justify-around mb-3'>
+        <ImageCropper formik={formik} tag={'روی کتاب'} formikValue={'front_image_asset'} />
+        <ImageCropper formik={formik} tag={'پشت کتاب'} formikValue={'back_image_asset'} />
       </div>
 
-      {/* IMAGE UPLOADS */}
-      <div className='mb-6'>
-        <h3 className='text-sm font-medium text-gray-700 dark:text-gray-300 mb-3'>
-          تصاویر کتاب
-        </h3>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
-          {[
-            { key: 'front_image', label: 'تصویر روی کتاب' },
-            { key: 'back_image', label: 'تصویر پشت کتاب' }
-          ].map(img => (
-            <div key={img.key} className='space-y-1'>
-              <label
-                htmlFor={img.key}
-                className='w-full h-40 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
-              >
-                {formik.values[img.key as keyof BookData] ? (
-                  <Image
-                    width={200}
-                    height={200}
-                    src={URL.createObjectURL(
-                      formik.values[img.key as keyof BookData] as File
-                    )}
-                    alt={img.label}
-                    className='w-full h-full object-cover'
-                  />
-                ) : (
-                  <div className='text-center p-4'>
-                    <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      className='h-10 w-10 mx-auto text-gray-400'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth={1.5}
-                        d='M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z'
-                      />
-                    </svg>
-                    <span className='text-sm text-gray-500 dark:text-gray-400 mt-2 block'>
-                      {img.label}
-                    </span>
-                  </div>
-                )}
-              </label>
-              <input
-                type='file'
-                accept='image/*'
-                id={img.key}
-                onChange={e => {
-                  const file = e.currentTarget.files?.[0] || null
-                  formik.setFieldValue(img.key, file)
-                }}
-                className='hidden'
-              />
-            </div>
-          ))}
-        </div>
-        {(formik.errors.front_image || formik.errors.back_image) && (
-          <div className='mt-2 space-y-1'>
-            {formik.errors.front_image && (
-              <p className='text-red-500 text-xs text-right'>
-                {formik.errors.front_image as string}
-              </p>
-            )}
-            {formik.errors.back_image && (
-              <p className='text-red-500 text-xs text-right'>
-                {formik.errors.back_image as string}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
+      {formik.errors.front_image_asset && formik.touched.front_image_asset && (
+        <p className='text-red-500 text-xs mt-1 text-right'>
+          {formik.errors.front_image_asset}
+        </p>
+      )}
+
+      {formik.errors.back_image_asset && formik.touched.back_image_asset && (
+        <p className='text-red-500 text-xs mt-1 text-right mb-2'>
+          {formik.errors.back_image_asset}
+        </p>
+      )}
 
       {/* OPTIONAL FIELDS */}
       <div className='mb-6'>
@@ -331,7 +228,7 @@ const BookForm = () => {
             transition={{ duration: 0.3 }}
             className='mt-4 space-y-4 overflow-hidden'
           >
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+            <div className='grid grid-cols-1 m-1 md:grid-cols-2 gap-4'>
               {[
                 { id: 'publisher', placeholder: 'ناشر', type: 'text' },
                 {
@@ -357,7 +254,7 @@ const BookForm = () => {
                     placeholder={placeholder}
                     id={id}
                     {...formik.getFieldProps(id)}
-                    className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                    className='w-full px-4 outline-none py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
                   />
                 </div>
               ))}
@@ -365,7 +262,7 @@ const BookForm = () => {
               <select
                 id={'condition'}
                 {...formik.getFieldProps('condition')}
-                className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent text-gray-800 dark:text-white appearance-none'
+                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
               >
                 {condition.map(
                   (item: { value: string; display_name: string }) => (
@@ -377,7 +274,7 @@ const BookForm = () => {
               </select>
             </div>
 
-            <div>
+            <div className='m-1'>
               <label
                 htmlFor='description'
                 className='block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1'
@@ -389,7 +286,7 @@ const BookForm = () => {
                 placeholder='توضیحات درباره کتاب...'
                 {...formik.getFieldProps('description')}
                 rows={4}
-                className='w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
               />
               {formik.errors.description && (
                 <p className='text-red-500 text-xs mt-1 text-right'>

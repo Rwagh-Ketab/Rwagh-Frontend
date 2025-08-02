@@ -1,54 +1,70 @@
 export const category = [
   {
-    value:'3',
-    display_name: 'چاپی غیر فارسی'
+    value: "1",
+    display_name: "واژه‌نامه‌ عمومی و تخصصی",
   },
   {
-    value:'4',
-    display_name: 'کودک و نوجوان'
+    value: "2",
+    display_name: "دائره‌المعارف",
   },
   {
-    value:'5',
-    display_name: 'زندگینامه و دایره المعارف'
+    value: "3",
+    display_name: "فرهنگ‌ شرح‌حال",
   },
   {
-    value:'6',
-    display_name: 'علوم کاربردی، تکنولوژی و مهندسی'
+    value: "4",
+    display_name: "کتابشناسی‌",
   },
   {
-    value:'7',
-    display_name: 'تاریخ و جغرافیا'
+    value: "5",
+    display_name: "اطلس‌",
   },
   {
-    value:'8',
-    display_name: 'فلسفه و روانشناسی'
+    value: "6",
+    display_name: "سالنامه‌",
   },
   {
-    value:'9',
-    display_name: 'درسی، کمک‌درسی و آزمون'
+    value: "7",
+    display_name: "چکیده‌ نامه‌",
   },
   {
-    value: '10',
-    display_name: 'زبان'
+    value: "8",
+    display_name: "کتاب مدرسه",
   },
   {
-    value: '11',
-    display_name: 'هنر و سرگرمی'
+    value: "9",
+    display_name: "کتاب کمک آموزشی",
   },
   {
-    value: '12',
-    display_name: 'دینی'
+    value: "10",
+    display_name: "کتاب کنکور",
   },
   {
-    value: '13',
-    display_name: 'علوم اجتماعی'
+    value: 11,
+    display_name: "کتاب دانشگاهی",
   },
   {
-    value: '14',
-    display_name: 'شعر و ادبیات'
+    value: "12",
+    display_name: "هنری",
   },
   {
-    value: '15',
-    display_name: 'دانشگاهی'
-  }
-]
+    value: "13",
+    display_name: "انگیزشی",
+  },
+  {
+    value: "14",
+    display_name: "مجموعه اشعار",
+  },
+  {
+    value: "15",
+    display_name: "زندگینامه",
+  },
+  {
+    value: "16",
+    display_name: "مجموعه خاطرات",
+  },
+  {
+    value: "17",
+    display_name: "داستانی",
+  },
+];

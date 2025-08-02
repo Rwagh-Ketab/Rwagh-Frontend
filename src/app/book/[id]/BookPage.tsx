@@ -3,60 +3,39 @@
 
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
-import config from '../../../config'
-import Swiper from './Swiper'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import Properties from './Properties'
 import Nav from './Nav'
-import TopFooter from '../../../components/Home/slider/Slider'
-import { AppContext } from '../../../../context/AppContext'
-
-export type Tdata = {
-  id: number
-  title: string
-  author: string
-  sale_price: number
-  category_title: string
-  description: string
-  province: string
-  front_image: string
-  back_image: string
-  condition: string
-  page_number: string
-  publish_year: string
-  publisher: string
-  real_price: number
-  traslator: string
-  is_mine: boolean
-  in_cart: boolean
-  in_invoice: boolean
-  created_by: {
-    last_name: string
-    first_name: string
-    phone_number: string
-    id: number
-  }
-}
+import { AppContext } from '../../../context/AppContext'
+import BASE_URL from '@/const/config'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import Card from '../../../components/Home/slider/Card'
+import { FreeMode } from 'swiper/modules'
+import SwiperImage from '@/components/book_id/SwiperImage'
+import Link from 'next/link'
+import { Book } from '@/app/cart/page'
+import { Tbook } from '@/components/types/Book'
 
 export default function BookPage({ id }: { id: number }) {
-  const [data, setData] = useState<Tdata>()
-  const [topFooterData, setTopFooterData] = useState([])
+  const [data, setData] = useState<Tbook>()
   const [loading, setLoading] = useState(true)
+  const [relatedBook, setRelatedBook] = useState<Book[]>([])
   const { access } = useContext(AppContext)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const { data } = await axios.get(`${config.BASE_URL}/bookcase/books/${id}`, {
+        const { data } = await axios.get(`${BASE_URL}/bookcase/books/${id}`, {
           headers: {
             ...(access && { Authorization: `Bearer ${access}` })
           }
         })
 
-        const topFooterResponse = await axios.get(`${config.BASE_URL}/bookcase/featured-categories/`)
+        const relatedBookData = await axios.get(`${BASE_URL}/bookcase/books/${data.id}/related/`,
+          { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
 
         setData(data)
-        setTopFooterData(topFooterResponse.data)
+        setRelatedBook(relatedBookData.data.results)
       } catch {
       } finally {
         setLoading(false)
@@ -71,40 +50,81 @@ export default function BookPage({ id }: { id: number }) {
   if (!data) return <div>کتاب پیدا نشد</div>
 
   return (
-    <div className='relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
-      <div className='w-full'>
-        <Swiper data={data} />
-      </div>
-
-      <div className='w-full p-3 flex flex-col sm:flex-row justify-between gap-4'>
-        <div className='flex flex-col'>
-          <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
-          <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
+    <div className='md:pt-12 relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
+      <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
+        <div className='md:w-[40%] w-full'>
+          <SwiperImage data={data} />
         </div>
-        <button className='text-[#52CC6D] dark:text-green-500 text-xl/relaxed'>
-          {toPersianNumber(data.sale_price)} تومان
-        </button>
-      </div>
+        <div className='md:w-[40%]'>
+          <div className='w-full p-3 flex flex-col sm:flex-row justify-between gap-4'>
+            <div className='flex flex-col'>
+              <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
+              <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
+            </div>
+            <button className='text-[#00A693] text-xl/relaxed'>
+              {toPersianNumber(data.sale_price)} تومان
+            </button>
+          </div>
 
-      <Properties
-        id_book={id}
-        id_person={data.created_by.id}
-        category={data.category_title}
-        description={data.description}
-        province={data.province}
-        first_name={data.created_by.first_name}
-        last_name={data.created_by.last_name}
-        phone_number={data.created_by.phone_number}
-        page_number={data.page_number}
-        publisher_year={data.publish_year}
-        publisher={data.publisher}
-        real_price={data.real_price}
-        translator={data.traslator}
-      />
+          <Properties
+            id_book={id}
+            id_person={data.created_by.id}
+            category={data.category_title}
+            description={data.description}
+            province={data.province}
+            first_name={data.created_by.first_name}
+            last_name={data.created_by.last_name}
+            phone_number={data.created_by.phone_number}
+            page_number={data.page_number}
+            publisher_year={data.publish_year}
+            publisher={data.publisher}
+            real_price={data.real_price}
+            translator={data.traslator}
+          />
+        </div>
+      </div>
       <Nav id={id} in_invoice={data.in_invoice} isMine={data.is_mine} data={data} in_cart={data.in_cart} book_id={data.id} setData={setData} />
 
-      <TopFooter data={topFooterData} />
-
+      {relatedBook && (
+        <div className='p-4 flex flex-col gap-0.5 h-[500px]'>
+          <div className='flex items-center justify-between'>
+            <h2 className='my-1 dark:text-gray-400 text-[#2b2a2a] text-[16px] font-bold'>
+              دسته بندی مرتبط
+            </h2>
+            <Link
+              href={`/search?category=${data.category}`}
+              className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
+            >
+              مشاهده‌همه {'>'}
+            </Link>
+          </div>
+          <div className='w-full flex items-center justify-center'>
+            <Swiper
+              modules={[FreeMode]}
+              freeMode={true}
+              slidesPerView="auto"
+              spaceBetween={0}
+              className="!flex !p-0"
+            >
+              {relatedBook.map(book => (
+                <SwiperSlide
+                  key={book.id}
+                  className="!w-fit !m-0 !p-0"
+                >
+                  <Card
+                    id={book.id}
+                    title={book.title}
+                    front_image={book.front_image_details.image}
+                    sale_price={book.sale_price}
+                    author={book.author}
+                    province={book.province}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

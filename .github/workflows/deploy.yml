@@ -1,0 +1,81 @@
+name: Deploy with Test and Cleanup
+
+on:
+  push:
+    branches: ['develop']
+
+jobs:
+  # Job 1: Test the build process to catch errors early
+  test-build:
+    name: Test Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run build test
+        run: npm run build
+
+  # Job 2: Deploy to server only if the test job succeeds
+  deploy:
+    name: Deploy to Server
+    needs: test-build # This job runs only if test-build succeeds
+    runs-on: ubuntu-latest
+    environment: deploy
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Add SSH host key to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p 9011 ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Setup SSH agent and add key
+        uses: webfactory/ssh-agent@v0.8.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_KEY }}
+
+      - name: Copy files to server
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+        run: |
+          rsync -avz --delete -e "ssh -p 9011" ./* $SSH_USER@$SSH_HOST:/srv/projects/Rwagh-Frontend/
+
+      - name: Connect via SSH, deploy, and cleanup
+        env:
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          APP_NAME: rwagh
+          CONTAINER_NAME: rwagh-frontend
+          PORT: 3000
+        run: |
+          ssh -p 9011 $SSH_USER@$SSH_HOST << EOF
+            cd /srv/projects/Rwagh-Frontend
+
+            echo "Cleaning up old node_modules directory..."
+            rm -rf node_modules
+            
+            echo "Starting Docker build..."
+            docker build -t $APP_NAME .
+            
+            echo "Restarting container..."
+            docker stop $CONTAINER_NAME || true
+            docker rm $CONTAINER_NAME || true
+            docker run -d --name $CONTAINER_NAME -p $PORT:$PORT $APP_NAME
+            
+            echo "Cleaning up old/dangling Docker images..."
+            docker image prune -f
+            
+            echo "Deployment finished successfully!"
+          EOF

@@ -5,19 +5,12 @@ import axios from 'axios'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import config from '../../../config'
-
-type post = {
-  id: string
-  front_image: string
-  title: string
-  author: string
-  province: string
-  sale_price: number
-}
+import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
+import { Tbook } from '@/components/types/Book'
 
 const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
-  const [posts, setPosts] = useState<post[]>([])
+  const [posts, setPosts] = useState<Tbook[]>([])
   const [hasMore, setHasMore] = useState(true)
   const [page, setPage] = useState(1)
 
@@ -25,7 +18,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
   const fetchPosts = async (pageNum: number) => {
     try {
       const { data } = await axios.get(
-        `${config.BASE_URL}/bookcase/books/?category=${categoryNumber}&page=${pageNum}&page_size=10`
+        `${BASE_URL}/bookcase/books/?category=${categoryNumber}&page=${pageNum}&page_size=10`
       )
 
       setPosts(prevPosts => [...prevPosts, ...data.results])
@@ -43,6 +36,12 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
   useEffect(() => {
     fetchPosts(page)
   }, [page])
+
+  if (posts.length == 0) {
+    return (<div className='w-full flex justify-center items-center'>
+      <EmptyComponent />
+    </div>)
+  }
 
   return (
     <InfiniteScroll
@@ -76,7 +75,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
         </div>
       }
       endMessage={
-        <div className='text-center text-gray-500'>No more posts</div>
+        <></>
       }
     >
       <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
@@ -90,7 +89,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
               <Image
                 width={100}
                 height={10}
-                src={post.front_image}
+                src={post.front_image_details.image}
                 className='rounded w-[100px] h-[160px]'
                 alt={post.title} // Use the title as an alt text for better accessibility
               />

@@ -5,30 +5,23 @@ import axios from 'axios'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import InfiniteScroll from 'react-infinite-scroll-component'
-import config from '../../../../config'
 import { useSearchParams } from 'next/navigation'
-
-type Post = {
-    id: string
-    front_image: string
-    title: string
-    author: string
-    province: string
-    sale_price: number
-}
+import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
+import { Tbook } from '@/components/types/Book'
 
 const Infinite = ({ id_person }: { id_person: number }) => {
     const searchParams = useSearchParams();
     const first_name = searchParams.get('first_name')
     const last_name = searchParams.get('last_name')
-    const [posts, setPosts] = useState<Post[]>([])
+    const [posts, setPosts] = useState<Tbook[]>([])
     const [hasMore, setHasMore] = useState(true)
     const [page, setPage] = useState(1)
 
     const fetchPosts = async (pageNum: number) => {
         try {
             const { data } = await axios.get(
-                `${config.BASE_URL}/bookcase/books/?created_by=${id_person}&page=${pageNum}&page_size=10`
+                `${BASE_URL}/bookcase/books/?created_by=${id_person}&page=${pageNum}&page_size=10`
             )
 
             setPosts(prevPosts => [...prevPosts, ...data.results])
@@ -43,7 +36,13 @@ const Infinite = ({ id_person }: { id_person: number }) => {
 
     useEffect(() => {
         fetchPosts(page)
-    }, [page ])
+    }, [page])
+
+    if (posts.length == 0) {
+        return (<div className='w-full flex justify-center items-center'>
+            <EmptyComponent />
+        </div>)
+    }
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -77,7 +76,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     </div>
                 }
                 endMessage={
-                    null
+                    <></>
                 }
             >
                 <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
@@ -91,7 +90,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                                 <Image
                                     width={300}
                                     height={192}
-                                    src={post.front_image}
+                                    src={post.front_image_details.image}
                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     alt={`Cover of ${post.title}`}
                                     priority={false}

@@ -2,15 +2,15 @@
 import axios from 'axios'
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef, useContext } from 'react'
-import config from '../../../config'
-import { AppContext } from '../../../../context/AppContext'
+import { AppContext } from '../../../context/AppContext'
 import toast from 'react-hot-toast'
 import Image from 'next/image'
-import loadingSvg from '../../signup/loading.svg'
-import { Tdata } from './BookPage'
+import loadingSvg from '../../../assets/loading.svg'
 import { useRouter } from 'next/navigation'
+import BASE_URL from '@/const/config'
+import { Tbook } from '@/components/types/Book'
 
-export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tdata, setData: React.Dispatch<React.SetStateAction<Tdata | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
+export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
   const [loading, setLoading] = useState(false)
   const { scrollY } = useScroll()
@@ -28,7 +28,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
 
   const delete_cart = async () => {
     try {
-      await axios.post(`${config.BASE_URL}/cart/remove/`, {
+      await axios.post(`${BASE_URL}/cart/remove/`, {
         book_id
       }, {
         headers: {
@@ -46,7 +46,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
   }
 
   const add_cart = async () => {
-    await axios.post(`${config.BASE_URL}/cart/add/`,
+    await axios.post(`${BASE_URL}/cart/add/`,
       { book_id },
       {
         headers: {
@@ -65,7 +65,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
   }
 
   const delete_by_force = async () => {
-    await axios.delete(`${config.BASE_URL}/bookcase/my-books/${book_id}?force=true`,
+    await axios.delete(`${BASE_URL}/bookcase/books/${book_id}?force=true`,
       {
         headers: {
           'Content-Type': 'application/json',
@@ -78,7 +78,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
     })
   }
   const delete_book = async () => {
-    await axios.delete(`${config.BASE_URL}/bookcase/my-books/${book_id}/`,
+    await axios.delete(`${BASE_URL}/bookcase/books/${book_id}/`,
       {
         headers: {
           'Content-Type': 'application/json',
@@ -89,31 +89,36 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       toast.success('با موفقیت حذف شد')
       router.replace('/')
     }).catch((err) => {
+      console.log(err);
 
       if (err.response.data) {
-        toast((t) => (
-          <div className="bg-white p-4 rounded-lg max-w-sm w-full mx-auto">
-            <h2 className="mb-4 text-gray-800 font-semibold text-center">
-              این کتاب درون لیست خرید چند نفر است، آیا مایلید آن را حذف کنید؟
-            </h2>
-            <div className="flex justify-center gap-4">
-              <button
-                onClick={() => { if (!loading) delete_by_force() }}
-                className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
-              >
-                ادامه
-              </button>
-              <button
-                onClick={() => {
-                  if (!loading) toast.dismiss(t.id)
-                }}
-                className={`${loading ? 'opacity-20' : ''}px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 rounded-lg font-semibold transition duration-300`}
-              >
-                انصراف
-              </button>
+        if (err.response.data.detail == 'کتابی که فاکتور شده را نمیتوان حذف کنید') {
+          toast.error(err.response.data.detail)
+        }
+        else
+          toast((t) => (
+            <div className="bg-white p-4 rounded-lg max-w-sm w-full mx-auto">
+              <h2 className="mb-4 font-semibold text-center">
+                این کتاب درون لیست خرید چند نفر است، آیا مایلید آن را حذف کنید؟
+              </h2>
+              <div className="flex justify-center gap-4">
+                <button
+                  onClick={() => { if (!loading) delete_by_force() }}
+                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-[#00A693] hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
+                >
+                  ادامه
+                </button>
+                <button
+                  onClick={() => {
+                    if (!loading) toast.dismiss(t.id)
+                  }}
+                  className={`${loading ? 'opacity-20' : ''}px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 rounded-lg font-semibold transition duration-300`}
+                >
+                  انصراف
+                </button>
+              </div>
             </div>
-          </div>
-        ), { position: 'bottom-center' });
+          ), { position: 'bottom-center' });
       }
     })
 
@@ -145,14 +150,14 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
         peeking: { y: '0%', cursor: 'pointer' }
       }}
       transition={{ duration: 0.2 }}
-      className="bottom-0 z-10 w-full backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 flex flex-col sm:flex-row justify-center items-center gap-3"
+      className="bottom-0 z-10 w-full backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 flex  sm:flex-row justify-center items-center gap-3"
     >
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-64 flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-semibold transition-colors duration-200
-      ${isMine || in_cart ? 'bg-red-600 hover:bg-red-700' : 'bg-green-500 dark:bg-green-700 hover:bg-green-600 dark:hover:bg-green-600'}
-      ${loading ? 'opacity-50 cursor-not-allowed' : 'text-white dark:text-gray-100'}
+        className={`w-full sm:w-40 flex items-center justify-center px-4 py-3 text-sm font-medium bg-[#00A693] text-white rounded-xl transition-all 
+          ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
+      ${loading ? 'opacity-50 cursor-not-allowed' : ''}
     `}
       >
         {loading && (
@@ -171,7 +176,7 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
         isMine && (
           <button
             onClick={() => router.push(`/book/${id}/update`)}
-            className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-blue-500 hover:bg-blue-600 text-white dark:bg-blue-700 dark:hover:bg-blue-600 rounded-xl transition-all"
+            className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-white rounded-xl transition-all"
           >
             بروزرسانی کتاب
           </button>

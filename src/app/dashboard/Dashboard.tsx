@@ -1,12 +1,16 @@
 'use client'
 
 import React, { useContext, useEffect, useState } from 'react'
-import { AppContext } from '../../../context/AppContext'
+import { AppContext } from '../../context/AppContext'
 import axios from 'axios'
-import config from '../../config'
 import { useRouter } from 'next/navigation'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
+import BASE_URL from '@/const/config'
+import { Dialog_update } from '@/components/dashboard/Dialog_update'
+
+import { Card, CardHeader, CardContent } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import toPersianDigits from '@/toPersionDigit'
 
 function Dashboard() {
   const { access } = useContext(AppContext)
@@ -21,13 +25,15 @@ function Dashboard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get(`${config.BASE_URL}/account/me/`, {
+        const response = await axios.get(`${BASE_URL}/account/me/`, {
           headers: {
             ...(access && { Authorization: `Bearer ${access}` }),
-            'Content-Type': 'application/json'
-          }
+            'Content-Type': 'application/json',
+          },
         })
         setData(response.data)
+      } catch {
+        if (!localStorage.getItem('refresh')) router.push('/login')
       } finally {
         setLoading(false)
       }
@@ -38,168 +44,82 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className='flex items-center justify-center min-h-screen bg-gradient-to-br from-indigo-50 to-blue-100 dark:from-gray-800 dark:to-gray-900'
-      >
-        <div className='text-center'>
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
-            className='w-16 h-16 border-4 border-blue-500 dark:border-blue-400 border-t-transparent rounded-full mx-auto mb-4'
-          />
-          <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200'>
-            در حال بارگذاری داشبورد...
-          </h2>
-          <p className='text-gray-600 dark:text-gray-400 mt-2'>
-            لطفاً منتظر بمانید تا اطلاعات شما دریافت شود
-          </p>
+      <div className="flex items-center justify-center min-h-screen bg-muted transition-colors">
+        <div className="text-center space-y-3">
+          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
+          <h2 className="text-xl font-bold text-foreground">در حال بارگذاری داشبورد...</h2>
+          <p className="text-muted-foreground text-sm">لطفاً منتظر بمانید تا اطلاعات شما دریافت شود</p>
         </div>
-      </motion.div>
-    )
-  }
-
-  if (!data) {
-    return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className='flex items-center justify-center min-h-screen bg-gradient-to-br from-red-50 to-pink-100 dark:from-gray-800 dark:to-gray-900'
-      >
-        <div className='max-w-md p-6 bg-white dark:bg-gray-800 rounded-xl shadow-md text-center'>
-          <div className='text-red-500 dark:text-red-400 mb-4'>
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              className='h-16 w-16 mx-auto'
-              fill='none'
-              viewBox='0 0 24 24'
-              stroke='currentColor'
-            >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth={2}
-                d='M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-              />
-            </svg>
-          </div>
-          <h2 className='text-2xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
-            خطا! مشکلی پیش آمده است
-          </h2>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => router.push('/signup')}
-            className='px-6 py-2 bg-blue-600 dark:bg-blue-700 text-white rounded-lg hover:bg-blue-700 dark:hover:bg-blue-800 transition-colors'
-          >
-            رفتن به صفحه ثبت نام
-          </motion.button>
-        </div>
-      </motion.div>
+      </div>
     )
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className='min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800 p-4 md:p-8'
-    >
-      <div className='max-w-7xl mx-auto'>
-        <div className='flex justify-between items-center mb-8'>
-          <motion.div
-            initial={{ y: -20 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <h1 className='text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-200 mb-2'>
-              داشبورد شما
-            </h1>
-            <p className='text-gray-600 dark:text-gray-400'>
-              خوش آمدید! اینجا اطلاعات حساب شما نمایش داده می‌شود
-            </p>
-          </motion.div>
+    <div className="min-h-screen bg-background p-4 md:p-8 transition-colors">
+      <div className="max-w-6xl mx-auto space-y-6">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold text-foreground">داشبورد شما</h1>
+          <p className="text-muted-foreground">خوش آمدید! اینجا اطلاعات حساب شما نمایش داده می‌شود.</p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
-        >
-          {data && (
-            <>
-              <motion.div
-                whileHover={{
-                  y: -5,
-                  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                }}
-                className='bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700'
-              >
-                <h3 className='text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
-                  {data.first_name}
-                </h3>
-              </motion.div>
+        <Separator />
 
-              <motion.div
-                whileHover={{
-                  y: -5,
-                  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                }}
-                className='bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700'
-              >
-                <h3 className='text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
-                  {data.last_name}
-                </h3>
-              </motion.div>
+        {data && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="hover:shadow-md transition duration-200 rounded">
+              <CardHeader>
+                <p className="text-sm text-muted-foreground font-medium">نام</p>
+              </CardHeader>
+              <CardContent className="text-foreground font-semibold">{data.first_name}</CardContent>
+            </Card>
 
-              <motion.div
-                whileHover={{
-                  y: -5,
-                  boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)'
-                }}
-                className='bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700'
-              >
-                <h3 className='text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
-                  {data.phone_number}
-                </h3>
-              </motion.div>
+            <Card className="hover:shadow-md transition duration-200 rounded">
+              <CardHeader>
+                <p className="text-sm text-muted-foreground font-medium">نام خانوادگی</p>
+              </CardHeader>
+              <CardContent className="text-foreground font-semibold">{data.last_name}</CardContent>
+            </Card>
 
+            <Card className="hover:shadow-md transition duration-200 rounded">
+              <CardHeader>
+                <p className="text-sm text-muted-foreground font-medium">شماره تماس</p>
+              </CardHeader>
+              <CardContent className="text-foreground font-semibold">{toPersianDigits(data.phone_number)}</CardContent>
+            </Card>
 
-              <Link href={'/dashboard/mybook'}
+            <Link href="/dashboard/mybook">
+              <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
+                <CardHeader>
+                  <p className="text-sm text-muted-foreground font-medium">مشاهده کتاب های من</p>
+                </CardHeader>
+                <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
+                  رفتن به کتاب‌ها →
+                </CardContent>
+              </Card>
+            </Link>
 
-                className='bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md border border-gray-100 dark:border-gray-700'
-              >
-                <h3 className='text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider'>
-                  مشاهده کتاب های من
-                </h3>
-              </Link>
-            </>
-          )}
-        </motion.div>
-
-        <motion.button
-          onClick={() => router.push('dashboard/update')}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className='mt-12 bg-white dark:bg-gray-800 p-6 rounded-xl shadow-md w-full'
-        >
-          <h2 className='text-xl font-bold text-gray-800 dark:text-gray-200 mb-4'>
-            تکمیل پروفایل و بروزرسانی
-          </h2>
-          <div className='w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5'>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '65%' }}
-              transition={{ duration: 1 }}
-              className='bg-blue-600 dark:bg-blue-500 h-2.5 rounded-full'
-            />
+            <Link href="/invoices">
+              <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
+                <CardHeader>
+                  <p className="text-sm text-muted-foreground font-medium">مشاهده فاکتورهای من</p>
+                </CardHeader>
+                <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
+                  رفتن به فاکتورها →
+                </CardContent>
+              </Card>
+            </Link>
           </div>
-        </motion.button>
+        )}
+
+        <div className="pt-6">
+          <Dialog_update
+            first_name={data?.first_name}
+            last_name={data?.last_name}
+            setData={setData}
+          />
+        </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 

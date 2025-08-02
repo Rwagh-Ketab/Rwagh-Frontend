@@ -1,7 +1,11 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { toPersianNumber } from '@/convertNumberToPersion'
 import Link from 'next/link'
+import toPersianDigits from '@/toPersionDigit'
+import { AppContext } from '@/context/AppContext'
+import toast from 'react-hot-toast'
+import { useRouter } from 'next/navigation'
 
 function Properties({
   province,
@@ -33,6 +37,22 @@ function Properties({
   id_person: number
 }) {
   const [activePage, setActivePage] = useState<boolean>(false)
+  const [showFullPhone, setShowFullPhone] = useState<boolean>(false)
+  const { access } = useContext(AppContext)
+  const router = useRouter()
+
+  const getMaskedPhone = (phone: string) => {
+    let maskedPhone = ''
+
+    const maskNumber = 5
+    for (let index = 0; index < maskNumber; index++)
+      maskedPhone += '•'
+    for (let index = 0; index < phone.length - maskNumber; index++)
+      maskedPhone += phone[index];
+
+    console.log(maskedPhone);
+    return maskedPhone
+  }
 
   return (
     <div className="w-full max-w-3xl mx-auto">
@@ -40,8 +60,8 @@ function Properties({
       <div className="flex items-center justify-center cursor-pointer">
         <button
           onClick={() => setActivePage(true)}
-          className={`w-1/2 cursor-pointer p-2 sm:p-3 text-center ${activePage
-            ? 'text-[#52CC6D] border-b-2 border-b-[#77c488]'
+          className={`w-1/2 text-[12px] cursor-pointer p-2 sm:p-3 text-center ${activePage
+            ? 'text-[#00A693] border-b-2 border-b-[#00A693]'
             : 'border-b-2 border-gray-300 text-gray-400'
             }`}
         >
@@ -49,8 +69,8 @@ function Properties({
         </button>
         <button
           onClick={() => setActivePage(false)}
-          className={`w-1/2 cursor-pointer p-2 sm:p-3 text-center ${!activePage
-            ? 'text-[#52CC6D] border-b-2 border-b-[#52CC6D]'
+          className={`w-1/2 text-[12px] cursor-pointer p-2 sm:p-3 text-center ${!activePage
+            ? 'text-[#00A693] border-b-2 border-b-[#00A693]'
             : 'border-b-2 border-gray-300 text-gray-400'
             }`}
         >
@@ -80,12 +100,24 @@ function Properties({
             </div>
           </Link>
 
-          <div className="flex justify-between items-center text-base sm:text-lg">
+          <button
+            onClick={() => {
+              if (access)
+                setShowFullPhone(!showFullPhone)
+              else {
+                toast.error('ابتدا باید وارد شوید.')
+                router.push('/login')
+              }
+            }}
+            className="flex justify-between items-center text-base sm:text-lg"
+          >
             <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>
             <h2 className="text-[#919191] dark:text-gray-400">
-              ۰{toPersianNumber(parseInt(phone_number)).split(',')}
+              {showFullPhone
+                ? toPersianDigits(phone_number)
+                : toPersianDigits(getMaskedPhone(phone_number))}
             </h2>
-          </div>
+          </button>
         </div>
       ) : (
         // Book Info
