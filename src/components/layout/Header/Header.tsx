@@ -349,7 +349,7 @@ export default function Header() {
                   />
                 </div>
                 <div className="flex justify-center items-center">
-                  <button className="text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
+                  <button className="hidden md:flex text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
                     دسته بندی محصولات
                   </button>
                   <div className="p-3">

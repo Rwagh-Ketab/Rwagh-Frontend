@@ -33,12 +33,12 @@ export default function Slider({ data }: { data: Item[] }) {
         ))
       ) : (
         data.map((item, index) => (
-          <div key={index} className='p-4 flex flex-col gap-0.5'>
+          <div key={index} className='p-4 flex flex-col gap-0.5 relative'>
             <Link
               href={`/search?category=${item.id}`}
               className='flex items-center'
             >
-              <div className='flex justify-center items-center gap-1'>
+              <div className='absolute  top-10 flex justify-center items-center gap-1'>
                 <h3 className='rounded-full w-[11px] h-[11px] bg-[#BE3B48]'></h3>
                 <h2 className='my-1 dark:text-gray-400 text-[#000000] text-[16px] font-bold'>{item.title}</h2>
               </div>

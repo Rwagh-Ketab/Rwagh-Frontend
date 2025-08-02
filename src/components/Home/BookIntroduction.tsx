@@ -13,7 +13,7 @@ function BookIntroduction() {
         <div className='mb-120 md:mb-10'>
             <h1 className='text-[#000000] text-[22px] text-center'>معرفی کتاب از زبان ما</h1>
 
-            <div className='w-[80%] mt-5 mx-auto flex flex-col md:flex-row h-[484px] gap-4'>
+            <div className=' mt-5 md:mx-auto mx-2 flex flex-col md:flex-row h-[484px] gap-4'>
                 <div className='md:w-[50%] relative'>
                     <Image
                         src={introducton1}
