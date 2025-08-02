@@ -34,39 +34,40 @@ export default function Slider({ data }: { data: Item[] }) {
       ) : (
         data.map((item, index) => (
           <div key={index} className='p-4 flex flex-col gap-0.5'>
-            <div className='flex items-center justify-between'>
-              <h2 className='my-1 dark:text-gray-400 text-[#2b2a2a] text-[16px] font-bold'>
-                {item.title}
-              </h2>
-              <Link
-                href={`/search?category=${item.id}`}
-                className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
-              >
-                مشاهده‌همه {'>'}
-              </Link>
-            </div>
-            <div className='w-full flex items-center justify-center'>
+            <Link
+              href={`/search?category=${item.id}`}
+              className='flex items-center'
+            >
+              <div className='flex justify-center items-center gap-1'>
+                <h3 className='rounded-full w-[11px] h-[11px] bg-[#BE3B48]'></h3>
+                <h2 className='my-1 dark:text-gray-400 text-[#000000] text-[16px] font-bold'>{item.title}</h2>
+              </div>
+            </Link>
+            <div className='w-full flex items-center justify-center py-10'>
               <Swiper
                 modules={[FreeMode]}
                 freeMode={true}
                 slidesPerView="auto"
                 spaceBetween={0}
-                className="!flex !p-0"
+                className="!flex !p"
               >
                 {item.books.map((book, index) => (
-                  <SwiperSlide
+                  <div
                     key={index}
-                    className="!w-fit !m-0 !p-0"
+                    className='p-10'
                   >
-                    <Card
-                      id={book.id}
-                      title={book.title}
-                      front_image={book.front_image_details.image}
-                      sale_price={book.sale_price}
-                      author={book.author}
-                      province={book.province}
-                    />
-                  </SwiperSlide>
+                    <SwiperSlide
+                      className="!w-fit !m-0 !p-0"
+                    >
+                      <Card
+                        id={book.id}
+                        title={book.title}
+                        front_image={book.front_image_details.image}
+                        sale_price={book.sale_price}
+                        author={book.author}
+                        province={book.province}
+                      />
+                    </SwiperSlide></div>
                 ))}
               </Swiper>
             </div>
