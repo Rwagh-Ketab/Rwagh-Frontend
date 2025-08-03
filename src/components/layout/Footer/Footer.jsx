@@ -8,141 +8,72 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import Link from "next/link";
+import { Instagram, Mail, Phone, Send } from "lucide-react";
+import toPersianDigits from "@/toPersionDigit";
 
 export default function Footer() {
   return (
-    <footer className="w-full border">
-      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 md:text-xl gap-10">
-        {/* درباره ما */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-            درباره ما
-          </h2>
-          <p className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-            <FaMapMarkerAlt /> تهران، خیابان فلان، پلاک ۱۲۳
-          </p>
-          <p className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
-            <FaPhone /> ۰۲۱-۱۲۳۴۵۶۷۸
-          </p>
-          <div className="flex space-x-4">
-            <a
-              href="https://github.com/"
-              target="_blank"
-              className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-            >
-              <FaGithub size={20} />
-            </a>
-            <a
-              href="https://t.me/"
-              target="_blank"
-              className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-            >
-              <FaTelegram size={20} />
-            </a>
-            <a
-              href="https://instagram.com/"
-              target="_blank"
-              className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-            >
-              <FaInstagram size={20} />
-            </a>
+    <footer className="w-full min-h-[278px] bg-[#556B2F] relative md:mt-24 mt-[700px]">
+        <div className=" absolute bottom-10 opacity-70 flex justify-center w-full">
+      <h1 className="text-[14px] text-[#FFFFFF]">تمامی حقوق مادی و معنوی برای خوشناز محفوظ است</h1>
+        </div>
+      <div className="w-full flex justify-center absolute bottom-[100px] z-10">
+        <div className="grid md:grid-cols-5 md:gap-0 m-1 md:m-0 gap-10 grid-cols-1 w-[1150px] min-h-[249px] bg-[#FFFFFF] p-10 border rounded-2xl shadow">
+          {/*first item*/}
+          <div className="flex flex-col gap-4">
+            <div>
+              <h2>رواق</h2>
+            </div>
+            <div className="flex items-center gap-1">
+              <Phone color="#23404C" size={18} />
+              <h3 className="text-[#23404C]">{toPersianDigits('021- ۱۲۳۴۵۶۷۸۹')}</h3>
+            </div>
+            <div className="flex items-center gap-1">
+              <Mail color="#23404C" size={18} />
+              <h3 className="text-[#23404C]">info@rwaq.com</h3>
+            </div>
+          </div>
+
+          {/*second item*/}
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[#23404C] text-[16px]">درباره ما</h3>
+            <h3 className="text-[#23404C] text-[16px]">تماس با ما</h3>
+            <h3 className="text-[#23404C] text-[16px]">محصولات</h3>
+            <h3 className="text-[#23404C] text-[16px]">مقالات</h3>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[#23404C] text-[16px]">درباره ما</h3>
+            <h3 className="text-[#23404C] text-[16px]">تماس با ما</h3>
+            <h3 className="text-[#23404C] text-[16px]">محصولات</h3>
+            <h3 className="text-[#23404C] text-[16px]">مقالات</h3>
+          </div>
+
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[#23404C] text-[16px]">درباره ما</h3>
+            <div className="flex gap-4">
+              <div className=" w-[36px] h-[36px] border border-[#979797] flex justify-center items-center rounded-xl">
+                <Instagram size={18} color="#979797" />
+              </div>
+              <div className=" w-[36px] h-[36px] border border-[#979797] flex justify-center items-center rounded-xl">
+                <FaTelegram size={18} color="#979797" />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[#23404C] text-[16px]">عضویت در خبرنامه</h3>
+            
+            <div className="relative border rounded-lg w-full pl-10 py-2">
+              <input type="text" placeholder="ایمیل خود را وارد کنید ..." className="text-[10.5px] outline-none text-[#767676] pr-2  w-full"/>
+              <div className="absolute top-3 left-2">
+                <Send size={18} color="#767676"/>
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* لینک‌های مهم */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-            لینک‌های سریع
-          </h2>
-          <ul className="space-y-2">
-            <li>
-              <Link
-                href="/"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                صفحه اصلی
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/about"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                درباره ما
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/contact"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                تماس با ما
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/blog"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                مقالات
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/faq"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                سوالات متداول
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* خدمات پرکاربرد */}
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
-            خدمات
-          </h2>
-          <ul className="space-y-2">
-            <li>
-              <Link
-                href="/pricing"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                تعرفه خدمات
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/support"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                پشتیبانی
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/terms"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                قوانین و مقررات
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/careers"
-                className="text-gray-500 hover:text-gray-800 dark:hover:text-white"
-              >
-                فرصت‌های شغلی
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-gray-300 dark:border-gray-700 text-center py-4 text-sm text-gray-500 dark:text-gray-400">
-        &copy; {new Date().getFullYear()} Mohammad | تمامی حقوق محفوظ است.
       </div>
     </footer>
-  );
+  )
 }
