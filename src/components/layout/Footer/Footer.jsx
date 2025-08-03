@@ -18,7 +18,7 @@ export default function Footer() {
       <h1 className="text-[14px] text-[#FFFFFF]">تمامی حقوق مادی و معنوی برای خوشناز محفوظ است</h1>
         </div>
       <div className="w-full flex justify-center absolute bottom-[100px] z-10">
-        <div className="grid md:grid-cols-5 md:gap-0 m-1 md:m-0 gap-10 grid-cols-1 w-[1150px] min-h-[249px] bg-[#FFFFFF] p-10 border rounded-2xl shadow">
+        <div className="grid md:grid-cols-5 md:gap-0 m-1 md:m-0 gap-10 grid-cols-1 md:min-w-0 min-w-full md:max-w-[1150px] min-h-[249px] bg-[#FFFFFF] p-10 border rounded-2xl shadow">
           {/*first item*/}
           <div className="flex flex-col gap-4">
             <div>

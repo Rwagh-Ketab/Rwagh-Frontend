@@ -349,10 +349,35 @@ export default function Header() {
                   />
                 </div>
                 <div className="flex justify-center items-center">
-                  <button className="hidden md:flex text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
+                  {/* <label for='categories' className="hidden md:flex text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
                     دسته بندی محصولات
-                  </button>
-                  <div className="p-3">
+                  </label> */}
+
+                  <select
+                    className="w-[120px] outline-none hidden md:flex text-[#EDE7D1] dark:text-gray-300 text-[12px] dark:border-gray-700 border-x border-[#] py-[13px] px-[12px] appearance-none bg-transparent"
+                    onChange={(e) => {
+                      const selectedValue = e.target.value;
+                      if (selectedValue) {
+                        router.push(`/search?category=${selectedValue}`);
+                      }
+                    }}
+                  >
+                    <option
+                      value=""
+                      className="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-700"
+                    >
+                      انتخاب دسته بندی
+                    </option>
+                    {categories.map((item, index) => (
+                      <option
+                        value={item.id}
+                        key={index}
+                        className="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
+                      >
+                        {item.title}
+                      </option>
+                    ))}
+                  </select>  <div className="p-3">
                     <Search size={20} color="#FAF9F6" />
                   </div>
                 </div>
