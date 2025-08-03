@@ -81,7 +81,9 @@ const Infinite = () => {
 
   useEffect(() => {
     const cat = searchParams.get('category')
+    const query = searchParams.get('query')
     if (cat) setCategoryNumber(cat)
+      if(query) setSearchTerm(query)
   }, [searchParams])
 
   useEffect(() => {

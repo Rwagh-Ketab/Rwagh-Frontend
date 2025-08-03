@@ -54,6 +54,7 @@ export default function Header() {
   const { setAccess, access } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
   const { theme, setTheme } = useTheme();
+  const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
 
   const categories = [
@@ -346,13 +347,17 @@ export default function Header() {
                     type="text"
                     placeholder="جستجومحصولات"
                     className="w-full text-[#EDE7D1] dark:text-white text-[12px] bg-transparent outline-none pr-4 placeholder:text-[#EDE7D1] dark:placeholder:text-gray-400"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter')
+                        if (saerchTerm) 
+                          router.push(`/search?query=${saerchTerm}`)
+                    }}
+                    onChange={(e) => {
+                      setSearchTerm(e.target.value)
+                    }}
                   />
                 </div>
                 <div className="flex justify-center items-center">
-                  {/* <label for='categories' className="hidden md:flex text-[#EDE7D1] dark:text-white text-[12px] border-x-1 border-[#FAF9F6] dark:border-gray-700 py-[13px] px-[12px]">
-                    دسته بندی محصولات
-                  </label> */}
-
                   <select
                     className="w-[120px] outline-none hidden md:flex text-[#EDE7D1] dark:text-gray-300 text-[12px] dark:border-gray-700 border-x border-[#] py-[13px] px-[12px] appearance-none bg-transparent"
                     onChange={(e) => {
@@ -377,9 +382,13 @@ export default function Header() {
                         {item.title}
                       </option>
                     ))}
-                  </select>  <div className="p-3">
+                  </select>
+                  <button className="p-3" onClick={()=>{
+                    if(saerchTerm)
+                      router.push(`/search?query=${saerchTerm}`)
+                  }}>
                     <Search size={20} color="#FAF9F6" />
-                  </div>
+                  </button>
                 </div>
               </div>
 
