@@ -34,10 +34,10 @@ export default function Home() {
 
   if (loading)
     return (
-      <div className="min-h-[300px] w-full flex justify-center items-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+      <div className="min-h-[300px] w-full flex justify-center items-center">
         <div className="flex flex-col items-center space-y-4">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-          <h1 className="text-gray-600 dark:text-gray-300 text-lg font-medium">
+          <h1 className="text-lg font-medium">
             درحال بارگذاری اطلاعات...
           </h1>
         </div>
@@ -46,7 +46,7 @@ export default function Home() {
 
   if (error)
     return (
-      <div className="min-h-[300px] w-full flex justify-center items-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+      <div className="min-h-[300px] w-full flex justify-center items-center">
         <div className="flex flex-col items-center space-y-4">
           <svg
             xmlns="http://www.w3.org/2000/svg"
