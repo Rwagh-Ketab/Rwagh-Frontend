@@ -4,7 +4,6 @@ import axios from "axios"
 import { useContext, useEffect, useState } from "react"
 import { AppContext } from "../../context/AppContext"
 import Image from "next/image"
-import { toPersianNumber } from "@/convertNumberToPersion"
 import { ArrowLeft, Store, Trash2 } from 'lucide-react'
 import Link from "next/link"
 import loading_img from '../../assets/loading.svg'
@@ -210,7 +209,7 @@ function Cart() {
                                 <div className="relative flex justify-between">
                                     <div className="absolute top-5 z-30 left-5 flex justify-between">
                                         <h2 className="text-xl font-bold text-[#00A693] text-[13px] p-2 rounded-2xl px-4 bg-gray-300 dark:bg-gray-700">
-                                            <span className="">{toPersianNumber(order.total_price).toLocaleString()}</span> تومان
+                                            <span className="">{toPersianDigits(String(order.total_price)).toLocaleString()}</span> تومان
                                         </h2>
                                     </div>
                                     <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">

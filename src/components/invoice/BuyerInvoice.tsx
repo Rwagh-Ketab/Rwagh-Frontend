@@ -2,7 +2,6 @@
 
 import React, { Dispatch, SetStateAction, useContext, useState } from 'react'
 import axios from 'axios'
-import { toPersianNumber } from '@/convertNumberToPersion'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
@@ -10,6 +9,7 @@ import BASE_URL from '@/const/config'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import { ArrowRight } from 'lucide-react'
+import toPersianDigits from '@/toPersionDigit'
 
 export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Dispatch<SetStateAction<number>> }) {
     const { access } = useContext(AppContext)
@@ -73,9 +73,9 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                 <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
                 <p>📍 آدرس: {data.address.address_line}</p>
                 <p>🏤 کدپستی: {data.address.postal_code}</p>
-                <p>🚚 هزینه ارسال: {toPersianNumber(data.shipping_cost)} تومان</p>
+                <p>🚚 هزینه ارسال: {toPersianDigits(String(data.shipping_cost))} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
-                    {toPersianNumber(data.total_price).toLocaleString()} تومان
+                    {toPersianDigits(String(data.total_price)).toLocaleString()} تومان
                 </strong></p>
             </section>
 
@@ -106,7 +106,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                             </td>
 
                             <td className="py-2 px-3 text-right">
-                                {toPersianNumber(item.book.sale_price).toLocaleString()} تومان
+                                {toPersianDigits(String(item.book.sale_price)).toLocaleString()} تومان
                             </td>
                         </tr>
                     ))}

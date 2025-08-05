@@ -394,12 +394,12 @@ export default function Header() {
 
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <div className="p-1 rounded-xl border-2 border-[#FAF9F6] dark:border-gray-700">
-                  <ShoppingBag color="#FAF9F6" />
-                </div>
-                <div className="p-1 rounded-xl border-2 border-[#FAF9F6] dark:border-gray-700">
-                  <User color="#FAF9F6" />
-                </div>
+                <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+                  <ShoppingBag color="#FAF9F6"  size={20}/>
+                </Link>
+                <Link href={'/dashboard'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+                  <User color="#FAF9F6"  size={20}/>
+                </Link>
               </div>
             </div>
           </div>

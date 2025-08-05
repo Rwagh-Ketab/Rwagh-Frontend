@@ -3,7 +3,6 @@
 
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
-import { toPersianNumber } from '@/convertNumberToPersion'
 import Properties from './Properties'
 import Nav from './Nav'
 import { AppContext } from '../../../context/AppContext'
@@ -15,6 +14,7 @@ import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Book } from '@/app/cart/page'
 import { Tbook } from '@/components/types/Book'
+import toPersianDigits from '@/toPersionDigit'
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tbook>()
@@ -62,7 +62,7 @@ export default function BookPage({ id }: { id: number }) {
               <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
             </div>
             <button className='text-[#00A693] text-xl/relaxed'>
-              {toPersianNumber(data.sale_price)} تومان
+              {toPersianDigits(String(data.sale_price))} تومان
             </button>
           </div>
 

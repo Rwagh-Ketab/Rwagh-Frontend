@@ -32,13 +32,13 @@ const Card: React.FC<CardProps> = ({
           <div className="w-[201px] h-[143px]  absolute top-[9.87px] right-[9.87px] bg-[#556B2F] rounded-4xl dark:bg-[#4a5e26]"></div>
 
           {/* کتاب و سایه */}
-          <div className="perspective-[400px] w-full absolute top-[50px] right-[50px] z-30">
+          <div className="perspective-[400px] w-full absolute top-[40px] right-[50px] z-30">
             <Image
               src={shadow}
               alt="shadow"
               width={60}
               height={18.5}
-              className="absolute z-10 top-[130px] left-[65px] rotate-[6deg]"
+              className="absolute z-10 top-[150px] left-[65px] rotate-[6deg]"
             />
 
             <Image

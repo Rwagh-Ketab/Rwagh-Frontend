@@ -4,8 +4,10 @@ import publication from '../../assets/publication.jpg'
 import shadow from '../../assets/shadow.png'
 import { Circle } from 'lucide-react'
 import toPersianDigits from '@/toPersionDigit'
+import { Tbook } from '../types/Book'
+import Link from 'next/link'
 
-function Publication() {
+function Publication({ data }: { data: Tbook[] }) {
   return (
     <div className="mx-2 md:mx-auto my-7 flex flex-col lg:flex-row gap-10">
 
@@ -29,12 +31,13 @@ function Publication() {
         {/* عنوان انتشارات */}
         <h2 className="flex items-center gap-1 text-black dark:text-white text-base mb-4">
           <Circle color="#BE3B48" fill="#BE3B48" size={11} />
-          انتشارات میلکان
+          غرفه رواق
         </h2>
 
         <div className="grid grid-cols-1 m-3 sm:grid-cols-2 gap-5">
-          {new Array(4).fill('').map((_, index) => (
-            <div
+          {data.map((item, index) => (
+            <Link
+              href={`/book/${item.id}`}
               key={index}
               className="flex items-center justify-between w-full h-[164px] bg-white dark:bg-[#1e1e1e] border border-gray-300 dark:border-gray-700 rounded-3xl shadow-sm"
             >
@@ -48,7 +51,7 @@ function Publication() {
                   className="absolute z-0 bottom-0 left-[-30px] rotate-[0deg]"
                 />
                 <Image
-                  src="https://api.rwagh.ir/media/book-image/back_4_pPqZW5N.jpg"
+                  src={item.front_image_details.image}
                   alt="جلد کتاب"
                   width={84}
                   height={123}
@@ -58,12 +61,13 @@ function Publication() {
 
               {/* متن کتاب */}
               <div className="flex flex-col justify-around bg-[#EDE7D1] dark:bg-[#2b2b2b] h-full w-[60%] px-4 py-3 rounded-tl-3xl rounded-bl-3xl rounded-br-3xl">
-                <h2 className="text-[17px] text-black dark:text-white">شاهنامه</h2>
-                <h3 className="text-[18px] text-black dark:text-white">
-                  {toPersianDigits((123000).toLocaleString())} تومان
-                </h3>
+                <h2 className="text-[15px] text-black dark:text-white">{item.title}</h2>
+                <div className="text-[18px] text-black dark:text-white flex gap-1 justify-center items-center">
+                  <h3>{toPersianDigits(item.sale_price.toLocaleString())}</h3>
+                  <h4 className='text-[12px]'> تومان</h4>
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

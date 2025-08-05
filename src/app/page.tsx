@@ -1,34 +1,93 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Image_bottom_Header from '../components/Home/Images_bottom_Header';
-// import Pupolar_Menu from '../components/Home/Popular_Menu';
+import ImageBottomHeader from '../components/Home/Images_bottom_Header';
+// import PopularMenu from '../components/Home/Popular_Menu';
 import axios from 'axios';
 import BASE_URL from '../const/config';
 import Slider from '../components/Home/slider/Slider';
 import BookIntroduction from '@/components/Home/BookIntroduction';
 import Publication from '@/components/Home/Publication';
+import { HomeT } from '@/components/types/Home';
+import NewestBooks from '@/components/Home/NewestBooks';
 
 export default function Home() {
-  const [books, setBooks] = useState([]);
+  const [home, setHome] = useState<HomeT | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>();
 
   useEffect(() => {
     const fetchData = async () => {
-      await axios.get(`${BASE_URL}/bookcase/featured-categories/`)
-        .then((res) => {
-          console.log(res.data);
-          setBooks(res.data)
-        })
+      try {
+        const res = await axios.get(`${BASE_URL}/bookcase/home/`);
+        setHome(res.data);
+      } catch (err) {
+        console.error('Error fetching home data:', err);
+        setError('Failed to load content.');
+      } finally {
+        setLoading(false);
+      }
     };
 
     fetchData();
   }, []);
 
+  if (loading)
+    return (
+      <div className="min-h-[300px] w-full flex justify-center items-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+        <div className="flex flex-col items-center space-y-4">
+          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+          <h1 className="text-gray-600 dark:text-gray-300 text-lg font-medium">
+            درحال بارگذاری اطلاعات...
+          </h1>
+        </div>
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className="min-h-[300px] w-full flex justify-center items-center bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+        <div className="flex flex-col items-center space-y-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-12 w-12 text-red-500"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+          <h1 className="text-red-600 dark:text-red-400 text-lg font-medium">
+            خطا در دریافت اطلاعات
+          </h1>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">
+            لطفاً دوباره تلاش کنید
+          </p>
+        </div>
+      </div>
+    );
+
   return (
-    <div className='overflow-hidden md:w-[80%] mx-auto'>
-      <Image_bottom_Header />
-      <Publication/>
-      <Slider data={books} />
+    <div className="overflow-hidden md:w-[80%] mx-auto">
+      <ImageBottomHeader />
+
+      { home?.newest_books && (
+        <NewestBooks data={home.newest_books} />
+      )}
+
+      {home?.rwagh_books && (
+        <Publication data={home.rwagh_books} />
+      )}
+
+      {home?.highlighted_categories && (
+        <Slider data={home.highlighted_categories} />
+      )}
+
       <BookIntroduction />
     </div>
   );

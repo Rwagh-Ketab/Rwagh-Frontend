@@ -1,6 +1,5 @@
 'use client'
 import Image from 'next/image'
-import { toPersianNumber } from '../../../convertNumberToPersion'
 import axios from 'axios'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -8,6 +7,7 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/components/types/Book'
+import toPersianDigits from '@/toPersionDigit'
 
 const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
   const [posts, setPosts] = useState<Tbook[]>([])
@@ -108,7 +108,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
               </div>
             </div>
             <h3 className='absolute bottom-4 left-4 dark:text-gray-300'>
-              {toPersianNumber(post.sale_price)}
+              {toPersianDigits(String(post.sale_price))}
               <span className='text-gray-400 text-[10px]'> تومان</span>
             </h3>
           </Link>

@@ -1,6 +1,5 @@
 'use client'
 import React, { useContext, useState } from 'react'
-import { toPersianNumber } from '@/convertNumberToPersion'
 import Link from 'next/link'
 import toPersianDigits from '@/toPersionDigit'
 import { AppContext } from '@/context/AppContext'
@@ -143,7 +142,7 @@ function Properties({
           )}
 
           {real_price && (
-            <Item title="قیمت روی جلد" value={toPersianNumber(real_price)} />
+            <Item title="قیمت روی جلد" value={toPersianDigits(String(real_price))} />
           )}
 
           {publisher_year && (

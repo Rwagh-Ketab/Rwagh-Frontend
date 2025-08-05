@@ -6,15 +6,9 @@ import CardSkeleton from './CardSkeleton'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import Link from 'next/link'
-import { Tbook } from '@/components/types/Book'
+import { HighlightedCategory } from '@/components/types/Home'
 
-interface Item {
-  id: string
-  title: string
-  books: Tbook[]
-}
-
-export default function Slider({ data }: { data: Item[] }) {
+export default function Slider({ data }: { data: HighlightedCategory[]}) {
   return (
     <div className='flex flex-col gap-3'>
       {data.length === 0 ? (
@@ -58,6 +52,7 @@ export default function Slider({ data }: { data: Item[] }) {
                   >
                     <SwiperSlide
                       className="!w-fit !m-0 !p-0"
+                      key={index}
                     >
                       <Card
                         id={book.id}

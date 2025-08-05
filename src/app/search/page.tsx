@@ -1,6 +1,5 @@
 'use client'
 import type React from 'react'
-import { toPersianNumber } from '../../convertNumberToPersion'
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import { useEffect, useState, useRef } from 'react'
@@ -214,7 +213,7 @@ const Infinite = () => {
                       {post.province}
                     </span>
                     <span className='text-sm text-gray-700 dark:text-gray-300'>
-                      {toPersianNumber(post.sale_price)}{' '}
+                      {toPersianDigits(String(post.sale_price))}{' '}
                       <span className='text-xs'>تومان</span>
                     </span>
                   </div>
