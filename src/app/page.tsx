@@ -22,7 +22,7 @@ export default function Home() {
         const res = await axios.get(`${BASE_URL}/bookcase/home/`);
         setHome(res.data);
         console.log(res.data);
-        
+
       } catch (err) {
         console.error('Error fetching home data:', err);
         setError('Failed to load content.');
@@ -75,22 +75,28 @@ export default function Home() {
     );
 
   return (
-    <div className="overflow-hidden md:w-[80%] mx-auto">
-      <ImageBottomHeader />
-
-      { home?.newest_books && (
-        <NewestBooks data={home.newest_books} />
+    <div className="overflow-hidden mx-auto">
+      <div className='my-3 mb-20'>
+        {home?.boost_books && (
+        <ImageBottomHeader data={home.boost_books} />
       )}
+      </div>
 
-      {home?.rwagh_books && (
-        <Publication data={home.rwagh_books} />
-      )}
+      <div className='overflow-hidden md:w-[80%] mx-auto'>
+        {home?.newest_books && (
+          <NewestBooks data={home.newest_books} />
+        )}
 
-      {home?.highlighted_categories && (
-        <Slider data={home.highlighted_categories} />
-      )}
+        {home?.rwagh_books && (
+          <Publication data={home.rwagh_books} />
+        )}
 
-      <BookIntroduction />
+        {home?.highlighted_categories && (
+          <Slider data={home.highlighted_categories} />
+        )}
+
+        <BookIntroduction />
+      </div>
     </div>
   );
 }
