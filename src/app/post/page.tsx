@@ -164,8 +164,8 @@ const BookForm = () => {
       </div>
 
       <div className='flex w-full justify-around mb-3'>
-        <ImageCropper formik={formik} tag={'روی کتاب'} formikValue={'front_image_asset'} />
-        <ImageCropper formik={formik} tag={'پشت کتاب'} formikValue={'back_image_asset'} />
+        <ImageCropper imgURL={null} formik={formik} tag={'روی کتاب'} formikValue={'front_image_asset'} />
+        <ImageCropper imgURL={null} formik={formik} tag={'پشت کتاب'} formikValue={'back_image_asset'} />
       </div>
 
       {formik.errors.front_image_asset && formik.touched.front_image_asset && (
