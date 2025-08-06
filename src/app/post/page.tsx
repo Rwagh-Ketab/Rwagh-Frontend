@@ -14,23 +14,7 @@ import toast from 'react-hot-toast'
 import { condition } from './condition'
 import BASE_URL from '@/const/config'
 import ImageCropper from '../../components/post/Cropper/ImageCropper'
-
-type BookData = {
-  title: string
-  author: string
-  category: string
-  sale_price: string
-  province: string
-  description: string
-  publisher: string
-  publish_year: string
-  real_price: string
-  translator: string
-  page_number: string
-  front_image_asset: number
-  back_image_asset: number
-  condition: 'new' | 'like_new' | 'good' | 'acceptable' | 'damaged' | ''
-}
+import { TbookPost } from '@/components/types/Post'
 
 const BookForm = () => {
   const router = useRouter()
@@ -50,7 +34,7 @@ const BookForm = () => {
     back_image_asset: Yup.number().min(0, 'ابتدا عکس پشت کتاب را بارگذاری کنید').required('عکس پشت کتاب اجباری است.')
   })
 
-  const formik = useFormik<BookData>({
+  const formik = useFormik<TbookPost>({
     initialValues: {
       front_image_asset: -1,
       back_image_asset: -1,
@@ -147,10 +131,10 @@ const BookForm = () => {
               {...formik.getFieldProps(id)}
               className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
             />
-            {formik.touched[id as keyof BookData] &&
-              formik.errors[id as keyof BookData] && (
+            {formik.touched[id as keyof TbookPost] &&
+              formik.errors[id as keyof TbookPost] && (
                 <p className='text-red-500 text-xs mt-1 text-right'>
-                  {formik.errors[id as keyof BookData]}
+                  {formik.errors[id as keyof TbookPost]}
                 </p>
               )}
           </div>

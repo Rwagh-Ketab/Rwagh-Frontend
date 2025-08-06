@@ -12,14 +12,13 @@ import Card from '../../../components/Home/slider/Card'
 import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
-import { Book } from '@/app/cart/page'
 import { Tbook } from '@/components/types/Book'
 import toPersianDigits from '@/toPersionDigit'
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tbook>()
   const [loading, setLoading] = useState(true)
-  const [relatedBook, setRelatedBook] = useState<Book[]>([])
+  const [relatedBook, setRelatedBook] = useState<Tbook[]>([])
   const { access } = useContext(AppContext)
 
   useEffect(() => {
@@ -118,6 +117,7 @@ export default function BookPage({ id }: { id: number }) {
                     sale_price={book.sale_price}
                     author={book.author}
                     province={book.province}
+                    dominant_color={book.dominant_color}
                   />
                 </SwiperSlide>
               ))}

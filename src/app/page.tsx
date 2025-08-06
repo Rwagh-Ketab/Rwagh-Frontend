@@ -21,6 +21,8 @@ export default function Home() {
       try {
         const res = await axios.get(`${BASE_URL}/bookcase/home/`);
         setHome(res.data);
+        console.log(res.data);
+        
       } catch (err) {
         console.error('Error fetching home data:', err);
         setError('Failed to load content.');

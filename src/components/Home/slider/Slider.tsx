@@ -55,6 +55,7 @@ export default function Slider({ data }: { data: HighlightedCategory[]}) {
                       key={index}
                     >
                       <Card
+                        dominant_color={book.dominant_color}
                         id={book.id}
                         title={book.title}
                         front_image={book.front_image_details.image}

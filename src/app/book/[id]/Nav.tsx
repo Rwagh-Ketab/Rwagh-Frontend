@@ -9,14 +9,16 @@ import loadingSvg from '../../../assets/loading.svg'
 import { useRouter } from 'next/navigation'
 import BASE_URL from '@/const/config'
 import { Tbook } from '@/components/types/Book'
+import Update from '@/components/post/Update'
 
-export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
+export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
   const [loading, setLoading] = useState(false)
   const { scrollY } = useScroll()
   const lastYRef = useRef(0)
   const { access } = useContext(AppContext);
   const router = useRouter()
+  const [openDrawer , setOpenDrawer]= useState(false) 
 
   useMotionValueEvent(scrollY, 'change', y => {
     const difference = y - lastYRef.current
@@ -155,8 +157,8 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-40 flex items-center justify-center px-4 py-3 text-sm font-medium bg-[#00A693] text-white rounded-xl transition-all 
-          ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11] ' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
+        className={`w-full sm:w-40 flex items-center justify-center px-4 py-3 text-sm font-medium bg-[#00A693] rounded-xl transition-all 
+          ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11]' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
       ${loading ? 'opacity-50 cursor-not-allowed' : ''}
     `}
       >
@@ -175,13 +177,15 @@ export default function Nav({ in_invoice, id, isMine, book_id, in_cart, setData,
       {
         isMine && (
           <button
-            onClick={() => router.push(`/book/${id}/update`)}
+            onClick={() => setOpenDrawer(true)}
             className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-white rounded-xl transition-all"
           >
             بروزرسانی کتاب
           </button>
         )
       }
+
+      <Update open={openDrawer} setOpen={setOpenDrawer} data={data} />
     </motion.div >
   )
 }

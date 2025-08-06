@@ -25,6 +25,7 @@ export type Tbook = {
     is_mine: boolean
     in_cart: boolean
     in_invoice: boolean
+    dominant_color:string
     created_by: {
         last_name: string
         first_name: string

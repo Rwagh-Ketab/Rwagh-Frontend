@@ -9,8 +9,9 @@ import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import Image from 'next/image'
 
-const ImageCropper = ({ formik, tag, formikValue }) => {
+const ImageCropper = ({ formik, tag, formikValue , imgURL }) => {
   const [imageSrc, setImageSrc] = useState(null)
   const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
@@ -91,10 +92,12 @@ const ImageCropper = ({ formik, tag, formikValue }) => {
         htmlFor={`upload-image-${tag}`}
         className='w-40 h-60 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
       >
-        {croppedImage ? (
+        {croppedImage || imgURL ? (
           <div className={`relative`}>
-            <img
-              src={croppedImage}
+            <Image
+            width={1000}
+            height={1000}
+              src={imgURL ? imgURL : cropper}
               alt='تصویر برش‌خورده'
               className={`${
                 loading ? 'opacity-40' : ''

@@ -39,6 +39,7 @@ function NewestBooks({data} :{data:Tbook[]}) {
                                     sale_price={book.sale_price}
                                     author={book.author}
                                     province={book.province}
+                                    dominant_color={book.dominant_color}
                                 />
                             </SwiperSlide></div>
                     ))}

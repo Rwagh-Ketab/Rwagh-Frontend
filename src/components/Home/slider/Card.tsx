@@ -11,13 +11,15 @@ interface CardProps {
   province: string
   sale_price: number
   id: number
+  dominant_color:string
 }
 const Card: React.FC<CardProps> = ({
   id,
   title,
   front_image,
   province,
-  sale_price
+  sale_price,
+  dominant_color
 }) => {
   return (
     <Link href={`/book/${id}`}>
@@ -40,7 +42,6 @@ const Card: React.FC<CardProps> = ({
               height={18.5}
               className="absolute z-10 top-[150px] left-[65px] rotate-[6deg]"
             />
-
             <Image
               src={front_image}
               alt="عکس روی کتاب"
@@ -48,6 +49,8 @@ const Card: React.FC<CardProps> = ({
               height={173.25}
               className="absolute rotate-y-[15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30"
             />
+            <div className={`h-[172.4px] rotate-y-[-40px] w-[7px] z-50 absolute top-[0px] left-[105px]`} style={{backgroundColor: dominant_color}} onClick={()=>{console.log(dominant_color );
+            }}></div>
           </div>
 
           {/* متن */}
