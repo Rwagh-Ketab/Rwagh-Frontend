@@ -10,6 +10,7 @@ import BookIntroduction from '@/components/Home/BookIntroduction';
 import Publication from '@/components/Home/Publication';
 import { HomeT } from '@/components/types/Home';
 import NewestBooks from '@/components/Home/NewestBooks';
+import Reviewers from '@/components/Home/reviewer/Reviewers';
 
 export default function Home() {
   const [home, setHome] = useState<HomeT | null>(null);
@@ -78,8 +79,8 @@ export default function Home() {
     <div className="overflow-hidden mx-auto">
       <div className='my-3 mb-20'>
         {home?.boost_books && (
-        <ImageBottomHeader data={home.boost_books} />
-      )}
+          <ImageBottomHeader data={home.boost_books} />
+        )}
       </div>
 
       <div className='overflow-hidden md:w-[80%] mx-auto'>
@@ -94,6 +95,15 @@ export default function Home() {
         {home?.highlighted_categories && (
           <Slider data={home.highlighted_categories} />
         )}
+
+        <div className='mx-auto relative my-10'>
+          <div className='w-full text-red-800 absolute top-[-50px]'>
+            <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
+          </div>
+          {home?.reviews && (
+            <Reviewers data={home.reviews} />
+          )}
+        </div>
 
         <BookIntroduction />
       </div>
