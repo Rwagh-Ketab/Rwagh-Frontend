@@ -45,12 +45,11 @@ const Card: React.FC<CardProps> = ({
             <Image
               src={front_image}
               alt="عکس روی کتاب"
-              width={110.98}
-              height={173.25}
-              className="absolute rotate-y-[15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30"
+              width={1000}
+              height={1000}
+              className="absolute rotate-y-[15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30 w-[110.98px] h-[167.25px]"
             />
-            <div className={`h-[172.4px] rotate-y-[-40px] w-[7px] z-50 absolute top-[0px] left-[105px]`} style={{backgroundColor: dominant_color}} onClick={()=>{console.log(dominant_color );
-            }}></div>
+            <div className={`h-[172.4px] rotate-y-[-40deg] w-[7px] z-50 absolute top-[0px] left-[105px]`} style={{backgroundColor: dominant_color}}></div>
           </div>
 
           {/* متن */}

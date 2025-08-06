@@ -33,8 +33,8 @@ function Booster({ data }: { data: Tbook }) {
                 <Image
                     src={data.front_image_details.image}
                     alt="عکس روی کتاب"
-                    width={110.98}
-                    height={173.25}
+                    width={10000}
+                    height={10000}
                     className="rotate-y-[-15deg] h-[285px] w-[200px] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)]"
                 />
                 <div className={`h-[330px] rotate-y-[-40px] w-[10px] z-50 absolute top-[-11.2px] left-[200px]`} style={{ backgroundColor: data.dominant_color }}></div>
