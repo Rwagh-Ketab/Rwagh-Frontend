@@ -8,12 +8,15 @@ import Head from 'next/head';
 
 export const metadata: Metadata = {
   title: {
-    default: 'رواق - کتابخانه آنلاین',
+    default: 'رواق',
     template: '%s | رواق',
   },
   description:
     'رواق یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست. اینجا بهترین کتاب‌ها را پیدا کنید.',
   keywords: ['کتاب', 'خرید کتاب', 'انتشارات', 'کتاب آنلاین', 'کتاب دسته دوم'],
+  icons: {
+    icon: "./icon.png",
+  },
   openGraph: {
     title: 'رواق - کتابخانه آنلاین',
     description:

@@ -7,7 +7,7 @@ import Link from 'next/link'
 function Booster({ data }: { data: Tbook }) {
     return (
         <Link href={`/book/${data.id}`} className='w-[550px] relative h-[334px] flex ml-2 z-10'>
-            <div className='absolute flex top-0 w-[550] h-[267px] ' style={{ backgroundColor: data.complementary_color }}>
+            <div className='absolute flex top-0 w-[550] h-[267px]  ' style={{ backgroundColor: data.complementary_color }}>
                 <div className='w-[50%]'></div>
                 <div className='w-[50%] flex flex-col gap-2 m-5 justify-start items-start '>
                     <div>
@@ -26,6 +26,7 @@ function Booster({ data }: { data: Tbook }) {
                     <p className='text-[#FAF9F6] text-[12px]'>
                         {data.description}
                     </p>
+                    <h3 className='absolute top-[210px] left-[110px] text-[#000000] text-[12px] w-[100px] bg-[#FFFFFF] text-center p-2 px-4 rounded-[6px] shadow-2xl  '>سفارش کتاب</h3>
                 </div>
             </div>
 

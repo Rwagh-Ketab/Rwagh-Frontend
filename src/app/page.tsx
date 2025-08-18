@@ -96,16 +96,16 @@ export default function Home() {
           <Slider data={home.highlighted_categories} />
         )}
 
-        <div className='mx-auto relative my-10'>
-          <div className='w-full text-red-800 absolute top-[-50px]'>
-            <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
-          </div>
-          {home?.reviews && (
-            <Reviewers data={home.reviews} />
-          )}
-        </div>
-
         <BookIntroduction />
+      </div>
+
+      <div className='mx-auto relative my-20'>
+        <div className='w-full text-red-800 absolute top-[-50px]'>
+          <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
+        </div>
+        {home?.reviews && (
+          <Reviewers data={home.reviews} />
+        )}
       </div>
     </div>
   );

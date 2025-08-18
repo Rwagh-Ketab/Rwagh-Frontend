@@ -25,7 +25,7 @@ function BookIntroduction() {
                     <div className='w-full absolute bottom-7 flex justify-between items-center px-7'>
                         <h1 className='text-[#FFFFFF] text-[22px]'>عنوان مقاله</h1>
                         <div className='flex text-[10px] text-[#222]'>
-                            <h2>نام نویسنده مقاله|</h2>
+                            <h2>نام نویسنده مقاله</h2>
                             <h3>مرداد ماه ۱۴۰۴</h3>
                         </div>
                     </div>

@@ -8,7 +8,9 @@ import 'swiper/css/effect-cards'
 
 function Reviewers({ data }: { data: reviewer[] }) {
     return (
-        <div className="mx-10 md:mx-16 lg:mx-32 my-10">
+        <div className="mx-10 md:mx-16 lg:mx-32 relative">
+            <div className="absolute -right-44 top-1/2 w-64 h-64 rounded-full bg-[#556B2F] opacity-20 filter blur-3xl transform -translate-y-1/2"></div>
+            <div className="absolute -left-44 top-1/2 w-80 h-80 rounded-full bg-[#556B2F] opacity-20 filter blur-3xl transform -translate-y-1/2"></div>
             <Swiper
                 effect={'cards'}
                 grabCursor={true}

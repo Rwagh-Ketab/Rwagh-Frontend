@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import Image from 'next/image'
 
-const ImageCropper = ({ formik, tag, formikValue , imgURL }) => {
+const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
   const [imageSrc, setImageSrc] = useState(null)
   const [crop, setCrop] = useState({ x: 0, y: 0 })
   const [zoom, setZoom] = useState(1)
@@ -21,7 +21,7 @@ const ImageCropper = ({ formik, tag, formikValue , imgURL }) => {
   const [loading, setLoading] = useState(false)
   const { access } = useContext(AppContext)
 
-  function base64ToFile (base64, filename) {
+  function base64ToFile(base64, filename) {
     const arr = base64.split(',')
     const mime = arr[0].match(/:(.*?);/)?.[1] || ''
     const bstr = atob(arr[1])
@@ -95,13 +95,12 @@ const ImageCropper = ({ formik, tag, formikValue , imgURL }) => {
         {croppedImage || imgURL ? (
           <div className={`relative`}>
             <Image
-            width={1000}
-            height={1000}
-              src={imgURL ? imgURL : cropper}
+              width={1000}
+              height={1000}
+              src={croppedImage ? croppedImage : imgURL}
               alt='تصویر برش‌خورده'
-              className={`${
-                loading ? 'opacity-40' : ''
-              } w-full h-full object-contain`}
+              className={`${loading ? 'opacity-40' : ''
+                } w-full h-full object-contain`}
             />
             {loading && (
               <svg
@@ -192,7 +191,7 @@ const ImageCropper = ({ formik, tag, formikValue , imgURL }) => {
 
 export default ImageCropper
 
-function readFile (file) {
+function readFile(file) {
   return new Promise(resolve => {
     const reader = new FileReader()
     reader.addEventListener('load', () => resolve(reader.result))

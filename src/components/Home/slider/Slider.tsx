@@ -43,7 +43,7 @@ export default function Slider({ data }: { data: HighlightedCategory[]}) {
                 freeMode={true}
                 slidesPerView="auto"
                 spaceBetween={0}
-                className="!flex !p"
+                className="!flex !p justify-start"
               >
                 {item.books.map((book, index) => (
                   <div

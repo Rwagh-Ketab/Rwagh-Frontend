@@ -6,7 +6,6 @@ import { AppContext } from '../../context/AppContext'
 import loadingSvg from '../../assets/loading.svg'
 import Image from 'next/image'
 import axios, { AxiosError } from 'axios'
-import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
@@ -27,8 +26,7 @@ import { category } from '@/app/post/category'
 import { condition } from '@/app/post/condition'
 import { Tbook } from '../types/Book'
 
-const Update = ({open , setOpen ,data} :{data:Tbook ,open:boolean , setOpen: Dispatch<SetStateAction<boolean>>}) => {
-  const router = useRouter()
+const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: Dispatch<SetStateAction<boolean>> }) => {
   const { access } = useContext(AppContext)
   const [error_, setError] = useState<string[]>()
   const [loading, setLoading] = useState(false)
@@ -47,86 +45,70 @@ const Update = ({open , setOpen ,data} :{data:Tbook ,open:boolean , setOpen: Dis
 
   const formik = useFormik<TbookPost>({
     initialValues: {
-      front_image_asset: -1,
-      back_image_asset: -1,
+      front_image_asset: data.front_image_details.id,
+      back_image_asset: data.back_image_details.id,
       title: data.title,
       author: data.author,
       category: String(data.category),
       description: data.description,
       province: data.province,
       sale_price: String(data.sale_price),
-      condition:'',
+      condition: '',
       page_number: data.page_number,
       publish_year: data.publish_year,
       publisher: data.publisher,
-      real_price: String(data.real_price),
+      real_price: data.real_price ? String(data.real_price) : '',
       translator: data.traslator,
     },
     validationSchema,
-    onSubmit:  values => {
-      console.log(values);
+    onSubmit: values => {
+      console.log('values',values);
+      console.log('data',data);
       
-            const formData = new FormData();
-
-            formData.append('title', values.title);
-            formData.append('author', values.author);
-            formData.append('category', values.category);
-            formData.append('description', values.description);
-            formData.append('province', values.province);
-            formData.append('sale_price', values.sale_price.toString());
-            formData.append('condition', values.condition);
-            formData.append('page_number', values.page_number.toString());
-            formData.append('publish_year', values.publish_year.toString());
-            formData.append('publisher', values.publisher);
-            formData.append('real_price', values.real_price.toString());
-            formData.append('translator', values.translator);
-            formData.append('front_image_asset' , String(values.front_image_asset))
-            formData.append('back_image_asset' , String(values.back_image_asset))
-            
-            setLoading(true)
-
-            const post = async () => {
-                await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, formData, {
-                    headers: {
-                        Authorization: `Bearer ${access}`
-                    }
-                }).then((res) => {
-                    console.log('success update');
-                    console.log(res);
-                    toast.success('کتاب شما بعد از تایید ادمین افزوده خواهد شد!', {
-                        duration: 5000,
-                        style: {
-                            fontSize: '12px'
-                        }
-                    })
-                }).catch((error) => {
-                    console.log(error);
-
-                    if (error.status === 403) {
-                        toast.error(error.response.data.detail)
-                        router.push('/')
-                    }
-
-                    const axiosError = error as AxiosError<Record<string, string[]>>
-                    const errors_value = axiosError.response?.data
-
-                    const allErrors: string[] = []
-
-                    if (errors_value) {
-                        for (const key in errors_value) {
-                            if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
-                                allErrors.push(...errors_value[key])
-                            }
-                        }
-                    }
-                    setError(allErrors)
-                }).finally(() => {
-                    setLoading(false)
-                    router.push('/')
-                })
+      const post = async () => {
+        setLoading(true)
+        await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, values, {
+          headers: {
+            Authorization: `Bearer ${access}`
+          }
+        }).then((res) => {
+          console.log('success update');
+          console.log(res);
+          toast.success('کتاب شما بعد از تایید ادمین بروزرسانی خواهد شد!', {
+            duration: 5000,
+            style: {
+              fontSize: '12px'
             }
-            post()
-        }
+          })
+          setOpen(false)
+        }).catch((error) => {
+          console.log(error);
+
+          if (error.status === 403) {
+            toast.error(error.response.data.detail)
+            // router.push('/')
+          }
+
+          const axiosError = error as AxiosError<Record<string, string[]>>
+          const errors_value = axiosError.response?.data
+
+          const allErrors: string[] = []
+
+          if (errors_value) {
+            for (const key in errors_value) {
+              if (Object.prototype.hasOwnProperty.call(errors_value, key)) {
+                allErrors.push(...errors_value[key])
+              }
+            }
+          }
+          setError(allErrors)
+        }).finally(() => {
+          setLoading(false)
+          // router.push('/')
+        })
+      }
+      post()
+    }
   })
 
   return (
@@ -137,9 +119,6 @@ const Update = ({open , setOpen ,data} :{data:Tbook ,open:boolean , setOpen: Dis
             <DrawerTitle>بروزرسانی کتاب</DrawerTitle>
             <DrawerDescription>اطلاعات کتاب خود را وارد کنید</DrawerDescription>
           </DrawerHeader>
-
-          <button onClick={()=>{console.log(data)}}>click me</button>
-          
           <motion.form
             onSubmit={formik.handleSubmit}
             initial={{ opacity: 0, y: 50 }}
