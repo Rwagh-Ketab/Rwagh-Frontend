@@ -15,7 +15,7 @@ export default function PriceRangeSlider({ value, setValue }: { value: number[],
   };
 
   return (
-    <Box sx={{ width: 300, margin: '50px auto' }}>
+    <Box sx={{ width: 'full', padding: '50px 50px' }}>
       <Slider
         value={value}
         onChange={handleChange}

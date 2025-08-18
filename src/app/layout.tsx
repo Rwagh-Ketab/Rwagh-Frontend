@@ -8,24 +8,24 @@ import Head from 'next/head';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Rwagh - کتابخانه آنلاین',
-    template: '%s | Rwagh',
+    default: 'رواق - کتابخانه آنلاین',
+    template: '%s | رواق',
   },
   description:
-    'Rwagh یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست. اینجا بهترین کتاب‌ها را پیدا کنید.',
+    'رواق یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست. اینجا بهترین کتاب‌ها را پیدا کنید.',
   keywords: ['کتاب', 'خرید کتاب', 'انتشارات', 'کتاب آنلاین', 'کتاب دسته دوم'],
   openGraph: {
-    title: 'Rwagh - کتابخانه آنلاین',
+    title: 'رواق - کتابخانه آنلاین',
     description:
       'Rwagh یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست.',
     url: 'https://rwagh.ir',
-    siteName: 'Rwagh',
+    siteName: 'رواق',
     images: [
       {
         url: 'https://yourdomain.com/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Rwagh - کتابخانه آنلاین',
+        alt: 'رواق - کتابخانه آنلاین',
       },
     ],
     locale: 'fa_IR',
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Rwagh - کتابخانه آنلاین',
+    title: 'رواق - کتابخانه آنلاین',
     description:
-      'Rwagh یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست.',
+      'رواق یک کتابخانه آنلاین با جدیدترین کتاب‌ها، انتشارات و نقد و بررسی کتاب‌هاست.',
     images: ['https://yourdomain.com/og-image.jpg'],
   },
   alternates: {
