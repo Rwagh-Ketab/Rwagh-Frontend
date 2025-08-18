@@ -37,6 +37,7 @@ import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { category } from "@/app/post/category";
+import Head from "next/head";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -89,6 +90,16 @@ export default function Header() {
 
   return (
     <div>
+       <Head>
+        <title>خانه | رواق</title>
+        <meta name="description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
+        <meta name="keywords" content="کتاب، آموزش، محصولات دیجیتال، رواق" />
+        <link rel="canonical" href="https://yourdomain.com/" />
+        <meta property="og:title" content="خانه | رواق" />
+        <meta property="og:description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
+        <meta property="og:url" content="https://yourdomain.com/" />
+        <meta property="og:type" content="website" />
+      </Head>
       <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px] mb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
