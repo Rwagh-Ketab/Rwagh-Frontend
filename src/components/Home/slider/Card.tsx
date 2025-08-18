@@ -34,22 +34,22 @@ const Card: React.FC<CardProps> = ({
           <div className="w-[201px] h-[143px]  absolute top-[9.87px] right-[9.87px] bg-[#556B2F] rounded-4xl dark:bg-[#4a5e26]"></div>
 
           {/* کتاب و سایه */}
-          <div className="perspective-[400px] w-full absolute top-[40px] right-[50px] z-30">
+          <div className="perspective-[500px] w-full absolute top-[35px] right-[60px]">
             <Image
               src={shadow}
               alt="shadow"
               width={60}
               height={18.5}
-              className="absolute z-10 top-[150px] left-[65px] rotate-[6deg]"
+              className="absolute z-10 top-[150px] left-[210px] rotate-[180deg]"
             />
             <Image
               src={front_image}
               alt="عکس روی کتاب"
               width={1000}
               height={1000}
-              className="absolute rotate-y-[15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30 w-[110.98px] h-[167.25px]"
+              className="absolute rotate-y-[-15deg] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)] z-30 w-[110.98px] h-[167.25px]"
             />
-            <div className={`h-[172.4px] rotate-y-[-40deg] w-[7px] z-50 absolute top-[0px] left-[105px]`} style={{backgroundColor: dominant_color}}></div>
+            <div className={`h-[172px] rotate-y-[18deg] w-[7px] z-50 absolute top-[0px] left-[217px]`} style={{backgroundColor: dominant_color}}></div>
           </div>
 
           {/* متن */}

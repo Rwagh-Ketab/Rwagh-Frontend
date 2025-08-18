@@ -82,7 +82,7 @@ const Infinite = () => {
     const cat = searchParams.get('category')
     const query = searchParams.get('query')
     if (cat) setCategoryNumber(cat)
-      if(query) setSearchTerm(query)
+    if (query) setSearchTerm(query)
   }, [searchParams])
 
   useEffect(() => {
@@ -96,13 +96,6 @@ const Infinite = () => {
     fetchPosts(page, debouncedSearch)
   }, [page, debouncedSearch])
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && searchTerm.length > 0) {
-      setPosts([])
-      setHasMore(true)
-      setPage(1)
-    }
-  }
 
   return (
     <div className='px-4'>
@@ -113,21 +106,6 @@ const Infinite = () => {
         transition={{ duration: 0.4 }}
         className='relative mt-4'
       >
-        <input
-          type='text'
-          placeholder='جستجو...'
-          className='w-full px-4 py-3 rounded-lg border dark:border-gray-600 border-gray-300 focus:border-blue-500 focus:outline-none shadow-sm dark:bg-gray-900 dark:text-white'
-          value={searchTerm}
-          onChange={e => {
-            setSearchTerm(e.target.value)
-            if (e.target.value === '') {
-              setPosts([])
-              setHasMore(true)
-              setPage(1)
-            }
-          }}
-          onKeyDown={handleKeyDown}
-        />
         <button
           onClick={() => setDrawerOpen(true)}
           className='absolute top-3 left-3 text-xl text-gray-500 hover:text-[#00A693]'
