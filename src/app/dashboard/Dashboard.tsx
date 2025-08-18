@@ -23,23 +23,28 @@ function Dashboard() {
   const router = useRouter()
 
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(`${BASE_URL}/account/me/`, {
-          headers: {
-            ...(access && { Authorization: `Bearer ${access}` }),
-            'Content-Type': 'application/json',
-          },
-        })
-        setData(response.data)
-      } catch {
-        if (!localStorage.getItem('refresh')) router.push('/login')
-      } finally {
-        setLoading(false)
+    if (access) {
+      const fetchData = async () => {
+        try {
+          const response = await axios.get(`${BASE_URL}/account/me/`, {
+            headers: {
+              ...(access && { Authorization: `Bearer ${access}` }),
+              'Content-Type': 'application/json',
+            },
+          })
+          setData(response.data)
+        } catch {
+          if (!localStorage.getItem('refresh')) router.push('/login')
+        } finally {
+          setLoading(false)
+        }
       }
-    }
 
-    fetchData()
+      fetchData()
+    }
+    else {
+      router.push('/login')
+    }
   }, [access])
 
   if (loading) {

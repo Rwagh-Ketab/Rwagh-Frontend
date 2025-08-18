@@ -24,19 +24,7 @@ import {
   ShoppingCart,
   User,
   BookPlus,
-  Globe,
-  FileText,
-  BookOpen,
-  Calendar,
-  Book,
-  Award,
-  Star,
   Users,
-  Music,
-  Coffee,
-  Feather,
-  Archive,
-  File,
   List,
   MoveLeft,
   ShoppingBag,
@@ -48,6 +36,8 @@ import {
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { category } from "@/app/post/category";
+import Head from "next/head";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -56,26 +46,6 @@ export default function Header() {
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
-
-  const categories = [
-    { id: 1, title: "واژه‌نامه‌ عمومی و تخصصی", icon: <Home size={16} /> },
-    { id: 2, title: "دائره‌المعارف", icon: <Globe size={16} /> },
-    { id: 3, title: "فرهنگ‌ شرح‌حال", icon: <FileText size={16} /> },
-    { id: 4, title: "کتابشناسی‌", icon: <BookOpen size={16} /> },
-    { id: 5, title: "اطلس‌", icon: <Globe size={16} /> },
-    { id: 6, title: "سالنامه‌", icon: <Calendar size={16} /> },
-    { id: 7, title: "چکیده‌نامه‌", icon: <FileText size={16} /> }, // تغییر از FileText2 به FileText
-    { id: 8, title: "کتاب مدرسه", icon: <Book size={16} /> },
-    { id: 9, title: "کتاب کمک آموزشی", icon: <Award size={16} /> },
-    { id: 10, title: "کتاب کنکور", icon: <Star size={16} /> },
-    { id: 11, title: "کتاب دانشگاهی", icon: <Users size={16} /> },
-    { id: 12, title: "هنری", icon: <Music size={16} /> },
-    { id: 13, title: "انگیزشی", icon: <Coffee size={16} /> },
-    { id: 14, title: "مجموعه اشعار", icon: <Feather size={16} /> },
-    { id: 15, title: "زندگینامه", icon: <Archive size={16} /> },
-    { id: 16, title: "مجموعه خاطرات", icon: <File size={16} /> },
-    { id: 17, title: "داستانی", icon: <FileText size={16} /> },
-  ];
 
   const fetchUserData = async () => {
     await axios
@@ -120,6 +90,16 @@ export default function Header() {
 
   return (
     <div>
+       <Head>
+        <title>خانه | رواق</title>
+        <meta name="description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
+        <meta name="keywords" content="کتاب، آموزش، محصولات دیجیتال، رواق" />
+        <link rel="canonical" href="https://yourdomain.com/" />
+        <meta property="og:title" content="خانه | رواق" />
+        <meta property="og:description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
+        <meta property="og:url" content="https://yourdomain.com/" />
+        <meta property="og:type" content="website" />
+      </Head>
       <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px] mb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
@@ -159,18 +139,17 @@ export default function Header() {
                     <Separator />
                     <ScrollArea className="min-h-screen">
                       <div className="mt-4 space-y-2" dir="rtl">
-                        {categories.map((item) => (
+                        {category.map((item) => (
                           <Link
-                            key={item.id}
-                            href={`/search?category=${item.id}`}
+                            key={item.value}
+                            href={`/search?category=${item.value}`}
                             onClick={() => {
                               setOpenCategories(false)
                               setOpen(false)
                             }}
                             className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
                           >
-                            {item.icon}
-                            {item.title}
+                            {item.display_name}
                           </Link>
                         ))}
                       </div>
@@ -373,13 +352,13 @@ export default function Header() {
                     >
                       انتخاب دسته بندی
                     </option>
-                    {categories.map((item, index) => (
+                    {category.map((item, index) => (
                       <option
-                        value={item.id}
+                        value={item.value}
                         key={index}
                         className="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
                       >
-                        {item.title}
+                        {item.display_name}
                       </option>
                     ))}
                   </select>
