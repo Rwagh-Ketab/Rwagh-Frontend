@@ -53,7 +53,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="fa" suppressHydrationWarning>
-      <body className="w-full mx-auto bg-white dark:bg-black">
+      <body className="w-full mx-auto bg-[#FAF9F6] dark:bg-black">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <MainLayout>
             <Head>

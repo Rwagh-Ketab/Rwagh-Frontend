@@ -99,8 +99,8 @@ export default function Home() {
         <BookIntroduction />
       </div>
 
-      <div className='mx-auto relative my-20'>
-        <div className='w-full text-red-800 absolute top-[-50px]'>
+      <div className='mx-auto relative my-20 px-0 md:px-40'>
+        <div className='w-full mb-2'>
           <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
         </div>
         {home?.reviews && (
