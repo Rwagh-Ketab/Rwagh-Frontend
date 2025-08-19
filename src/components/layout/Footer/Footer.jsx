@@ -10,6 +10,8 @@ import {
 import Link from "next/link";
 import { Instagram, Mail, Phone, Send } from "lucide-react";
 import toPersianDigits from "@/toPersionDigit";
+import LOGO from '../../../assets/logo.png'
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -22,7 +24,7 @@ export default function Footer() {
           {/*first item*/}
           <div className="flex flex-col gap-4">
             <div>
-              <h2 className="text-gray-800 dark:text-gray-100">رواق</h2>
+              <Image alt="logo" src={LOGO} width={100} height={100} className="w-[50px] h-[50px] rounded-full" />
             </div>
             <div className="flex items-center gap-1">
               <Phone className="text-[#23404C] dark:text-gray-300" size={18} />

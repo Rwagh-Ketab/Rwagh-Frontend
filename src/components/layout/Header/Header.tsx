@@ -38,6 +38,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { category } from "@/app/post/category";
 import Head from "next/head";
+import Image from "next/image";
+import LOGO from '../../../assets/logo.png'
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -306,7 +308,7 @@ export default function Header() {
               {/* لوگو و سوییچ دارک‌مود */}
               <div className="flex justify-center items-center">
                 <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white">
-                  رواق
+                  <Image alt="logo" src={LOGO} width={100} height={100} className="w-[40px] h-[40px] rounded-full"/>
                 </Link>
                 <Button
                   variant="ghost"
