@@ -1,22 +1,12 @@
 import BASE_URL from '@/const/config'
+import formatDate from '@/lib/formatData'
 import axios from 'axios'
 import Image from 'next/image'
 import React from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
-export function formatDate(iso: string) {
-        try {
-            const d = new Date(iso)
-            return d.toLocaleDateString('fa-IR', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-            })
-        } catch {
-            return iso
-        }
-    }
+
 export default async function Page({ params }: { params: { id: string } }) {
     const { id } = params
     const res = await axios.get(`${BASE_URL}/rwagh/articles/${id}/`)

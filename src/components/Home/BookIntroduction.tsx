@@ -2,8 +2,8 @@ import React from 'react'
 
 import Image from 'next/image'
 import { Article } from '../types/article'
-import { formatDate } from '@/app/article/[id]/page'
 import Link from 'next/link'
+import formatDate from '@/lib/formatData'
 
 function BookIntroduction({ data }: { data: Article[] }) {
 
