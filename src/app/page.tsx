@@ -96,10 +96,9 @@ export default function Home() {
           <Slider data={home.highlighted_categories} />
         )}
 
-        <BookIntroduction />
       </div>
 
-      <div className='mx-auto relative my-20 px-0 md:px-40'>
+      <div className='mx-auto relative mb-15 px-0 md:px-40'>
         <div className='w-full mb-2'>
           <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
         </div>
@@ -107,6 +106,10 @@ export default function Home() {
           <Reviewers data={home.reviews} />
         )}
       </div>
+
+      {home?.newest_articles && <div className='overflow-hidden md:w-[80%] mx-auto'>
+        <BookIntroduction data={home.newest_articles} />
+      </div>}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Article } from "./article"
 import { Tbook } from "./Book"
 
 export type HomeT = {
@@ -6,6 +7,7 @@ export type HomeT = {
   highlighted_categories: HighlightedCategory[]
   rwagh_books: Tbook[]
   reviews: []
+  newest_articles: Article[]
 }
 
 export interface HighlightedCategory {
@@ -16,13 +18,15 @@ export interface HighlightedCategory {
 
 export type reviewer = {
   id: number,
-  reviewer: {
-    id: number,
-    first_name: string,
-    last_name: string,
-    phone_number: string,
-    profile: string
-  },
+  reviewer: Author,
   review: string,
   created_at: string
+}
+
+export type Author = {
+  id: number,
+  first_name: string,
+  last_name: string,
+  phone_number: string,
+  profile: string
 }

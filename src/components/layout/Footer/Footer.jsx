@@ -7,7 +7,6 @@ import {
   FaPhone,
   FaMapMarkerAlt,
 } from "react-icons/fa";
-import Link from "next/link";
 import { Instagram, Mail, Phone, Send } from "lucide-react";
 import toPersianDigits from "@/toPersionDigit";
 import LOGO from '../../../assets/logo.png'
@@ -45,14 +44,14 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">درباره ما</h3>
-            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">تماس با ما</h3>
-            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">محصولات</h3>
-            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">مقالات</h3>
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">گالری</h3>
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">ویدیو</h3>
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">قوانین و مقررات</h3>
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">سوالات متداول</h3>
           </div>
 
           <div className="flex flex-col gap-4">
-            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">درباره ما</h3>
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">شبکه های اجتماعی</h3>
             <div className="flex gap-4">
               <div className="w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                 <Instagram size={18} className="text-gray-600 dark:text-gray-300" />
@@ -79,6 +78,14 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      <button
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="absolute right-2 md:right-10 md:bottom-30 bottom-8 w-[36px] h-[36px] flex items-center justify-center rounded-xl border-1 border-white text-[20px] text-white shadow-lg hover:bg-[#345e36] transition-colors z-50"
+      >
+        ↑
+      </button>
+
     </footer>
   )
 }

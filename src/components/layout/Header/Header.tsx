@@ -39,7 +39,7 @@ import { Separator } from "@/components/ui/separator";
 import { category } from "@/app/post/category";
 import Head from "next/head";
 import Image from "next/image";
-import LOGO from '../../../assets/logo.png'
+import LOGO from '../../../assets/iconTransparent.png'
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -92,7 +92,7 @@ export default function Header() {
 
   return (
     <div>
-       <Head>
+      <Head>
         <title>خانه | رواق</title>
         <meta name="description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
         <meta name="keywords" content="کتاب، آموزش، محصولات دیجیتال، رواق" />
@@ -293,10 +293,10 @@ export default function Header() {
                   { title: 'هدایای رواق', icon: <Gift color="#BE3B48" size={16} /> },
                   { title: 'جشنواره تخفیفات', icon: <Percent color="#BE3B48" size={16} /> },
                 ].map((item, index) => (
-                  <div key={index} className="flex justify-center items-center gap-1">
+                  <Link href={'/develop'} key={index} className="flex justify-center items-center gap-1">
                     <div>{item.icon}</div>
                     <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -306,19 +306,10 @@ export default function Header() {
           <div className="w-full flex items-center md:mt-[32px]">
             <div className="w-full gap-4 flex justify-between">
               {/* لوگو و سوییچ دارک‌مود */}
-              <div className="flex justify-center items-center">
+              <div className="relative">
                 <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white">
-                  <Image alt="logo" src={LOGO} width={100} height={100} className="w-[40px] h-[40px] rounded-full"/>
+                  <Image alt="logo" src={LOGO} width={100} height={100} className="w-[53px] md:w-[45px] h-[45px] rounded-full" />
                 </Link>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="hidden md:flex h-10 w-10 text-[#EDE7D1] dark:text-white"
-                >
-                  <Moon className="dark:hidden" />
-                  <Sun className="hidden dark:inline-block" />
-                </Button>
               </div>
 
               {/* کادر جستجو */}
@@ -330,7 +321,7 @@ export default function Header() {
                     className="w-full text-[#EDE7D1] dark:text-white text-[12px] bg-transparent outline-none pr-4 placeholder:text-[#EDE7D1] dark:placeholder:text-gray-400"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter')
-                        if (saerchTerm) 
+                        if (saerchTerm)
                           router.push(`/search?query=${saerchTerm}`)
                     }}
                     onChange={(e) => {
@@ -339,7 +330,7 @@ export default function Header() {
                   />
                 </div>
                 <div className="flex justify-center items-center">
-                  <select
+                  {/* <select
                     className="w-[120px] outline-none hidden md:flex text-[#EDE7D1] dark:text-gray-300 text-[12px] dark:border-gray-700 border-x border-[#] py-[13px] px-[12px] appearance-none bg-transparent"
                     onChange={(e) => {
                       const selectedValue = e.target.value;
@@ -363,9 +354,9 @@ export default function Header() {
                         {item.display_name}
                       </option>
                     ))}
-                  </select>
-                  <button className="p-3" onClick={()=>{
-                    if(saerchTerm)
+                  </select> */}
+                  <button className="p-3" onClick={() => {
+                    if (saerchTerm)
                       router.push(`/search?query=${saerchTerm}`)
                   }}>
                     <Search size={20} color="#FAF9F6" />
@@ -376,11 +367,20 @@ export default function Header() {
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
-                  <ShoppingBag color="#FAF9F6"  size={20}/>
+                  <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
                 <Link href={'/dashboard'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
-                  <User color="#FAF9F6"  size={20}/>
+                  <User color="#FAF9F6" size={20} />
                 </Link>
+                <Button
+                  variant="link"
+                  size="icon"
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center "
+                >
+                  <Moon className="dark:hidden " color="#FAF9F6" />
+                  <Sun className="hidden dark:inline-block" color="#FAF9F6" />
+                </Button>
               </div>
             </div>
           </div>

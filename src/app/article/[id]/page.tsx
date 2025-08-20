@@ -1,0 +1,90 @@
+import BASE_URL from '@/const/config'
+import axios from 'axios'
+import Image from 'next/image'
+import React from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+
+export function formatDate(iso: string) {
+        try {
+            const d = new Date(iso)
+            return d.toLocaleDateString('fa-IR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+            })
+        } catch {
+            return iso
+        }
+    }
+export default async function Page({ params }: { params: { id: string } }) {
+    const { id } = params
+    const res = await axios.get(`${BASE_URL}/rwagh/articles/${id}/`)
+    const article = res.data
+
+    return (
+        <main dir="rtl" lang="fa" className="min-h-screen text-neutral-900 dark:text-neutral-100 transition-colors duration-300">
+            <div className="mx-auto max-w-3xl p-6">
+                {/* Header */}
+                <header className="mb-8">
+                    <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">{article.title}</h1>
+                    <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+                        منتشر شده در {formatDate(article.created_at)}
+                    </p>
+                </header>
+
+                {/* Cover */}
+                {article.cover && (
+                    <div className="relative mb-8 overflow-hidden rounded-2xl shadow-lg dark:shadow-black/50 transition-shadow">
+                        <Image
+                            src={article.cover}
+                            alt={article.title}
+                            width={1024}
+                            height={731}
+                            className="h-auto w-full object-cover"
+                            priority
+                        />
+                    </div>
+                )}
+
+                {/* Content (Markdown) */}
+                <article className="prose prose-neutral max-w-none 
+          prose-headings:font-bold prose-headings:tracking-tight
+          prose-li:marker:text-neutral-400
+          prose-hr:my-6
+          prose-blockquote:border-s-4
+          prose-blockquote:border-neutral-300
+          prose-blockquote:text-neutral-700
+          dark:prose-invert
+          dark:prose-blockquote:border-neutral-600
+          dark:prose-blockquote:text-neutral-300
+          transition-colors duration-300
+        ">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}
+                        components={{
+                            img: ({ ...props }) => (
+                                <img alt='x' {...props} className="mx-auto my-6 rounded-xl shadow-lg max-h-[480px] w-auto transition-shadow" />
+                            ),
+                            code: ({ children, ...props }) =>
+
+                                <pre className="overflow-auto rounded-2xl bg-neutral-900 text-neutral-50 p-4 text-sm shadow-lg dark:bg-neutral-800 dark:text-neutral-50 transition-colors">
+                                    <code {...props}>{children}</code>
+                                </pre>
+                        }}
+                    >
+                        {article.content}
+                    </ReactMarkdown>
+                </article>
+
+                {/* Footer / Meta */}
+                <footer className="mt-10 flex flex-col sm:flex-row sm:justify-between text-xs text-neutral-500 dark:text-neutral-400 gap-2 sm:gap-0">
+                    <span>شناسه: #{article.id}</span>
+                    <a href="#" className="underline underline-offset-4 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors">
+                        گزارش مشکل در محتوا
+                    </a>
+                </footer>
+            </div>
+        </main>
+    )
+}
+

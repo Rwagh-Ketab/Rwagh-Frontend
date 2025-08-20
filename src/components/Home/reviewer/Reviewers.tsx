@@ -5,7 +5,7 @@ import { EffectCards, Navigation } from 'swiper/modules' // Added Navigation mod
 import Reviewer from './Reviewer'
 import 'swiper/css'
 import 'swiper/css/effect-cards'
-import 'swiper/css/navigation' // Added navigation CSS
+import 'swiper/css/navigation'
 
 function Reviewers({ data }: { data: reviewer[] }) {
     return (
@@ -15,30 +15,30 @@ function Reviewers({ data }: { data: reviewer[] }) {
             <Swiper
                 effect={'cards'}
                 grabCursor={true}
-                modules={[EffectCards, Navigation]} // Added Navigation module
-                className="mySwiper mx-auto"
+                modules={[EffectCards, Navigation]}
+                className="mx-auto"
                 navigation={{
                     nextEl: '.custom-next',
                     prevEl: '.custom-prev',
                 }}
             >
                 {data.map((reviewer, index) => (
-                    <SwiperSlide key={index} className="dark:bg-gray-800 bg-white w-full flex-col flex justify-center items-center rounded-4xl border z-0">
+                    <SwiperSlide key={index} className="flex-col flex justify-center items-center z-0 shadow-none bg-white dark:bg-transparent rounded-4xl pt-10">
                         <Reviewer data={reviewer} />
                     </SwiperSlide>
                 ))}
             </Swiper>
 
             {/* Next button */}
-            <button className="custom-next absolute -right-20 md:-right-24 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-gray-800">
+            <button className="custom-next absolute dark:bg-gray-600 -right-20 md:-right-24 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-gray-800 dark:text-gray-300">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
                 </svg>
             </button>
 
             {/* Previous button */}
-            <button className="custom-prev absolute -left-20 md:-left-24 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-gray-800">
+            <button className="custom-prev absolute dark:bg-gray-600 -left-20 md:-left-24 top-1/2 -translate-y-1/2 z-10 bg-white/80 hover:bg-white p-2 rounded-full shadow-lg transition-all duration-300 opacity-0 group-hover:opacity-100">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-gray-800 dark:text-gray-300">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
                 </svg>
             </button>
