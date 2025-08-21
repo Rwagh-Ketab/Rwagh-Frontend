@@ -13,7 +13,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     const article = res.data
 
     return (
-        <main dir="rtl" lang="fa" className="min-h-screen text-neutral-900 dark:text-neutral-100 transition-colors duration-300">
+        <main dir="rtl" lang="fa" className="min-h-screen text-neutral-900 dark:text-neutral-100 transition-colors duration-300 md:my-5">
             <div className="mx-auto max-w-3xl p-6">
                 {/* Header */}
                 <header className="mb-8">
@@ -53,6 +53,14 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                     <ReactMarkdown
                         remarkPlugins={[remarkGfm]}
                         components={{
+                            a: ({ children, ...props }) => (
+                                <a
+                                    {...props}
+                                    className="text-blue-600 dark:text-blue-400 hover:underline"
+                                >
+                                    {children}
+                                </a>
+                            ),
                             img: ({ ...props }) => (
                                 <img
                                     alt="x"

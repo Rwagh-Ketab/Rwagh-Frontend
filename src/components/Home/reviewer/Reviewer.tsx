@@ -14,7 +14,7 @@ function Reviewer({ data }: { data: reviewer }) {
                     className='w-[81.1px] h-[81.1px] rounded-full transition-colors duration-300'
                 />
             </div>
-            <div className='bg-[#9CA886] w-[109px] h-[109px] rounded-full -z-20 absolute top-1 right-auto'></div>
+            <div className='bg-[#9CA886] w-[109px] h-[109px] rounded-full absolute top-1 right-auto'></div>
 
             <div className='z-30 flex-1 w-full h-[243px] flex flex-col justify-center gap-4 relative asbolute top-[-40px] bg-white dark:bg-gray-800 rounded-4xl transition-colors duration-300'>
                 <div className='flex flex-col gap-2 justify-center items-center mb-2'>

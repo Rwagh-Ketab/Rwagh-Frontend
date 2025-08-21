@@ -77,7 +77,7 @@ export default function Home() {
 
   return (
     <div className="overflow-hidden mx-auto">
-      <div className='my-3 mb-20'>
+      <div className='my-3'>
         {home?.boost_books && (
           <ImageBottomHeader data={home.boost_books} />
         )}

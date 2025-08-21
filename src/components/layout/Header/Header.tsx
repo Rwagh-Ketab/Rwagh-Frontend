@@ -102,7 +102,7 @@ export default function Header() {
         <meta property="og:url" content="https://yourdomain.com/" />
         <meta property="og:type" content="website" />
       </Head>
-      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px] mb-10">
+      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
@@ -307,8 +307,9 @@ export default function Header() {
             <div className="w-full gap-4 flex justify-between">
               {/* لوگو و سوییچ دارک‌مود */}
               <div className="relative">
-                <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white">
+                <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white flex justify-center items-center">
                   <Image alt="logo" src={LOGO} width={100} height={100} className="w-[53px] md:w-[45px] h-[45px] rounded-full" />
+                  <h3 className="text-[16px]">رواق</h3>
                 </Link>
               </div>
 

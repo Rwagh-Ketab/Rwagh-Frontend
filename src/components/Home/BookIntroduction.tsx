@@ -8,11 +8,11 @@ import formatDate from '@/lib/formatData'
 function BookIntroduction({ data }: { data: Article[] }) {
 
     return (
-        <div className='mb-120 md:mb-10'>
+        <div className='mb-130 md:mb-20 md:my-20'>
             <h1 className='text-[#000000] text-[22px] text-center'>معرفی کتاب از زبان ما</h1>
 
-            <div className=' mt-5 md:mx-auto mx-2 flex flex-col md:flex-row h-[484px] gap-4'>
-                <Link href={`/article/${data[0].id}`} className='md:w-[50%] relative'>
+            <div className=' mt-5 md:mx-auto mx-2 flex flex-col md:flex-row h-[484px] gap-4 p-10'>
+                <Link href={`/article/${data[0].id}`} className='md:w-[50%] relative shadow-2xl rounded-4xl'>
                     <Image
                         src={data[0].cover}
                         alt='کتاب اول'
@@ -29,11 +29,11 @@ function BookIntroduction({ data }: { data: Article[] }) {
                     </div>
                 </Link>
 
-                <div className='md:w-[50%] w-full grid grid-cols-2 gap-2 '>
+                <div className='md:w-[50%] w-full grid grid-cols-2 gap-2 p-1'>
                     {data.map((article, index) => (
                         index != 0 &&
                         <Link
-                            className='relative'
+                            className='relative shadow-2xl rounded-4xl'
                             key={index}
                             href={`/article/${article.id}`}
                         >
