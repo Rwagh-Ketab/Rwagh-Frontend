@@ -50,20 +50,44 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           dark:prose-blockquote:text-neutral-300
           transition-colors duration-300
         ">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}
+                    <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
                         components={{
                             img: ({ ...props }) => (
-                                <img alt='x' {...props} className="mx-auto my-6 rounded-xl shadow-lg max-h-[480px] w-auto transition-shadow" />
+                                <img
+                                    alt="x"
+                                    {...props}
+                                    className="mx-auto my-6 rounded-xl shadow-lg max-h-[480px] w-auto transition-shadow"
+                                />
                             ),
-                            code: ({ children, ...props }) =>
-
+                            code: ({ children, ...props }) => (
                                 <pre className="overflow-auto rounded-2xl bg-neutral-900 text-neutral-50 p-4 text-sm shadow-lg dark:bg-neutral-800 dark:text-neutral-50 transition-colors">
                                     <code {...props}>{children}</code>
                                 </pre>
+                            ),
+                            h1: ({ children }) => (
+                                <h1 className="text-3xl font-extrabold tracking-tight mt-6 mb-4">{children}</h1>
+                            ),
+                            h2: ({ children }) => (
+                                <h2 className="text-2xl font-bold tracking-tight mt-6 mb-3">{children}</h2>
+                            ),
+                            h3: ({ children }) => (
+                                <h3 className="text-xl font-semibold tracking-tight mt-4 mb-2">{children}</h3>
+                            ),
+                            h4: ({ children }) => (
+                                <h4 className="text-lg font-semibold tracking-tight mt-3 mb-2">{children}</h4>
+                            ),
+                            h5: ({ children }) => (
+                                <h5 className="text-base font-semibold tracking-tight mt-2 mb-1">{children}</h5>
+                            ),
+                            h6: ({ children }) => (
+                                <h6 className="text-sm font-semibold tracking-tight mt-2 mb-1">{children}</h6>
+                            ),
                         }}
                     >
                         {article.content}
                     </ReactMarkdown>
+
                 </article>
 
                 {/* Footer / Meta */}
