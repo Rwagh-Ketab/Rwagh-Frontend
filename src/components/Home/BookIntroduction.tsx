@@ -12,15 +12,15 @@ function BookIntroduction({ data }: { data: Article[] }) {
             <h1 className='text-[#000000] text-[22px] text-center'>معرفی کتاب از زبان ما</h1>
 
             <div className=' mt-5 md:mx-auto mx-2 flex flex-col md:flex-row h-[484px] gap-4 p-10'>
-                <Link href={`/article/${data[0].id}`} className='md:w-[50%] relative shadow-2xl rounded-4xl'>
+                <Link href={`/article/${data[0].id}`} className='md:w-[50%] relative shadow-xl rounded-4xl'>
                     <Image
                         src={data[0].cover}
-                        alt='کتاب اول'
+                        alt="کتاب اول"
                         width={606}
                         height={484}
-                        className='rounded-4xl shadow w-[606px] md:h-[474px] h-[400px]'
+                        className="rounded-4xl w-[606px] md:h-[474px] h-[400px] object-cover shadow-2xl"
                     />
-                    <div className='w-full absolute bottom-7 flex justify-between items-center px-7'>
+                    <div className='w-full absolute bottom-7 md:-bottom-10 flex justify-between items-center px-7'>
                         <h1 className='text-[#FFFFFF] text-[22px]'>{data[0].title}</h1>
                         <div className='flex text-[10px] text-[#222]'>
                             <h2>{data[0].author.first_name} {data[0].author.last_name}</h2>
@@ -33,7 +33,7 @@ function BookIntroduction({ data }: { data: Article[] }) {
                     {data.map((article, index) => (
                         index != 0 &&
                         <Link
-                            className='relative shadow-2xl rounded-4xl'
+                            className='relative shadow-4xl rounded-4xl'
                             key={index}
                             href={`/article/${article.id}`}
                         >
@@ -42,7 +42,7 @@ function BookIntroduction({ data }: { data: Article[] }) {
                                 alt={`introduction${index + 2}`}
                                 width={300}  // smaller size for grid items
                                 height={242}
-                                className='rounded-4xl w-[264px] h-[229px] shadow'
+                                className='rounded-4xl w-[264px] h-[229px] shadow-xl object-cover'
                             />
 
                             <div className='w-full absolute bottom-7 flex justify-between items-center md:px-7 px-3'>

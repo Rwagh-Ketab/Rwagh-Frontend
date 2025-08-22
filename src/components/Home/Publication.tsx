@@ -41,13 +41,13 @@ function Publication({ data }: { data: Tbook[] }) {
               className="flex items-center justify-between w-full h-[164px] bg-white dark:bg-[#1e1e1e] border border-gray-200 dark:border-gray-700 rounded-3xl shadow-md overflow-hidden transition hover:shadow-lg"
             >
               {/* تصویر کتاب */}
-              <div className="relative w-[84px] h-[123px] perspective-[600px] mx-auto md:mx-4">
+              <div className="relative w-[84px] h-[123px] perspective-[400px] mx-auto md:mx-4">
                 <Image
                   src={item.front_image_details.image}
                   alt="جلد کتاب"
                   width={84}
                   height={123}
-                  className="relative z-10 rotate-y-[-15deg] shadow-lg"
+                  className="relative z-10  shadow-lg"
                 />
               </div>
 

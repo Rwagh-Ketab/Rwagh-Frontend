@@ -10,7 +10,7 @@ import Booster from "./Booster";
 
 function Images_bottom_Header({ data }: { data: Tbook[] }) {
   return (
-    <div className="relative group md:mt-10"> {/* اضافه کردن group برای hover effects */}
+    <div className="relative group"> {/* اضافه کردن group برای hover effects */}
       <Swiper
         modules={[FreeMode, Navigation]}
         freeMode={true}

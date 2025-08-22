@@ -38,7 +38,8 @@ function Booster({ data }: { data: Tbook }) {
                     height={10000}
                     className="md:rotate-y-[-15deg] rotate-y-[-20deg] md:h-[285px] md:w-[200px] w-[110px] h-[180px] shadow-[0px_0px_6.17px_rgba(0,0,0,0.09)]"
                 />
-                <div className={`md:h-[330px] h-[185px] -right-[3px] -top-[2px] w-[5px] rotate-y-[-40px] md:w-[10px] z-50 absolute md:top-[-11.2px] md:left-[200px]`} style={{ backgroundColor: data.dominant_color }}></div>
+                <div className={`md:h-[330px] h-[188px] -right-[3px] -top-[5px] w-[5px] rotate-y-[-40px] md:w-[10px] z-50 absolute md:top-[-11.2px] md:left-[200px]`} style={{ backgroundColor: data.dominant_color }}></div>
+                <div className='bg-white md:w-[150px] md:h-[200px] blur-3xl absolute top-5 -z-10'></div>
             </div>
 
         </Link>

@@ -102,7 +102,7 @@ export default function Header() {
         <meta property="og:url" content="https://yourdomain.com/" />
         <meta property="og:type" content="website" />
       </Head>
-      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
+      <header className="relative bg-[#556B2F] md:mb-10 backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
