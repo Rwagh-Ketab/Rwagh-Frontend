@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import { reviewer } from '../../types/Home'
 import { Swiper, SwiperSlide } from 'swiper/react'
