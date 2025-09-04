@@ -5,60 +5,17 @@ import Image from 'next/image';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { NextSeo } from 'next-seo';
-import Head from 'next/head';
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
+    console.log(id);
+
     const res = await axios.get(`${BASE_URL}/rwagh/articles/${id}/`);
     const article = res.data;
-
-    // ایجاد خلاصه کوتاه برای متا تگ‌ها
-    const shortDescription = article.content.substring(0, 150);
-    const canonicalUrl = `https://yourwebsite.com/articles/${id}`;
+    console.log(article);
 
     return (
         <>
-            <NextSeo
-                title={article.title}
-                description={shortDescription}
-                canonical={canonicalUrl}
-                openGraph={{
-                    type: 'article',
-                    url: canonicalUrl,
-                    title: article.title,
-                    description: shortDescription,
-                    images: [
-                        {
-                            url: article.cover,
-                            width: 1024,
-                            height: 731,
-                            alt: article.title,
-                        },
-                    ],
-                    site_name: 'رواق',
-                }}
-                twitter={{
-                    handle: '@handle',
-                    site: '@site',
-                    cardType: 'summary_large_image',
-                }}
-                additionalMetaTags={[
-                    {
-                        name: 'مقاله',
-                        content: 'article, content, رواق', // می‌توانید کلمات کلیدی مقاله را اینجا اضافه کنید
-                    },
-                    {
-                        name: 'author',
-                        content: article.Author.first_name + article.Author.last_name, // نام نویسنده را اینجا اضافه کنید
-                    },
-                ]}
-            />
-            <Head>
-                <meta name="description" content={shortDescription} />
-                <link rel="icon" href="/favicon.ico" />
-            </Head>
-
             <main dir="rtl" lang="fa" className="min-h-screen text-neutral-900 dark:text-neutral-100 transition-colors duration-300 md:my-5">
                 <div className="mx-auto max-w-3xl p-6">
                     {/* Header */}

@@ -6,4 +6,5 @@ export interface Article {
     title: string
     cover: string
     created_at: string
+    content:string
 }

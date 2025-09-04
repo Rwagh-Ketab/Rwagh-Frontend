@@ -7,12 +7,14 @@ import { useContext, useEffect, useState } from 'react'
 import toPersianDigits from '@/toPersionDigit'
 import SellerInvoice from '@/components/invoice/SellerInvoice'
 import BuyerInvoice from '@/components/invoice/BuyerInvoice'
+import { useSearchParams } from 'next/navigation'
 
 export default function InvoiceList() {
     const [data, setData] = useState<invoices>([])
     const { access } = useContext(AppContext)
     const [id, setId] = useState(-1)
     const [isLoading, setIsLoading] = useState(true)
+    const searchParams = useSearchParams();
 
     useEffect(() => {
         const fetch_data = async () => {
@@ -24,6 +26,8 @@ export default function InvoiceList() {
                     }
                 })
                 setData(data)
+                console.log(data);
+
             } catch (err) {
                 console.error(err)
             } finally {
@@ -32,7 +36,24 @@ export default function InvoiceList() {
         }
 
         fetch_data()
-    }, [access])
+    }, [access, searchParams])
+
+    useEffect(() => {
+
+        for (let index = 0; index < data.length; index++) {
+            if (data[index].id == Number(searchParams.get('invoiceId'))) {
+                setId(index)
+                console.log(data[index]);
+                break;
+            }
+            else {
+                console.log(data[index]);
+
+            }
+        }
+    }, [searchParams,data])
+
+
 
     if (id >= 0) {
         return data[id].tag == 'seller'
@@ -79,8 +100,8 @@ export default function InvoiceList() {
                                 <div className="flex-1">
                                     <div className="absolute flex items-center gap-3 mb-2">
                                         <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${invoice.tag === 'seller'
-                                                ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
-                                                : 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                                            ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+                                            : 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                                             }`}>
                                             {invoice.tag === 'seller' ? 'فروشنده' : 'خریدار'}
                                         </span>
@@ -90,8 +111,8 @@ export default function InvoiceList() {
                                     </div>
                                     <p className="text-sm text-gray-600 dark:text-gray-300">
                                         وضعیت: <span className={`font-medium ${invoice.status_display === 'پرداخت شده'
-                                                ? 'text-green-600 dark:text-green-400'
-                                                : 'text-yellow-600 dark:text-yellow-400'
+                                            ? 'text-green-600 dark:text-green-400'
+                                            : 'text-yellow-600 dark:text-yellow-400'
                                             }`}>
                                             {invoice.status_display}
                                         </span>

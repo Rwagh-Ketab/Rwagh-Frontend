@@ -15,7 +15,6 @@ import Link from 'next/link'
 import { Tbook } from '@/components/types/Book'
 import toPersianDigits from '@/toPersionDigit'
 import { NextSeo } from 'next-seo'
-import Head from 'next/head'
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tbook>()
@@ -96,14 +95,6 @@ export default function BookPage({ id }: { id: number }) {
           },
         ]}
       />
-      <Head>
-        <meta name="description" content={shortDescription} />
-        <meta name="author" content={data.author} />
-        <meta property="book:author" content={data.author} />
-        <meta property="book:release_date" content={data.publish_year?.toString()} />
-        <meta property="book:tag" content={data.category_title} />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       
       <div className='md:pt-12 relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
         <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>

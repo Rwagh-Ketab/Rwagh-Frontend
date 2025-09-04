@@ -83,7 +83,7 @@ export default function SellerInvoice({ data, setId }: { data: invoice, setId: D
     })
 
     return (
-        <div className=" relative max-w-2xl m-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded shadow-md p-8 print:p-4 print:shadow-none print:border-none">
+        <div className=" relative max-w-2xl mx-auto m-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded shadow-md p-8 print:p-4 print:shadow-none print:border-none">
             <header className="mb-6 border-b pb-4 text-center">
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">پیش‌فاکتور فروش</h1>
                 <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data.id}</p>
