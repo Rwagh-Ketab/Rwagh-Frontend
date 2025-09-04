@@ -32,6 +32,7 @@ import {
   Phone,
   Gift,
   Percent,
+  Bell,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -40,6 +41,7 @@ import { category } from "@/app/post/category";
 import Head from "next/head";
 import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
+import toPersianDigits from "@/toPersionDigit";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -367,6 +369,11 @@ export default function Header() {
 
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
+
+                <Link href={'/cart'} className="p-1 relative rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+                  <Bell color="#FAF9F6" size={20} />
+                  <h5 className="absolute -top-2 -right-2 size-[20px] bg-red-600 rounded-full pr-1">{toPersianDigits('3')}</h5>
+                </Link>
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
