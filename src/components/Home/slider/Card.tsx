@@ -2,7 +2,6 @@ import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import shadow from '../../../assets/shadow.png'
-import toPersianDigits from '@/toPersionDigit'
 
 interface CardProps {
   title: string
@@ -63,15 +62,18 @@ const Card: React.FC<CardProps> = ({
 
           {/* متن */}
           <div className='mt-[150px] p-2 sm:mt-[220px] flex flex-col gap-1 z-50 pr-2 sm:pr-3'>
-            <h2 className='text-[#2F2F2F] text-[13px] sm:text-[12px] font-medium dark:text-gray-100'>
-              {title}
+            <h2 className='text-[#2F2F2F] text-[10px] md:text-[15px] sm:text-[10px] font-medium dark:text-gray-100 '>
+              {title.slice(0, 24)} {title.length > 24 && '...'}
             </h2>
+            {/* <h2 className='text-[#2F2F2F] text-[14px]  font-medium dark:text-gray-100 md:block hidden'>
+              {title}
+            </h2> */}
             <h2 className='text-[#979797] text-[9px] sm:text-[8px] dark:text-gray-400'>
               {province}
             </h2>
             <div className='flex items-center mt-2 sm:mt-3 gap-1 text-[#556B2F] dark:text-lime-400'>
               <h2 className='text-[12px] sm:text-[12px]'>
-                {toPersianDigits(sale_price.toLocaleString())}
+                {Number(sale_price).toLocaleString('fa-IR')}
               </h2>
               <h3 className='text-[10px] sm:text-[10px]'>تومان</h3>
             </div>

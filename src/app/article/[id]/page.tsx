@@ -1,5 +1,4 @@
 import BASE_URL from '@/const/config';
-import formatDate from '@/lib/formatData';
 import Image from 'next/image';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -11,7 +10,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
     const res = await fetch(`${BASE_URL}/rwagh/articles/${id}/`, { cache: 'no-cache' });
     const article = await res.json();
-    console.log(article);
 
     return (
         <>
@@ -21,7 +19,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                     <header className="mb-8">
                         <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">{article.title}</h1>
                         <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
-                            منتشر شده در {formatDate(article.created_at)}
+                            منتشر شده در {new Date(article.created_at).toLocaleDateString('fa-IR')}
                         </p>
                     </header>
 

@@ -8,7 +8,6 @@ import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/components/types/Book'
-import toPersianDigits from '@/toPersionDigit'
 
 
 const Infinite = () => {
@@ -95,7 +94,7 @@ const Infinite = () => {
             className='flex m-1 bg-white relative p-2 shadow-md rounded-md dark:bg-gray-800'
             href={`/book/${post.id}`}
           >
-            <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3>
+            <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3 text-white'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3>
             <div className='flex-shrink-0'>
               <Image
                 width={100}
@@ -119,7 +118,7 @@ const Infinite = () => {
               </div>
             </div>
             <h3 className='absolute bottom-4 left-4 dark:text-gray-300'>
-              {toPersianDigits(String(post.sale_price))}
+              {Number(post.sale_price).toLocaleString('fa-IR')}
               <span className='text-gray-400 text-[10px]'> تومان</span>
             </h3>
           </Link>

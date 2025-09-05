@@ -2,7 +2,6 @@ import Image from 'next/image'
 import React from 'react'
 import publication from '../../assets/publication.jpg'
 import { Circle } from 'lucide-react'
-import toPersianDigits from '@/toPersionDigit'
 import { Tbook } from '../types/Book'
 import Link from 'next/link'
 
@@ -57,7 +56,7 @@ function Publication({ data }: { data: Tbook[] }) {
                   {item.title}
                 </h2>
                 <div className="text-[16px] font-semibold text-black dark:text-white flex gap-1 items-center mt-2">
-                  <h3>{toPersianDigits(item.sale_price.toLocaleString())}</h3>
+                  <h3>{Number(item.sale_price).toLocaleString('fa-IR')}</h3>
                   <h4 className="text-[12px]">تومان</h4>
                 </div>
               </div>

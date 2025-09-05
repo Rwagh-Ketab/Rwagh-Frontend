@@ -13,7 +13,6 @@ import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Tbook } from '@/components/types/Book'
-import toPersianDigits from '@/toPersionDigit'
 import { NextSeo } from 'next-seo'
 
 export default function BookPage({ id }: { id: number }) {
@@ -53,7 +52,7 @@ export default function BookPage({ id }: { id: number }) {
   if (!data) return <div>کتاب پیدا نشد</div>
 
   // ایجاد خلاصه کوتاه برای متا تگ‌ها
-  const shortDescription = data.description?.substring(0, 160) || `کتاب ${data.title} نوشته ${data.author} با قیمت ${toPersianDigits(String(data.sale_price))} تومان`;
+  const shortDescription = data.description?.substring(0, 160) || `کتاب ${data.title} نوشته ${data.author} با قیمت ${Number(data.sale_price).toLocaleString('fa-IR')} تومان`;
   const canonicalUrl = `https://yourwebsite.com/book/${id}`;
 
   return (
@@ -96,7 +95,7 @@ export default function BookPage({ id }: { id: number }) {
         ]}
       />
       
-      <div className='md:pt-12 relative border-b dark:bg-gray-700 bg-white dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
+      <div className='md:pt-12 relative border-b dark:bg-black bg-cream dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
         <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
           <div className='md:w-[40%] w-full'>
             <SwiperImage data={data} />
@@ -108,7 +107,7 @@ export default function BookPage({ id }: { id: number }) {
                 <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
               </div>
               <button className='text-[#00A693] text-xl/relaxed'>
-                {toPersianDigits(String(data.sale_price))} تومان
+                {Number(data.sale_price).toLocaleString('fa-IR')} تومان
               </button>
             </div>
 

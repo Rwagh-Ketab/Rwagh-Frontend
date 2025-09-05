@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -8,9 +8,19 @@
   src: url(../font/Shabnam.ttf);
 }
 
+html, body {
+  scrollbar-gutter: stable;
+}
+
 body {
   font-family: 'shabnam';
   direction: rtl;
+}
+
+@layer utilities {
+  .bg-cream {
+    @apply bg-[#FAF9F6];
+  }
 }
 
 @theme inline {

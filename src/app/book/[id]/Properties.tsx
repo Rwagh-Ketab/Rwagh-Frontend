@@ -1,10 +1,10 @@
 'use client'
 import React, { useContext, useState } from 'react'
 import Link from 'next/link'
-import toPersianDigits from '@/toPersionDigit'
 import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
+import toPersianDigits from '@/toPersionDigit'
 
 function Properties({
   province,
@@ -47,7 +47,7 @@ function Properties({
     for (let index = 0; index < maskNumber; index++)
       maskedPhone += '•'
     for (let index = 0; index < phone.length - maskNumber; index++)
-      maskedPhone += phone[index];
+      maskedPhone += Number(phone[index]).toLocaleString('fa-IR');
 
     console.log(maskedPhone);
     return maskedPhone
@@ -114,7 +114,8 @@ function Properties({
             <h2 className="text-[#919191] dark:text-gray-400">
               {showFullPhone
                 ? toPersianDigits(phone_number)
-                : toPersianDigits(getMaskedPhone(phone_number))}
+                : getMaskedPhone(phone_number)
+              }
             </h2>
           </button>
         </div>

@@ -10,7 +10,6 @@ import { Dialog_update } from '@/components/dashboard/Dialog_update'
 
 import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import toPersianDigits from '@/toPersionDigit'
 
 function Dashboard() {
   const { access } = useContext(AppContext)
@@ -49,7 +48,7 @@ function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-muted transition-colors">
+      <div className="flex items-center justify-center min-h-screen bg-cream dark:bg-black transition-colors">
         <div className="text-center space-y-3">
           <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
           <h2 className="text-xl font-bold text-foreground">در حال بارگذاری داشبورد...</h2>
@@ -60,7 +59,7 @@ function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-background p-4 md:p-8 transition-colors">
+    <div className="min-h-screen bg-cream dark:bg-black p-4 md:p-8 transition-colors">
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold text-foreground">داشبورد شما</h1>
@@ -89,7 +88,7 @@ function Dashboard() {
               <CardHeader>
                 <p className="text-sm text-muted-foreground font-medium">شماره تماس</p>
               </CardHeader>
-              <CardContent className="text-foreground font-semibold">{toPersianDigits(data.phone_number)}</CardContent>
+              <CardContent className="text-foreground font-semibold">{Number(data.phone_number).toLocaleString('fa-IR')}</CardContent>
             </Card>
 
             <Link href="/dashboard/mybook">

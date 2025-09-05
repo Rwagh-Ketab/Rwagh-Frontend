@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
-import toPersianDigits from '@/toPersionDigit'
 
 interface CardProps {
   title: string
@@ -44,7 +43,7 @@ const Card: React.FC<CardProps> = ({
         <button className='mt-2 bg-green-600 hover:bg-green-700 transition duration-150 ease-in-out py-2 px-4 rounded-md text-white text-sm font-semibold'>
           <div className='flex justify-center gap-1'>
             <span></span>
-            <span>{toPersianDigits(String(sale_price))}</span>
+            <span>{Number(sale_price).toLocaleString('fa-IR')}</span>
           </div>
         </button>
       </div>

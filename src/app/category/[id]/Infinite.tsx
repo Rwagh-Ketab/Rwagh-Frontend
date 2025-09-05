@@ -7,7 +7,6 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/components/types/Book'
-import toPersianDigits from '@/toPersionDigit'
 
 const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
   const [posts, setPosts] = useState<Tbook[]>([])
@@ -49,7 +48,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
       next={() => setPage(prevPage => prevPage + 1)}
       hasMore={hasMore}
       loader={
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2 '>
           {new Array(6).fill(null).map((_, index) => (
             <div
               key={index}
@@ -108,7 +107,7 @@ const Infinite = ({ categoryNumber }: { categoryNumber: number }) => {
               </div>
             </div>
             <h3 className='absolute bottom-4 left-4 dark:text-gray-300'>
-              {toPersianDigits(String(post.sale_price))}
+              {Number(post.sale_price).toLocaleString('fa-IR')}
               <span className='text-gray-400 text-[10px]'> تومان</span>
             </h3>
           </Link>
