@@ -32,6 +32,7 @@ import {
   Phone,
   Gift,
   Percent,
+  Bell,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -42,6 +43,7 @@ import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
 import { Hover } from "./HoverCard";
 import { notifications } from "@/components/types/notification";
+import toPersianDigits from "@/toPersionDigit";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -49,6 +51,7 @@ export default function Header() {
   const [unreadNotificationCount, setUnreadNotificationCount] = useState<number>(0)
   const { setAccess, access } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
+  const [openNotification, setOpenNotification] = useState(false);
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
@@ -107,6 +110,15 @@ export default function Header() {
 
   useEffect(() => {
     fetchUserData();
+
+    const handleResize = () => {
+      if (window.innerWidth > 760)
+        setOpen(false)
+    }
+    window.addEventListener('resize', handleResize)
+
+    return () =>
+      window.removeEventListener('resize', handleResize)
   }, []);
 
   useEffect(() => {
@@ -215,86 +227,134 @@ export default function Header() {
                     </ScrollArea>
                   </SheetContent>
                   :
-                  <SheetContent side="right" className="w-72 sm:w-80">
-                    <SheetHeader>
-                      <SheetTitle className="text-right flex justify-between items-center">
-                        <Link href={'/'} onClick={() => {
-                          setOpen(false)
-                        }}>رواق
-                        </Link>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() =>
-                            setTheme(theme === "dark" ? "light" : "dark")
-                          }
-                        >
-                          <Moon className="dark:hidden" />
-                          <Sun className="hidden dark:inline-block" />
-                        </Button>
-                      </SheetTitle>
-                    </SheetHeader>
-                    <div className="mt-4 flex flex-col gap-3">
-                      {navLinks.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          onClick={() => {
-                            setOpen(false);
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
-                        >
-                          {link.icon}
-                          {link.text}
-                        </Link>
-                      ))}
+                  openNotification ?
+                    <SheetContent side="right" className="w-72 sm:w-80">
+                      <div className="w-full flex justify-between items-center relative">
+                        <h4 className="text-sm mt-3 px-4 font-medium text-right">نوتیفیکیشن‌ها</h4>
+                        <button className="text-[20px] absolute top-4 left-5" onClick={() => { setOpenNotification(false) }}><MoveLeft size={15} /></button>
+                      </div>
+                      <Separator />
+                      <ScrollArea className="min-h-screen">
+                        <div className="" dir="rtl">
+                          <div className="max-h-full overflow-y-auto space-y-2 mx-2">
+                            {
+                              notification.length > 0 ? (
+                                notification.map((n) => (
+                                  <Link
+                                    key={n.id}
+                                    href={n.link.includes('/book') ? n.link : '/invoices?invoiceId=3'}
+                                    onClick={() => setOpen(false)}
+                                    className={`block rounded-lg p-2 border transition
+                                ${n.is_read ? "bg-gray-100 dark:bg-gray-800 border-gray-300" : "bg-blue-50 dark:bg-blue-900 border-blue-300"}`}
+                                  >
+                                    <p className="text-sm font-medium">{n.message}</p>
+                                    <div className="flex justify-between items-center mt-1 text-xs text-gray-500 dark:text-gray-400">
+                                      <span>{n.type == 'invoice_seller' ? "خریدار" : n.type == 'invoice_buyer' ? 'فروشنده' : 'کتاب'}</span>
+                                      <span>{toPersianDigits(new Date(n.created_at).toLocaleDateString("fa-IR"))}</span>
+                                    </div>
+                                  </Link>
+                                ))
+                              ) : (
+                                <p className="text-sm text-center text-gray-500">هیچ نوتیفیکیشنی ندارید</p>
+                              )
+                            }
+                          </div>
 
-                      <button
-                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
-                        <List className="w-4 h-4" />
-                        <span>دسته بندی</span>
-                      </button>
+                        </div>
+                        <button
+                          className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                        >
+                        </button>
+                      </ScrollArea>
+                    </SheetContent>
+                    : <SheetContent side="right" className="w-72 sm:w-80">
+                      <SheetHeader>
+                        <SheetTitle className="text-right flex justify-between items-center">
+                          <Link href={'/'} onClick={() => {
+                            setOpen(false)
+                          }}>رواق
+                          </Link>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() =>
+                              setTheme(theme === "dark" ? "light" : "dark")
+                            }
+                          >
+                            <Moon className="dark:hidden" />
+                            <Sun className="hidden dark:inline-block" />
+                          </Button>
+                        </SheetTitle>
+                      </SheetHeader>
+                      <div className="mt-4 flex flex-col gap-3">
+                        {navLinks.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => {
+                              setOpen(false);
+                            }}
+                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
+                          >
+                            {link.icon}
+                            {link.text}
+                          </Link>
+                        ))}
 
-                      {access && (
-                        <Link
-                          onClick={() => {
-                            setOpen(false);
-                          }}
-                          href="/post"
-                          className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
-                        >
-                          <BookPlus size={18} />
-                          افزودن کتاب جدید
-                        </Link>
-                      )}
-                    </div>
-                    <div className="mt-6 mx-3">
-                      {access ? (
-                        <Button
-                          onClick={() => {
-                            logout();
-                            setOpen(false);
-                          }}
-                          variant="destructive"
-                          className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
-                        >
-                          خروج از حساب
-                        </Button>
-                      ) : (
-                        <Button
-                          onClick={() => {
-                            router.push("/login");
-                            setOpen(false);
-                          }}
-                          className="w-full  bg-[#00A693] hover:bg-[#008974]"
-                        >
-                          ورود / ثبت‌نام
-                        </Button>
-                      )}
-                    </div>
-                  </SheetContent>
+                        <button
+                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
+                          <List className="w-4 h-4" />
+                          <span>دسته بندی</span>
+                        </button>
+
+                        {access &&
+                          <button
+                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenNotification(true) }}>
+                            <Bell className="w-4 h-4" />
+                            <span>نوتیفیکیشن‌ها</span>
+                          </button>
+                        }
+
+
+                        {access && (
+                          <Link
+                            onClick={() => {
+                              setOpen(false);
+                            }}
+                            href="/post"
+                            className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
+                          >
+                            <BookPlus size={18} />
+                            افزودن کتاب جدید
+                          </Link>
+                        )}
+                      </div>
+                      <div className="mt-6 mx-3">
+                        {access ? (
+                          <Button
+                            onClick={() => {
+                              logout();
+                              setOpen(false);
+                            }}
+                            variant="destructive"
+                            className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
+                          >
+                            خروج از حساب
+                          </Button>
+                        ) : (
+                          <Button
+                            onClick={() => {
+                              router.push("/login");
+                              setOpen(false);
+                            }}
+                            className="w-full  bg-[#00A693] hover:bg-[#008974]"
+                          >
+                            ورود / ثبت‌نام
+                          </Button>
+                        )}
+                      </div>
+                    </SheetContent>
                 }
-
               </Sheet>
 
               {/* {access ? (
