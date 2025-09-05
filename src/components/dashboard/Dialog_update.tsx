@@ -98,7 +98,7 @@ export function Dialog_update({
   })
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>
         <Button variant="outline" className="rtl">
           تکمیل پروفایل و بروزرسانی
