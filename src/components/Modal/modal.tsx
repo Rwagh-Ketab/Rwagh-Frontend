@@ -3,7 +3,7 @@
 import axios from "axios";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import { useContext, useReducer } from "react";
+import { useContext, useReducer, useState } from "react";
 import { AppContext } from "../../context/AppContext";
 import toast from "react-hot-toast";
 import Image from "next/image";
@@ -20,7 +20,7 @@ export type addressT = {
 };
 
 type ModalProps = {
-    cart_id: number;
+    cart_id: number | null;
     address: addressT[];
     setAddress: React.Dispatch<React.SetStateAction<addressT[] | undefined>>;
     showModal: boolean;
@@ -30,6 +30,7 @@ type ModalProps = {
 
 export default function Modal({ cart_id, address, setAddress, showModal, setShowModal, setSuccess }: ModalProps) {
     const { access } = useContext(AppContext);
+    const [showAddToAddress, setShowAddToAddress] = useState(false)
     const [loadings, setLoadings] = useReducer(
         (state: { loading_add_address: boolean, loading_submit: boolean }, action: { type: string }) => {
             switch (action.type) {
@@ -104,7 +105,7 @@ export default function Modal({ cart_id, address, setAddress, showModal, setShow
     });
 
     return (
-        <Dialog open={showModal} onOpenChange={setShowModal}>
+        <Dialog open={showModal} onOpenChange={setShowModal} modal={false}>
             <DialogContent className="max-w-md space-y-6">
                 <DialogHeader>
                     <DialogTitle className="text-center text-lg">انتخاب آدرس</DialogTitle>
@@ -144,37 +145,42 @@ export default function Modal({ cart_id, address, setAddress, showModal, setShow
                     </form>
                 )}
 
-                <form onSubmit={address_formik.handleSubmit} className="space-y-4 border p-4 rounded-xl">
-                    <div className="flex gap-3">
-                        <div className="flex-1">
-                            <Input
-                                placeholder="آدرس"
-                                {...address_formik.getFieldProps("address_line")}
-                            />
-                            {address_formik.errors.address_line && address_formik.touched.address_line && (
-                                <p className="text-red-500 text-xs mt-1">{address_formik.errors.address_line}</p>
-                            )}
+                {showAddToAddress &&
+                    <form onSubmit={address_formik.handleSubmit} className="space-y-4 border p-4 rounded-xl">
+                        <div className="flex gap-3">
+                            <div className="flex-1">
+                                <Input
+                                    placeholder="آدرس"
+                                    {...address_formik.getFieldProps("address_line")}
+                                />
+                                {address_formik.errors.address_line && address_formik.touched.address_line && (
+                                    <p className="text-red-500 text-xs mt-1">{address_formik.errors.address_line}</p>
+                                )}
+                            </div>
+                            <div className="w-[40%]">
+                                <Input
+                                    placeholder="کد پستی"
+                                    {...address_formik.getFieldProps("postal_code")}
+                                />
+                                {address_formik.errors.postal_code && address_formik.touched.postal_code && (
+                                    <p className="text-red-500 text-xs mt-1">{address_formik.errors.postal_code}</p>
+                                )}
+                            </div>
                         </div>
-                        <div className="w-[40%]">
-                            <Input
-                                placeholder="کد پستی"
-                                {...address_formik.getFieldProps("postal_code")}
-                            />
-                            {address_formik.errors.postal_code && address_formik.touched.postal_code && (
-                                <p className="text-red-500 text-xs mt-1">{address_formik.errors.postal_code}</p>
-                            )}
-                        </div>
+                        <Button type="submit" className="w-full flex gap-2">
+                            افزودن آدرس
+                            {loadings.loading_add_address && <Image alt="درحال ارسال..." className="w-4" src={loading_img} />}
+                        </Button>
+                    </form>
+                }
+                <DialogFooter className="w-full">
+                    <div className="flex w-full">
+                        <Button variant="destructive" onClick={() => setShowModal(false)} className={`${showAddToAddress ? 'w-full' : 'w-[50%]'}`}>
+                            بستن
+                        </Button>
+                        {!showAddToAddress &&
+                            <Button className="w-[50%]" onClick={() => setShowAddToAddress(true)}>افزودن ادرس جدید</Button>}
                     </div>
-                    <Button type="submit" className="w-full flex gap-2">
-                        افزودن آدرس
-                        {loadings.loading_add_address && <Image alt="درحال ارسال..." className="w-4" src={loading_img} />}
-                    </Button>
-                </form>
-
-                <DialogFooter>
-                    <Button variant="destructive" className="w-full" onClick={() => setShowModal(false)}>
-                        بستن
-                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>

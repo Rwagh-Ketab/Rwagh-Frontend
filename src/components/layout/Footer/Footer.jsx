@@ -1,14 +1,9 @@
 "use client";
 import React from "react";
 import {
-  FaGithub,
   FaTelegram,
-  FaInstagram,
-  FaPhone,
-  FaMapMarkerAlt,
 } from "react-icons/fa";
 import { Instagram, Mail, Phone, Send } from "lucide-react";
-import toPersianDigits from "@/toPersionDigit";
 import LOGO from '../../../assets/logo.png'
 import Image from "next/image";
 
@@ -22,12 +17,13 @@ export default function Footer() {
         <div className="grid md:grid-cols-5 md:gap-0 m-1 md:m-0 gap-10 grid-cols-1 md:min-w-0 min-w-full md:max-w-[1150px] min-h-[249px] bg-white p-10 border rounded-2xl shadow dark:bg-gray-800 dark:border-gray-700">
           {/*first item*/}
           <div className="flex flex-col gap-4">
-            <div>
-              <Image alt="logo" src={LOGO} width={100} height={100} className="w-[50px] h-[50px] rounded-full" />
+            <div className="flex items-center gap-1">
+              <Image alt="logo" src={LOGO} width={40} height={40} className="rounded-full" />
+              <h3 className="text-[18px] text-[#23404C] dark:text-gray-300">رواق</h3>
             </div>
             <div className="flex items-center gap-1">
               <Phone className="text-[#23404C] dark:text-gray-300" size={18} />
-              <h3 className="text-[#23404C] dark:text-gray-300">{toPersianDigits('021- ۱۲۳۴۶۵۷۸۹')}</h3>
+              <h3 className="text-[#23404C] dark:text-gray-300">۱۲۳۴۶۵۷۸۹</h3>
             </div>
             <div className="flex items-center gap-1">
               <Mail className="text-[#23404C] dark:text-gray-300" size={18} />

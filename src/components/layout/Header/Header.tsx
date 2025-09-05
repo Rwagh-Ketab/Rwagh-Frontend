@@ -32,7 +32,6 @@ import {
   Phone,
   Gift,
   Percent,
-  Bell,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -41,9 +40,8 @@ import { category } from "@/app/post/category";
 import Head from "next/head";
 import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
-import { Hover } from "./HoverCard";
 import { notifications } from "@/components/types/notification";
-import toPersianDigits from "@/toPersionDigit";
+import NotificationPopover from "./NotificationPopover";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -51,7 +49,6 @@ export default function Header() {
   const [unreadNotificationCount, setUnreadNotificationCount] = useState<number>(0)
   const { setAccess, access } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
-  const [openNotification, setOpenNotification] = useState(false);
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
@@ -167,7 +164,7 @@ export default function Header() {
         <meta property="og:url" content="https://yourdomain.com/" />
         <meta property="og:type" content="website" />
       </Head>
-      <header className="relative bg-[#556B2F] md:mb-10 backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
+      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
@@ -227,133 +224,84 @@ export default function Header() {
                     </ScrollArea>
                   </SheetContent>
                   :
-                  openNotification ?
-                    <SheetContent side="right" className="w-72 sm:w-80">
-                      <div className="w-full flex justify-between items-center relative">
-                        <h4 className="text-sm mt-3 px-4 font-medium text-right">نوتیفیکیشن‌ها</h4>
-                        <button className="text-[20px] absolute top-4 left-5" onClick={() => { setOpenNotification(false) }}><MoveLeft size={15} /></button>
-                      </div>
-                      <Separator />
-                      <ScrollArea className="min-h-screen">
-                        <div className="" dir="rtl">
-                          <div className="max-h-full overflow-y-auto space-y-2 mx-2">
-                            {
-                              notification.length > 0 ? (
-                                notification.map((n) => (
-                                  <Link
-                                    key={n.id}
-                                    href={n.link.includes('/book') ? n.link : '/invoices?invoiceId=3'}
-                                    onClick={() => setOpen(false)}
-                                    className={`block rounded-lg p-2 border transition
-                                ${n.is_read ? "bg-gray-100 dark:bg-gray-800 border-gray-300" : "bg-blue-50 dark:bg-blue-900 border-blue-300"}`}
-                                  >
-                                    <p className="text-sm font-medium">{n.message}</p>
-                                    <div className="flex justify-between items-center mt-1 text-xs text-gray-500 dark:text-gray-400">
-                                      <span>{n.type == 'invoice_seller' ? "خریدار" : n.type == 'invoice_buyer' ? 'فروشنده' : 'کتاب'}</span>
-                                      <span>{toPersianDigits(new Date(n.created_at).toLocaleDateString("fa-IR"))}</span>
-                                    </div>
-                                  </Link>
-                                ))
-                              ) : (
-                                <p className="text-sm text-center text-gray-500">هیچ نوتیفیکیشنی ندارید</p>
-                              )
-                            }
-                          </div>
-
-                        </div>
-                        <button
-                          className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                  <SheetContent side="right" className="w-72 sm:w-80">
+                    <SheetHeader>
+                      <SheetTitle className="text-right flex justify-between items-center">
+                        <Link href={'/'} onClick={() => {
+                          setOpen(false)
+                        }}>رواق
+                        </Link>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            setTheme(theme === "dark" ? "light" : "dark")
+                          }
                         >
-                        </button>
-                      </ScrollArea>
-                    </SheetContent>
-                    : <SheetContent side="right" className="w-72 sm:w-80">
-                      <SheetHeader>
-                        <SheetTitle className="text-right flex justify-between items-center">
-                          <Link href={'/'} onClick={() => {
-                            setOpen(false)
-                          }}>رواق
-                          </Link>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() =>
-                              setTheme(theme === "dark" ? "light" : "dark")
-                            }
-                          >
-                            <Moon className="dark:hidden" />
-                            <Sun className="hidden dark:inline-block" />
-                          </Button>
-                        </SheetTitle>
-                      </SheetHeader>
-                      <div className="mt-4 flex flex-col gap-3">
-                        {navLinks.map((link) => (
-                          <Link
-                            key={link.href}
-                            href={link.href}
-                            onClick={() => {
-                              setOpen(false);
-                            }}
-                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
-                          >
-                            {link.icon}
-                            {link.text}
-                          </Link>
-                        ))}
+                          <Moon className="dark:hidden" />
+                          <Sun className="hidden dark:inline-block" />
+                        </Button>
+                      </SheetTitle>
+                    </SheetHeader>
+                    <div className="mt-4 flex flex-col gap-3">
+                      {navLinks.map((link) => (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => {
+                            setOpen(false);
+                          }}
+                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
+                        >
+                          {link.icon}
+                          {link.text}
+                        </Link>
+                      ))}
 
-                        <button
-                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
-                          <List className="w-4 h-4" />
-                          <span>دسته بندی</span>
-                        </button>
+                      <button
+                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
+                        <List className="w-4 h-4" />
+                        <span>دسته بندی</span>
+                      </button>
 
-                        {access &&
-                          <button
-                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenNotification(true) }}>
-                            <Bell className="w-4 h-4" />
-                            <span>نوتیفیکیشن‌ها</span>
-                          </button>
-                        }
-
-
-                        {access && (
-                          <Link
-                            onClick={() => {
-                              setOpen(false);
-                            }}
-                            href="/post"
-                            className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
-                          >
-                            <BookPlus size={18} />
-                            افزودن کتاب جدید
-                          </Link>
-                        )}
-                      </div>
-                      <div className="mt-6 mx-3">
-                        {access ? (
-                          <Button
-                            onClick={() => {
-                              logout();
-                              setOpen(false);
-                            }}
-                            variant="destructive"
-                            className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
-                          >
-                            خروج از حساب
-                          </Button>
-                        ) : (
-                          <Button
-                            onClick={() => {
-                              router.push("/login");
-                              setOpen(false);
-                            }}
-                            className="w-full  bg-[#00A693] hover:bg-[#008974]"
-                          >
-                            ورود / ثبت‌نام
-                          </Button>
-                        )}
-                      </div>
-                    </SheetContent>
+                      {access && (
+                        <Link
+                          onClick={() => {
+                            setOpen(false);
+                          }}
+                          href="/post"
+                          className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
+                        >
+                          <BookPlus size={18} />
+                          افزودن کتاب جدید
+                        </Link>
+                      )}
+                    </div>
+                    <div className="mt-6 mx-3">
+                      {access ? (
+                        <Button
+                          onClick={() => {
+                            logout();
+                            setOpen(false);
+                          }}
+                          variant="destructive"
+                          className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
+                        >
+                          خروج از حساب
+                        </Button>
+                      ) : (
+                        <Button
+                          onClick={() => {
+                            router.push("/login");
+                            setOpen(false);
+                          }}
+                          className="w-full  bg-[#00A693] hover:bg-[#008974]"
+                        >
+                          ورود / ثبت‌نام
+                        </Button>
+                      )}
+                    </div>
+                  </SheetContent>
                 }
               </Sheet>
 
@@ -383,7 +331,7 @@ export default function Header() {
           </div>
 
           <div className="absolute hidden md:flex w-full top-[95px] justify-center right-0">
-            <div className="h-[52px] w-[949px] flex justify-between mx-auto bg-[#FFFFFF] dark:bg-[#1f2937] shadow-2xl rounded-3xl px-5">
+            <div className="h-[52px] w-[949px] flex justify-between mx-auto bg-[#FFFFFF] dark:bg-[#1f2937] rounded-3xl px-5">
               {/* منو سمت راست */}
               <div className="flex gap-7 justify-center items-center">
                 {[
@@ -416,8 +364,8 @@ export default function Header() {
           </div>
 
           {/* نوار بالا شامل لوگو، دارک‌مود، جستجو و آیکون‌ها */}
-          <div className="w-full flex items-center md:mt-[32px]">
-            <div className="w-full gap-4 flex justify-between">
+          <div className="w-full flex items-center md:mt-[32px] justify-center">
+            <div className="w-full gap-4 flex justify-between items-center">
               {/* لوگو و سوییچ دارک‌مود */}
               <div className="relative">
                 <Link href="/" className="text-xl font-bold text-[#EDE7D1] dark:text-white flex justify-center items-center">
@@ -427,8 +375,8 @@ export default function Header() {
               </div>
 
               {/* کادر جستجو */}
-              <div className="w-full md:w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center items-center">
-                <div className="flex-1">
+              <div className="w-full md:w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center ">
+                <div className="flex-1 flex ">
                   <input
                     type="text"
                     placeholder="جستجومحصولات"
@@ -443,32 +391,8 @@ export default function Header() {
                     }}
                   />
                 </div>
+
                 <div className="flex justify-center items-center">
-                  {/* <select
-                    className="w-[120px] outline-none hidden md:flex text-[#EDE7D1] dark:text-gray-300 text-[12px] dark:border-gray-700 border-x border-[#] py-[13px] px-[12px] appearance-none bg-transparent"
-                    onChange={(e) => {
-                      const selectedValue = e.target.value;
-                      if (selectedValue) {
-                        router.push(`/search?category=${selectedValue}`);
-                      }
-                    }}
-                  >
-                    <option
-                      value=""
-                      className="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-700"
-                    >
-                      انتخاب دسته بندی
-                    </option>
-                    {category.map((item, index) => (
-                      <option
-                        value={item.value}
-                        key={index}
-                        className="text-gray-800 dark:text-gray-100 bg-white dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600"
-                      >
-                        {item.display_name}
-                      </option>
-                    ))}
-                  </select> */}
                   <button className="p-3" onClick={() => {
                     if (saerchTerm)
                       router.push(`/search?query=${saerchTerm}`)
@@ -478,9 +402,13 @@ export default function Header() {
                 </div>
               </div>
 
+              <div className="md:hidden">
+                <NotificationPopover notification={notification} unreadCount={unreadNotificationCount} setUnreadCount={setUnreadNotificationCount} />
+              </div>
+
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <Hover notification={notification} unreadCount={unreadNotificationCount} />
+                <NotificationPopover notification={notification} unreadCount={unreadNotificationCount} setUnreadCount={setUnreadNotificationCount} />
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
@@ -501,6 +429,7 @@ export default function Header() {
           </div>
         </div>
       </header>
+      <div className="w-full h-10 bg-red-300 bg-cream dark:bg-black"></div>
 
       <Toaster position="top-left" />
       <Buttons_Main />
