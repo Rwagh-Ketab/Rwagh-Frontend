@@ -1,5 +1,4 @@
 import ImageBottomHeader from '../components/Home/Images_bottom_Header';
-import axios from 'axios';
 import BASE_URL from '../const/config';
 import Slider from '../components/Home/slider/Slider';
 import BookIntroduction from '@/components/Home/BookIntroduction';
@@ -9,8 +8,8 @@ import NewestBooks from '@/components/Home/NewestBooks';
 import Reviewers from '@/components/Home/reviewer/Reviewers';
 
 export default async function Home() {
-  const res = await axios.get(`${BASE_URL}/bookcase/home/`)
-  const home: HomeT = res.data
+  const res = await fetch(`${BASE_URL}/bookcase/home/`, { cache: 'no-cache' })
+  const home: HomeT = await res.json()
 
   return (
     <>

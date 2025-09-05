@@ -1,6 +1,5 @@
 import BASE_URL from '@/const/config';
 import formatDate from '@/lib/formatData';
-import axios from 'axios';
 import Image from 'next/image';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
@@ -10,8 +9,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     const { id } = await params;
     console.log(id);
 
-    const res = await axios.get(`${BASE_URL}/rwagh/articles/${id}/`);
-    const article = res.data;
+    const res = await fetch(`${BASE_URL}/rwagh/articles/${id}/`, { cache: 'no-cache' });
+    const article = await res.json();
     console.log(article);
 
     return (
