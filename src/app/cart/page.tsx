@@ -92,7 +92,7 @@ function Cart() {
     // Dialog control
     const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null)
-    const [selectedSellerPhone, setSelectedSellerPhone] = useState<string | null>(null)
+    const [selectedSellerPhone, setSelectedSellerPhone] = useState<string>('')
 
     useEffect(() => {
         const fetchData = async () => {
@@ -170,18 +170,6 @@ function Cart() {
             );
     }, [success])
 
-    if (showModal && select_cart_id != null)
-        return (
-            <Modal
-                cart_id={select_cart_id}
-                address={(addres ?? [])}
-                setAddress={setAddress}
-                showModal={showModal}
-                setShowModal={setShowModal}
-                setSuccess={setSuccess}
-            />
-        )
-
     return (
         <div className="w-full max-w-4xl mx-auto p-4 flex flex-col gap-6">
             {loading ? (
@@ -209,7 +197,7 @@ function Cart() {
                                 <div className="relative flex justify-between">
                                     <div className="absolute top-5 z-30 left-5 flex justify-between">
                                         <h2 className="text-xl font-bold text-[#00A693] text-[13px] p-2 rounded-2xl px-4 bg-gray-300 dark:bg-gray-700">
-                                            <span className="">{toPersianDigits(String(order.total_price)).toLocaleString()}</span> تومان
+                                            <span className="">{Number(order.total_price).toLocaleString('fa-IR')}</span> تومان
                                         </h2>
                                     </div>
                                     <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">
@@ -218,7 +206,7 @@ function Cart() {
                                         </Link>
                                         <div className="flex flex-col gap-0 space-y-2 text-[12px]">
                                             <span>{order.seller.first_name} {order.seller.last_name}</span>
-                                            <span className="text-gray-500 dark:text-gray-400">{toPersianDigits(String(data.length))} کتاب</span>
+                                            <span className="text-gray-500 dark:text-gray-400">{Number(data.length).toLocaleString('fa-IR')} کتاب</span>
                                         </div>
                                     </div>
                                 </div>
@@ -278,7 +266,7 @@ function Cart() {
             )}
 
             {/* ✅ Dialog for confirming invoice addition */}
-            <Dialog open={confirmDialogOpen} onOpenChange={setConfirmDialogOpen}>
+            <Dialog open={confirmDialogOpen} onOpenChange={setConfirmDialogOpen} modal={false}>
                 <DialogContent className="text-right">
                     <DialogHeader>
                         <DialogTitle className="text-right text-red-600 text-sm">
@@ -286,7 +274,7 @@ function Cart() {
                         </DialogTitle>
                     </DialogHeader>
                     <div className="text-sm font-medium text-gray-800 dark:text-gray-300">
-                        📞 {toPersianDigits(String(selectedSellerPhone))}
+                        📞 {toPersianDigits(selectedSellerPhone)}
                     </div>
                     <DialogFooter className="flex gap-2 justify-end mt-4">
                         <Button variant="outline" onClick={() => setConfirmDialogOpen(false)}>
@@ -306,6 +294,15 @@ function Cart() {
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
+
+            <Modal
+                cart_id={select_cart_id}
+                address={(addres ?? [])}
+                setAddress={setAddress}
+                showModal={showModal}
+                setShowModal={setShowModal}
+                setSuccess={setSuccess}
+            />
         </div>
     )
 }
