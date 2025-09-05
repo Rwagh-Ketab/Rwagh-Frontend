@@ -33,9 +33,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="max-w-[1440px] mx-auto bg-[#FAF9F6] dark:bg-black">
         <Providers>
           <MainLayout>
+            <div className='border-x-2'>
+              
             <Header />
             {children}
             <Footer />
+            </div>
           </MainLayout>
         </Providers>
       </body>
