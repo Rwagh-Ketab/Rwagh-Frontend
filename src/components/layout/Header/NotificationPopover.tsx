@@ -16,6 +16,7 @@ export default function NotificationPopover() {
   const [notifications, setNotifications] = useState<notifications>([])
   const [unreadCount, setUnreadCount] = useState<number>(0)
   const { access } = useContext(AppContext)
+  const [width, setWidth] = useState<number>(typeof window !== "undefined" ? window.innerWidth : 0)
 
   const fetchUnreadNotificationCount = async () => {
     await axios
@@ -67,6 +68,24 @@ export default function NotificationPopover() {
     }
   }, [access])
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 640) {
+        setWidth(400)
+      } else {
+        setWidth(window.innerWidth)
+      }
+    }
+
+    window.addEventListener("resize", handleResize)
+
+    // مقدار اولیه همون لحظه آپدیت بشه
+    handleResize()
+
+    return () => {
+      window.removeEventListener("resize", handleResize)
+    }
+  }, [])
 
   const [open, setOpen] = useState(false)
   return (
@@ -94,9 +113,9 @@ export default function NotificationPopover() {
       </PopoverTrigger>
 
 
-      <PopoverContent className="w-96 p-2 space-y-2" align="end">
+      <PopoverContent className="p-2 space-y-2" style={{ width: `${width - 15}px ` }}>
         <h4 className="text-sm font-bold border-b pb-2">اعلان‌ها</h4>
-        <div className="max-h-80 overflow-y-auto space-y-2">
+        <div className="max-h-80 overflow-y-auto space-y-2 overflow-hidden">
           {notifications.length > 0 ? (
             notifications.map((n) => (
               <Link
