@@ -3,6 +3,7 @@ import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef } from 'react'
 import Link from 'next/link'
 import { House, Search, ShoppingCart, User } from 'lucide-react'
+import NotificationPopover from './NotificationPopover'
 
 export default function Buttons_Main() {
   const [hidden, setHidden] = useState(false)
@@ -21,7 +22,8 @@ export default function Buttons_Main() {
     { id: 'home', com: <House />, href: '/' },
     { id: 'search', com: <Search />, href: '/search' },
     { id: 'cart', com: <ShoppingCart />, href: '/cart' },
-    { id: 'profile', com: <User />, href: '/dashboard' }
+    { id: 'profile', com: <User />, href: '/dashboard' },
+    { id: 'notifications', com: <NotificationPopover />, href: '' }
   ]
 
   return (
@@ -43,13 +45,11 @@ export default function Buttons_Main() {
       <div className='relative w-full'>
         <motion.div
           className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
-          layout
         >
           {tabs.map(tab => (
             <Link
               href={tab.href}
               key={tab.id}
-              className='relative flex flex-col items-center'
             >
               {tab.com}
             </Link>

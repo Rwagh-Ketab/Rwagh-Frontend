@@ -171,7 +171,7 @@ function Cart() {
     }, [success])
 
     return (
-        <div className="w-full max-w-4xl mx-auto p-4 flex flex-col gap-6">
+        <div className="w-full max-w-4xl mx-auto p-4 flex flex-col gap-6 min-h-screen">
             {loading ? (
                 <div className="space-y-4">
                     {[1, 2, 3].map(i => (

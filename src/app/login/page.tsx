@@ -68,7 +68,7 @@ function FormSection() {
   })
 
   return (
-    <div className='min-h-screen flex items-center justify-center bg-white dark:bg-black px-4'>
+    <div className='min-h-screen flex items-center justify-center bg-cream dark:bg-black px-4'>
       <Card className='w-full max-w-md border-none bg-white dark:bg-gray-950'>
         <CardHeader>
           <CardTitle className='text-center text-2xl font-bold text-black dark:text-white'>

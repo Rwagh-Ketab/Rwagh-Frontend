@@ -10,6 +10,7 @@ import { Dialog_update } from '@/components/dashboard/Dialog_update'
 
 import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import toPersianDigits from '@/toPersionDigit'
 
 function Dashboard() {
   const { access } = useContext(AppContext)
@@ -88,7 +89,7 @@ function Dashboard() {
               <CardHeader>
                 <p className="text-sm text-muted-foreground font-medium">شماره تماس</p>
               </CardHeader>
-              <CardContent className="text-foreground font-semibold">{Number(data.phone_number).toLocaleString('fa-IR')}</CardContent>
+              <CardContent className="text-foreground font-semibold">{toPersianDigits(data.phone_number)}</CardContent>
             </Card>
 
             <Link href="/dashboard/mybook">
@@ -112,16 +113,15 @@ function Dashboard() {
                 </CardContent>
               </Card>
             </Link>
+
+
+            <Dialog_update
+              first_name={data?.first_name}
+              last_name={data?.last_name}
+              setData={setData}
+            />
           </div>
         )}
-
-        <div className="pt-6">
-          <Dialog_update
-            first_name={data?.first_name}
-            last_name={data?.last_name}
-            setData={setData}
-          />
-        </div>
       </div>
     </div>
   )

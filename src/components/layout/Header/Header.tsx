@@ -40,13 +40,10 @@ import { category } from "@/app/post/category";
 import Head from "next/head";
 import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
-import { notifications } from "@/components/types/notification";
 import NotificationPopover from "./NotificationPopover";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [notification, setNotification] = useState<notifications>([])
-  const [unreadNotificationCount, setUnreadNotificationCount] = useState<number>(0)
   const { setAccess, access } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
   const { theme, setTheme } = useTheme();
@@ -65,45 +62,6 @@ export default function Header() {
       })
   };
 
-  const fetchNotifications = async () => {
-    await axios
-      .get(`https://api.rwagh.ir/api/v1/notification/notifications/`, {
-        headers: {
-          Authorization: `Bearer ${access}`
-        }
-      })
-      .then(({ data }) => {
-        console.log('notifications');
-        console.log(data);
-
-        setNotification(data.results)
-      })
-  };
-
-
-  const fetchMarkNotification = async () => {
-    await axios
-      .post(`https://api.rwagh.ir/api/v1/notification/mark-as-read/`, {}, {
-        headers: {
-          Authorization: `Bearer ${access}`
-        }
-      })
-      .then(({ data }) => {
-        console.log(data);
-      })
-  };
-
-  const fetchUnreadNotificationCount = async () => {
-    await axios
-      .get(`https://api.rwagh.ir/api/v1/notification/unread_notifications_count/`, {
-        headers: {
-          Authorization: `Bearer ${access}`
-        }
-      })
-      .then(({ data }) => {
-        setUnreadNotificationCount(data.unread_count)
-      })
-  };
 
   useEffect(() => {
     fetchUserData();
@@ -117,14 +75,6 @@ export default function Header() {
     return () =>
       window.removeEventListener('resize', handleResize)
   }, []);
-
-  useEffect(() => {
-    if (access) {
-      fetchNotifications();
-      fetchUnreadNotificationCount();
-      fetchMarkNotification();
-    }
-  }, [access])
 
 
   const logout = async () => {
@@ -401,14 +351,9 @@ export default function Header() {
                   </button>
                 </div>
               </div>
-
-              <div className="md:hidden">
-                <NotificationPopover notification={notification} unreadCount={unreadNotificationCount} setUnreadCount={setUnreadNotificationCount} />
-              </div>
-
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <NotificationPopover notification={notification} unreadCount={unreadNotificationCount} setUnreadCount={setUnreadNotificationCount} />
+                <NotificationPopover/>
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>

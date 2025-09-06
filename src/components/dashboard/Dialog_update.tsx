@@ -21,6 +21,7 @@ import axios, { AxiosError } from "axios"
 import BASE_URL from "@/const/config"
 import Image from "next/image"
 import loading_svg from "../../assets/loading.svg"
+import { Card, CardContent, CardHeader } from "../ui/card"
 
 const validationSchema = Yup.object().shape({
   first_name: Yup.string()
@@ -100,9 +101,14 @@ export function Dialog_update({
   return (
     <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="rtl">
-          تکمیل پروفایل و بروزرسانی
-        </Button>
+        <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
+          <CardHeader>
+            <p className="text-sm text-muted-foreground font-medium">بروزرسانی مشخصات فردی</p>
+          </CardHeader>
+          <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
+            رفتن به  →
+          </CardContent>
+        </Card>
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-md rtl text-right">

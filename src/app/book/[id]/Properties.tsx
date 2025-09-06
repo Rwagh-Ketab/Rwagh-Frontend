@@ -5,6 +5,7 @@ import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
 import { useRouter } from 'next/navigation'
 import toPersianDigits from '@/toPersionDigit'
+import { User } from 'lucide-react'
 
 function Properties({
   province,
@@ -81,18 +82,10 @@ function Properties({
       {activePage ? (
         <div className="flex flex-col w-full p-5 gap-4 sm:gap-6">
           <Link href={{ pathname: `/book/${id_book}/${id_person}`, query: { first_name, last_name } }} className="flex flex-col justify-between items-center gap-2">
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='60'
-              height='60'
-              viewBox='0 0 100 100'
-              fill='none'
-              stroke='black'
-              strokeWidth='2'
-            >
-              <circle cx='50' cy='30' r='20' fill='white' stroke='black' />
-              <path d='M20 80 C30 60, 70 60, 80 80' fill='none' stroke='black' />
-            </svg>
+            <div className='flex items-center justify-center size-[40px] rounded-full border-2 border-gray-200 p-2'>
+            <User size={30}/>
+              
+            </div>
             <div className="flex gap-1 text-[#919191] dark:text-gray-400 text-lg sm:text-xl">
               <h2>{first_name}</h2>
               <h2>{last_name}</h2>

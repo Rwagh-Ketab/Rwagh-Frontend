@@ -8,7 +8,8 @@
   src: url(../font/Shabnam.ttf);
 }
 
-html, body {
+html,
+body {
   scrollbar-gutter: stable;
 }
 
@@ -20,6 +21,9 @@ body {
 @layer utilities {
   .bg-cream {
     @apply bg-[#FAF9F6];
+  }
+  .bg-green-1 {
+    @apply bg-[#556B2F];
   }
 }
 

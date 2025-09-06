@@ -92,133 +92,120 @@ function FormSection() {
   })
 
   return (
-    <div className='flex items-center justify-center bg-white dark:bg-black px-4 border-t-2'>
-      <Card className='w-full max-w-md border-none bg-white dark:bg-black'>
-        {/* <CardHeader>
-          <CardTitle className='text-2xl font-bold text-black dark:text-white'>
-            ثبت‌نام در رواق
-          </CardTitle>
-        </CardHeader> */}
-        <CardContent>
-          <form onSubmit={formik.handleSubmit} className='space-y-6'>
-            <div className='space-y-4'>
-
-              {/* First Name */}
-              <div className='flex flex-col space-y-1 rtl:text-right'>
-                <Label htmlFor='first_name' className='text-black dark:text-white'>
-                  نام
-                </Label>
-                <Input
-                  id='first_name'
-                  placeholder='نام'
-                  {...formik.getFieldProps('first_name')}
-                  className={`rtl:text-xl ${formik.touched.first_name && formik.errors.first_name ? 'border-red-500' : ''}`}
-                />
-                {formik.touched.first_name && formik.errors.first_name && (
-                  <p className='text-red-500 text-sm'>{formik.errors.first_name}</p>
-                )}
-              </div>
-
-              {/* Last Name */}
-              <div className='flex flex-col space-y-1 rtl:text-right'>
-                <Label htmlFor='last_name' className='text-black dark:text-white'>
-                  نام خانوادگی
-                </Label>
-                <Input
-                  id='last_name'
-                  placeholder='نام خانوادگی'
-                  {...formik.getFieldProps('last_name')}
-                  className={`rtl:text-xl ${formik.touched.last_name && formik.errors.last_name ? 'border-red-500' : ''}`}
-                />
-                {formik.touched.last_name && formik.errors.last_name && (
-                  <p className='text-red-500 text-sm'>{formik.errors.last_name}</p>
-                )}
-              </div>
-
-              {/* Phone Number */}
-              <div className='flex flex-col space-y-1 rtl:text-right'>
-                <Label htmlFor='phone_number' className='text-black dark:text-white'>
-                  شماره تلفن
-                </Label>
-
-                <Input
-                  id='phone_number'
-                  placeholder='شماره تلفن'
-                  value={toPersianDigits(formik.values.phone_number)}  // نمایش به فارسی
-                  onChange={(e) => {
-                    const englishValue = toEnglishDigits(e.target.value)
-                    formik.setFieldValue('phone_number', englishValue)
-                  }}
-                  onBlur={formik.handleBlur}
-                  className={`rtl:text-xl ${formik.touched.phone_number && formik.errors.phone_number ? 'border-red-500' : ''}`}
-                />
-
-
-                {formik.touched.phone_number && formik.errors.phone_number && (
-                  <p className='text-red-500 text-sm'>{formik.errors.phone_number}</p>
-                )}
-              </div>
-
-              {/* Password */}
-              <div className='flex flex-col space-y-1 rtl:text-right relative'>
-                <Label htmlFor='password' className='text-black dark:text-white'>
-                  رمز عبور
-                </Label>
-                <Input
-                  id='password'
-                  type={showPassword ? 'text' : 'password'}
-                  placeholder='رمز عبور'
-                  value={toPersianDigits(formik.values.password)}
-                  onChange={(e) => {
-                    formik.setFieldValue('password', e.target.value)
-                  }}
-                  className={`rtl:text-xl ${formik.touched.password && formik.errors.password ? 'border-red-500' : ''}`}
-                />
-
-                <button
-                  type='button'
-                  onClick={() => setShowPassword(!showPassword)}
-                  className='absolute top-7 left-5 text-gray-500 hover:text-black dark:hover:text-white'
-                >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                </button>
-                {formik.touched.password && formik.errors.password && (
-                  <p className='text-red-500 text-sm'>{formik.errors.password}</p>
-                )}
-              </div>
-
-              {/* Submit Button */}
-              <Button
-                type='submit'
-                disabled={loading}
-                className='w-full text-white bg-[#00A693] hover:opacity-90 transition'
-              >
-                {loading ? 'در حال ثبت‌نام...' : 'ثبت‌نام'}
-              </Button>
+    <div className="flex items-center justify-center  bg-cream dark:bg-gray-950 px-4">
+      <Card className="w-full max-w-md shadow-lg border border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900">
+        <CardContent className="p-6">
+          <form onSubmit={formik.handleSubmit} className="space-y-6">
+            {/* First Name */}
+            <div className="flex flex-col space-y-1 rtl:text-right">
+              <Label htmlFor="first_name" className="text-sm text-gray-600 dark:text-gray-300">
+                نام
+              </Label>
+              <Input
+                id="first_name"
+                placeholder="نام"
+                {...formik.getFieldProps("first_name")}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.first_name && formik.errors.first_name ? "border-red-500" : ""}`}
+              />
+              {formik.touched.first_name && formik.errors.first_name && (
+                <p className="text-red-500 text-xs">{formik.errors.first_name}</p>
+              )}
             </div>
+
+            {/* Last Name */}
+            <div className="flex flex-col space-y-1 rtl:text-right">
+              <Label htmlFor="last_name" className="text-sm text-gray-600 dark:text-gray-300">
+                نام خانوادگی
+              </Label>
+              <Input
+                id="last_name"
+                placeholder="نام خانوادگی"
+                {...formik.getFieldProps("last_name")}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.last_name && formik.errors.last_name ? "border-red-500" : ""}`}
+              />
+              {formik.touched.last_name && formik.errors.last_name && (
+                <p className="text-red-500 text-xs">{formik.errors.last_name}</p>
+              )}
+            </div>
+
+            {/* Phone Number */}
+            <div className="flex flex-col space-y-1 rtl:text-right">
+              <Label htmlFor="phone_number" className="text-sm text-gray-600 dark:text-gray-300">
+                شماره تلفن
+              </Label>
+              <Input
+                id="phone_number"
+                placeholder="09xxxxxxxxx"
+                value={toPersianDigits(formik.values.phone_number)}
+                onChange={(e) => {
+                  const englishValue = toEnglishDigits(e.target.value)
+                  formik.setFieldValue("phone_number", englishValue)
+                }}
+                onBlur={formik.handleBlur}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.phone_number && formik.errors.phone_number ? "border-red-500" : ""}`}
+              />
+              {formik.touched.phone_number && formik.errors.phone_number && (
+                <p className="text-red-500 text-xs">{formik.errors.phone_number}</p>
+              )}
+            </div>
+
+            {/* Password */}
+            <div className="flex flex-col space-y-1 rtl:text-right relative">
+              <Label htmlFor="password" className="text-sm text-gray-600 dark:text-gray-300">
+                رمز عبور
+              </Label>
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="••••••"
+                value={toPersianDigits(formik.values.password)}
+                onChange={(e) => formik.setFieldValue("password", e.target.value)}
+                className={`rtl:text-xl pr-10 rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.password && formik.errors.password ? "border-red-500" : ""}`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute top-9 left-3 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+              {formik.touched.password && formik.errors.password && (
+                <p className="text-red-500 text-xs">{formik.errors.password}</p>
+              )}
+            </div>
+
+            {/* Submit Button */}
+            <Button
+              type="submit"
+              disabled={loading}
+              className="w-full text-white font-medium rounded-xl py-3 bg-gradient-to-r from-[#00A693] to-[#00947c] hover:opacity-90 transition shadow-md"
+            >
+              {loading ? "در حال ثبت‌نام..." : "ثبت‌نام"}
+            </Button>
           </form>
 
           {/* Server-side Errors */}
           {serverErrors.length > 0 && (
-            <div className='mt-4 space-y-2 p-4 bg-red-50 dark:bg-red-900 rounded-md'>
+            <div className="mt-6 p-4 rounded-xl bg-red-100 dark:bg-red-800 text-sm space-y-1">
               {serverErrors.map((err, i) => (
-                <p key={i} className='text-red-700 dark:text-red-100 text-sm font-medium'>
-                  {err}
+                <p key={i} className="text-red-700 dark:text-red-100 flex items-center gap-2">
+                  ⚠️ {err}
                 </p>
               ))}
             </div>
           )}
 
           {/* Login Link */}
-          <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400'>
-            حساب دارید؟{' '}
-            <Link href='/login' className='text-black dark:text-white font-medium underline hover:opacity-90'>
+          <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
+            حساب دارید؟{" "}
+            <Link href="/login" className="text-[#00A693] font-semibold hover:underline">
               وارد شوید
             </Link>
           </div>
         </CardContent>
       </Card>
     </div>
+
   )
 }
 

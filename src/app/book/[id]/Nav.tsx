@@ -18,7 +18,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
   const lastYRef = useRef(0)
   const { access } = useContext(AppContext);
   const router = useRouter()
-  const [openDrawer , setOpenDrawer]= useState(false) 
+  const [openDrawer, setOpenDrawer] = useState(false)
 
   useMotionValueEvent(scrollY, 'change', y => {
     const difference = y - lastYRef.current
@@ -106,7 +106,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
               <div className="flex justify-center gap-4">
                 <button
                   onClick={() => { if (!loading) delete_by_force() }}
-                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-[#00A693] hover:bg-green-600 text-white rounded-lg font-semibold transition duration-300`}
+                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-[#00A693] text-white rounded-lg font-semibold transition duration-300`}
                 >
                   ادامه
                 </button>
@@ -157,10 +157,12 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
       <button
         onClick={buy_or_delete}
         disabled={loading}
-        className={`w-full sm:w-40 flex items-center justify-center px-4 py-3 text-sm font-medium bg-[#00A693] rounded-xl transition-all 
-          ${isMine || in_cart ? 'bg-red-100 dark:bg-red-300 text-[#c81d11]' : 'bg-[#00A693] dark:bg-[#00A693] hover:bg-green-600 dark:hover:bg-[#00A693]'}
-      ${loading ? 'opacity-50 cursor-not-allowed' : ''}
-    `}
+        className={`w-full sm:w-40 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-xl shadow-md transition-all duration-300
+    ${isMine || in_cart
+            ? 'bg-red-100 dark:bg-red-300 text-red-600 hover:bg-red-200 dark:hover:bg-red-400'
+            : 'bg-[#00A693] text-white hover:bg-[#00947c]'}
+    ${loading ? 'opacity-60 cursor-not-allowed' : ''}
+  `}
       >
         {loading && (
           <Image
@@ -174,16 +176,15 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
         {isMine ? 'حذف' : in_cart ? 'حذف از لیست خرید' : 'خرید'}
       </button>
 
-      {
-        isMine && (
-          <button
-            onClick={() => setOpenDrawer(true)}
-            className="w-full sm:w-40 px-4 py-3 text-sm font-medium bg-[#00A693] text-white rounded-xl transition-all"
-          >
-            بروزرسانی کتاب
-          </button>
-        )
-      }
+      {isMine && (
+        <button
+          onClick={() => setOpenDrawer(true)}
+          className="w-full sm:w-40 px-4 py-3 text-sm font-medium rounded-xl shadow-md bg-blue-500 text-white 
+      hover:bg-blue-600 transition-all duration-300"
+        >
+          بروزرسانی کتاب
+        </button>
+      )}
 
       <Update open={openDrawer} setOpen={setOpenDrawer} data={data} />
     </motion.div >
