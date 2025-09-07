@@ -82,7 +82,7 @@ export default function NotificationPopover() {
           </button>
         </PopoverTrigger>
 
-        <PopoverContent className="p-2 space-y-2">
+        <PopoverContent className="p-2 space-y-2 w-96">
           <h4 className="text-sm font-bold border-b pb-2">اعلان‌ها</h4>
           <div className="max-h-80 overflow-y-auto space-y-2 overflow-hidden">
             {notifications.length > 0 ? (
@@ -124,16 +124,18 @@ export default function NotificationPopover() {
           </div>
         </PopoverContent>
       </Popover>
-      <Link href="/notification" className="md:hidden">
+      <Link href="/notification" className="md:hidden relative" onClick={() => {
+        setUnreadCount(0)
+      }}>
         <Bell className="text-black md:text-[#FAF9F6]" size={20} />
         {unreadCount > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center 
+          <span className="absolute -top-2 -right-2 flex items-center justify-center 
             w-5 h-5 rounded-full bg-red-600 text-white dark:text-white 
             text-[11px] font-medium leading-none">
             {unreadCount.toLocaleString("fa-IR")}
           </span>
         )}
-      </Link>
+      </Link >
     </>
   );
 }

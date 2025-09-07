@@ -16,6 +16,17 @@ function Notification() {
     error: false
   })
 
+
+  const fetchMarkNotification = async () => {
+    await axios
+      .post(`https://api.rwagh.ir/api/v1/notification/mark-as-read/`, {}, {
+        headers: {
+          Authorization: `Bearer ${access}`
+        }
+      })
+  };
+
+
   useLayoutEffect(() => {
     const fetch = async () => {
       try {
@@ -31,11 +42,40 @@ function Notification() {
         setData(state => ({ ...state, loading: false }))
       }
     }
-    fetch()
+    if (access) {
+      fetch()
+      fetchMarkNotification()
+    }
   }, [access])
 
   if (data.error) return <h3 className="text-red-500 dark:text-red-400">❌ خطا در دریافت نوتیفیکیشن</h3>
-  if (data.loading) return <h3 className="animate-pulse text-gray-400 dark:text-gray-500">در حال بارگذاری...</h3>
+  if (data.loading) {
+    // تعداد اسکلت‌ها رو می‌تونید تغییر بدید (مثلا 3 یا 5)
+    const skeletons = Array.from({ length: 3 })
+    return (
+      <div className="max-w-md mx-auto space-y-3">
+        {skeletons.map((_, i) => (
+          <Card key={i} className="p-4 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 min-h-[140px]">
+            <div className="animate-pulse space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <div className="w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-700" />
+                  <div className="h-3 w-24 rounded bg-gray-200 dark:bg-gray-700" />
+                </div>
+                <div className="w-4 h-4 rounded-full bg-gray-200 dark:bg-gray-700" />
+              </div>
+              <div className="h-4 w-full rounded bg-gray-200 dark:bg-gray-700" />
+              <div className="h-3 w-3/4 rounded bg-gray-200 dark:bg-gray-700" />
+              <div className="flex justify-between mt-2">
+                <div className="h-3 w-1/3 rounded bg-gray-200 dark:bg-gray-700" />
+                <div className="h-3 w-1/4 rounded bg-gray-200 dark:bg-gray-700" />
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="max-w-md mx-auto space-y-3">

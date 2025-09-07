@@ -20,10 +20,10 @@ export default function Buttons_Main() {
 
   const tabs = [
     { id: 'home', com: <House />, href: '/' },
-    { id: 'search', com: <Search />, href: '/search' },
+    { id: 'notifications', com: <NotificationPopover />, href: '/notification' },
     { id: 'cart', com: <ShoppingCart />, href: '/cart' },
+    { id: 'search', com: <Search />, href: '/search' },
     { id: 'profile', com: <User />, href: '/dashboard' },
-    { id: 'notifications', com: <NotificationPopover />, href: '/notification' }
   ]
 
   return (
@@ -47,7 +47,7 @@ export default function Buttons_Main() {
           className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
         >
           {tabs.map((tab, index) => (
-            index < 4 ? <Link
+            index != 1 ? <Link
 
               href={tab.href}
               key={index}
