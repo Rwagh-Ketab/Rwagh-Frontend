@@ -5,10 +5,11 @@ import BookPage from "./BookPage";
 
 // ✅ Dynamic Metadata
 export async function generateMetadata(
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ): Promise<Metadata> {
+  const { id } = await params;
   try {
-    const res = await fetch(`${BASE_URL}/bookcase/books/${params.id}`, { cache: "no-cache" });
+    const res = await fetch(`${BASE_URL}/bookcase/books/${id}`, { cache: "no-cache" });
     if (!res.ok) throw new Error("Book not found");
 
     const data = await res.json();
@@ -19,7 +20,7 @@ export async function generateMetadata(
         data.sale_price
       ).toLocaleString("fa-IR")} تومان`;
 
-    const canonicalUrl = `https://yourwebsite.com/book/${params.id}`;
+    const canonicalUrl = `https://yourwebsite.com/book/${id}`;
 
     return {
       title: data.title,
@@ -61,6 +62,7 @@ export async function generateMetadata(
 }
 
 // ✅ Server Component Wrapper
-export default function Page({ params }: { params: { id: string } }) {
-  return <BookPage id={Number(params.id)} />;
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  return <BookPage id={Number(id)} />;
 }
