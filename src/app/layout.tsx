@@ -6,12 +6,14 @@ import Header from '../components/layout/Header/Header'
 import Footer from '../components/layout/Footer/Footer'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rwagh.ir'),
   title: { default: 'رواق', template: '%s | رواق' },
-  description: 'رواق یک کتابخانه آنلاین ...',
+  description: 'رواق یک کتابخانه آنلاین',
+  keywords: ['کتاب خانه انلاین', 'کتاب دسته دوم'],
   icons: { icon: '/icon.png' }, // حتما فایل در public باشد
   openGraph: {
     title: 'رواق - کتابخانه آنلاین',
-    description: 'Rwagh یک کتابخانه آنلاین ...',
+    description: 'یک کتابخانه آنلاین',
     url: 'https://rwagh.ir',
     siteName: 'رواق',
     images: [{ url: 'https://yourdomain.com/og-image.jpg', width: 1200, height: 630, alt: 'رواق - کتابخانه آنلاین' }],
@@ -34,9 +36,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <MainLayout>
             <div className='border-x-0 md:border-x-2'>
-            <Header />
-            {children}
-            <Footer />
+              <Header />
+              {children}
+              <Footer />
             </div>
           </MainLayout>
         </Providers>
