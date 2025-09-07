@@ -23,7 +23,7 @@ export default function Buttons_Main() {
     { id: 'search', com: <Search />, href: '/search' },
     { id: 'cart', com: <ShoppingCart />, href: '/cart' },
     { id: 'profile', com: <User />, href: '/dashboard' },
-    { id: 'notifications', com: <NotificationPopover />, href: '' }
+    { id: 'notifications', com: <NotificationPopover />, href: '/notification' }
   ]
 
   return (
@@ -46,13 +46,14 @@ export default function Buttons_Main() {
         <motion.div
           className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
         >
-          {tabs.map(tab => (
-            <Link
+          {tabs.map((tab, index) => (
+            index < 4 ? <Link
+
               href={tab.href}
-              key={tab.id}
+              key={index}
             >
               {tab.com}
-            </Link>
+            </Link> : <div key={index}>{tab.com}</div>
           ))}
         </motion.div>
       </div>
