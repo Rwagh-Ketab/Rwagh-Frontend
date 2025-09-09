@@ -8,6 +8,7 @@ export type Tbook = {
     category_title: string
     description: string
     province: string
+    rwagh_booth: boolean
     front_image_details: {
         id: number,
         image: string
@@ -25,8 +26,8 @@ export type Tbook = {
     is_mine: boolean
     in_cart: boolean
     in_invoice: boolean
-    dominant_color:string
-    complementary_color:string
+    dominant_color: string
+    complementary_color: string
     created_by: {
         last_name: string
         first_name: string
