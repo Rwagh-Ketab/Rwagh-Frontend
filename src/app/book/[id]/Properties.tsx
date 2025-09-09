@@ -20,7 +20,8 @@ function Properties({
   publisher_year,
   real_price,
   id_book,
-  id_person
+  id_person,
+  rwagh_booth
 }: {
   first_name: string
   category: string
@@ -35,6 +36,7 @@ function Properties({
   page_number: string
   id_book: number
   id_person: number
+  rwagh_booth: boolean
 }) {
   const [activePage, setActivePage] = useState<boolean>(false)
   const [showFullPhone, setShowFullPhone] = useState<boolean>(false)
@@ -83,8 +85,8 @@ function Properties({
         <div className="flex flex-col w-full p-5 gap-4 sm:gap-6">
           <Link href={{ pathname: `/book/${id_book}/${id_person}`, query: { first_name, last_name } }} className="flex flex-col justify-between items-center gap-2">
             <div className='flex items-center justify-center size-[40px] rounded-full border-2 border-gray-200 p-2'>
-            <User size={30}/>
-              
+              <User size={30} />
+
             </div>
             <div className="flex gap-1 text-[#919191] dark:text-gray-400 text-lg sm:text-xl">
               <h2>{first_name}</h2>
@@ -103,11 +105,12 @@ function Properties({
             }}
             className="flex justify-between items-center text-base sm:text-lg"
           >
-            <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>
+            {rwagh_booth ? <></> : <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>}
             <h2 className="text-[#919191] dark:text-gray-400">
-              {showFullPhone
-                ? toPersianDigits(phone_number)
-                : getMaskedPhone(phone_number)
+              {rwagh_booth ? 'خرید با اطمینان و مستقیم از رواق , برای خرید با پشنیبانی هماهنگ کنید'
+                : showFullPhone
+                  ? toPersianDigits(phone_number)
+                  : getMaskedPhone(phone_number)
               }
             </h2>
           </button>
