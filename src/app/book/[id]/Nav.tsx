@@ -10,10 +10,13 @@ import { useRouter } from 'next/navigation'
 import BASE_URL from '@/const/config'
 import { Tbook } from '@/components/types/Book'
 import Update from '@/components/post/Update'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
 
 export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [openDelete, setOpenDelete] = useState(false)
   const { scrollY } = useScroll()
   const lastYRef = useRef(0)
   const { access } = useContext(AppContext);
@@ -79,6 +82,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
       router.replace('/')
     })
   }
+
   const delete_book = async () => {
     await axios.delete(`${BASE_URL}/bookcase/books/${book_id}/`,
       {
@@ -132,7 +136,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
     if (in_cart) {
       await delete_cart()
     } else if (isMine) {
-      await delete_book()
+      setOpenDelete(true)
     } else {
       await add_cart()
     }
@@ -187,6 +191,34 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
       )}
 
       <Update open={openDrawer} setOpen={setOpenDrawer} data={data} />
+
+      <Dialog open={openDelete} onOpenChange={setOpenDelete} modal={false}>
+        <DialogContent className="sm:max-w-md">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+              آیا مطمئن هستید که می‌خواهید این کتاب را حذف کنید؟
+            </h3>
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              این عمل غیرقابل بازگشت است.
+            </p>
+          </div>
+
+          <div className="flex justify-center gap-4 mt-6">
+            <Button
+              variant="destructive"
+              onClick={async () => {
+                await delete_book()
+              }}
+            >
+              تایید
+            </Button>
+            <Button variant="outline" onClick={() => setOpenDelete(false)}>
+              انصراف
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
     </motion.div >
   )
 }
