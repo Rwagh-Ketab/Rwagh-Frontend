@@ -28,5 +28,7 @@ export type Author = {
   first_name: string,
   last_name: string,
   phone_number: string,
-  profile: string
+  profile: string,
+  address_line:string,
+  postal_code:string
 }
