@@ -5,7 +5,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { AppContext } from "../../../context/AppContext";
 import Buttons_Main from "./Buttons";
 import axios from "axios";
-import toast, { Toaster } from "react-hot-toast";
+import  { Toaster } from "react-hot-toast";
 import BASE_URL from "../../../const/config";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,7 +23,6 @@ import {
   Search,
   ShoppingCart,
   User,
-  BookPlus,
   Users,
   List,
   MoveLeft,
@@ -75,25 +74,6 @@ export default function Header() {
     return () =>
       window.removeEventListener('resize', handleResize)
   }, []);
-
-
-  const logout = async () => {
-    try {
-      await axios.post(
-        `${BASE_URL}/auth/logout/`,
-        { refresh: localStorage.getItem("refresh") },
-        {
-          headers: {
-            ...(access && { Authorization: `Bearer ${access}` }),
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      localStorage.removeItem("refresh");
-      setAccess('');
-      toast.success("!با موفقیت خارج شدید");
-    } catch { }
-  };
 
   const navLinks = [
     { href: "/", icon: <Home size={18} />, text: "خانه" },
@@ -213,33 +193,9 @@ export default function Header() {
                         <List className="w-4 h-4" />
                         <span>دسته بندی</span>
                       </button>
-
-                      {access && (
-                        <Link
-                          onClick={() => {
-                            setOpen(false);
-                          }}
-                          href="/post"
-                          className="flex items-center  gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm text-[#00A693]"
-                        >
-                          <BookPlus size={18} />
-                          افزودن کتاب جدید
-                        </Link>
-                      )}
                     </div>
                     <div className="mt-6 mx-3">
-                      {access ? (
-                        <Button
-                          onClick={() => {
-                            logout();
-                            setOpen(false);
-                          }}
-                          variant="destructive"
-                          className="w-full bg-[#CB1D11] hover:bg-[#a8170e]"
-                        >
-                          خروج از حساب
-                        </Button>
-                      ) : (
+                      {!access &&
                         <Button
                           onClick={() => {
                             router.push("/login");
@@ -249,7 +205,7 @@ export default function Header() {
                         >
                           ورود / ثبت‌نام
                         </Button>
-                      )}
+                      }
                     </div>
                   </SheetContent>
                 }
@@ -285,13 +241,13 @@ export default function Header() {
               {/* منو سمت راست */}
               <div className="flex gap-7 justify-center items-center">
                 {[
-                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" /> },
-                  { title: 'محصولات', icon: <ShoppingCart size={16} color="#AFB9BD" /> },
-                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" /> },
-                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" /> },
-                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" /> },
+                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" /> , to:'/'},
+                  { title: 'کتابها درهرجا', icon: <ShoppingCart size={16} color="#AFB9BD" /> , to:'/search' },
+                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />  , to:'#introduction'},
+                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" /> , to:'/about'},
+                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" /> , to:'/contact'},
                 ].map((item, index) => (
-                  <Link href={'/'} key={index} className="flex justify-center items-center gap-1">
+                  <Link href={item.to} key={index} className="flex justify-center items-center gap-1">
                     <div>{item.icon}</div>
                     <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
                   </Link>
@@ -353,7 +309,7 @@ export default function Header() {
               </div>
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <NotificationPopover/>
+                <NotificationPopover />
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
