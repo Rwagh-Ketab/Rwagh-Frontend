@@ -112,7 +112,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
   })
 
   return (
-    <Drawer open={open} onOpenChange={setOpen}>
+    <Drawer open={open} onOpenChange={setOpen} modal={false}>
       <DrawerContent className="max-h-[90vh]">
         <div className="mx-auto w-full max-w-2xl overflow-y-auto">
           <DrawerHeader>
