@@ -32,12 +32,20 @@ const validationSchema = Yup.object().shape({
     .required("نام خانوادگی الزامی است")
     .min(3, "نام خانوادگی باید حداقل ۳ کاراکتر باشد")
     .max(20, "نام خانوادگی نمی‌تواند بیشتر از ۲۰ کاراکتر باشد"),
+  address_line: Yup
+    .string()
+    .max(250, "آدرس نمی‌تواند بیشتر از ۲۵۰ کاراکتر باشد."),
+  postal_code: Yup
+    .string()
+    .matches(/^\d{10}$/, "کد پستی باید دقیقا ۱۰ رقم باشد.")
 })
 
 export function Dialog_update({
   first_name,
   last_name,
   setData,
+  postal_code,
+  address_line
 }: {
   first_name?: string
   last_name?: string
@@ -46,8 +54,12 @@ export function Dialog_update({
       first_name: string
       last_name: string
       phone_number: string
+      address_line: string
+      postal_code: string
     } | undefined>
   >
+  postal_code?: string
+  address_line?: string
 }) {
   const [loading, setLoading] = useState(false)
   const [errors_, setError] = useState<string[]>()
@@ -58,12 +70,17 @@ export function Dialog_update({
     initialValues: {
       first_name: first_name || "",
       last_name: last_name || "",
+      postal_code: postal_code || '',
+      address_line: address_line || ""
     },
     enableReinitialize: true,
     validationSchema,
     onSubmit: async (values) => {
       setLoading(true)
       setError(undefined)
+
+      console.log(values);
+
 
       try {
         const res = await axios.patch(`${BASE_URL}/account/me/`, values, {
@@ -73,10 +90,14 @@ export function Dialog_update({
           },
         })
 
+        console.log(res);
+
         setData({
-          first_name: res.data.first_name,
-          last_name: res.data.last_name,
+          first_name: values.first_name,
+          last_name: values.last_name,
           phone_number: res.data.phone_number,
+          postal_code: values.postal_code,
+          address_line: values.address_line
         })
 
         setOpen(false)
@@ -106,7 +127,7 @@ export function Dialog_update({
             <p className="text-sm text-muted-foreground font-medium">بروزرسانی مشخصات فردی</p>
           </CardHeader>
           <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
-            رفتن به  →
+            رفتن به بروزرسانی →
           </CardContent>
         </Card>
       </DialogTrigger>
@@ -153,6 +174,42 @@ export function Dialog_update({
               <p className="text-sm text-red-500">{formik.errors.last_name}</p>
             )}
           </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="address_line" className="text-foreground">
+              آدرس
+            </Label>
+            <Input
+              id="address_line"
+              name="address_line"
+              value={formik.values.address_line}
+              onChange={formik.handleChange}
+              className="bg-background border-muted text-foreground"
+              placeholder="مثلاً یزد، خیابان ..."
+            />
+            {formik.touched.address_line && formik.errors.address_line && (
+              <p className="text-sm text-red-500">{formik.errors.address_line}</p>
+            )}
+          </div>
+
+          {/* کد پستی */}
+          <div className="space-y-2">
+            <Label htmlFor="postal_code" className="text-foreground">
+              کد پستی
+            </Label>
+            <Input
+              id="postal_code"
+              name="postal_code"
+              value={formik.values.postal_code}
+              onChange={formik.handleChange}
+              className="bg-background border-muted text-foreground"
+              placeholder="مثلاً ۸۹۱۴۵۶۷۸۹۰"
+            />
+            {formik.touched.postal_code && formik.errors.postal_code && (
+              <p className="text-sm text-red-500">{formik.errors.postal_code}</p>
+            )}
+          </div>
+
 
           {errors_ && (
             <div className="text-sm text-red-500 space-y-1">
