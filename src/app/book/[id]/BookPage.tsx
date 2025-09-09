@@ -94,7 +94,7 @@ export default function BookPage({ id }: { id: number }) {
           },
         ]}
       />
-      
+
       <div className='md:pt-12 relative border-b dark:bg-black bg-cream dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
         <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
           <div className='md:w-[40%] w-full'>
@@ -125,12 +125,13 @@ export default function BookPage({ id }: { id: number }) {
               publisher={data.publisher}
               real_price={data.real_price}
               translator={data.traslator}
+              rwagh_booth={data.rwagh_booth}
             />
           </div>
         </div>
         <Nav id={id} in_invoice={data.in_invoice} isMine={data.is_mine} data={data} in_cart={data.in_cart} book_id={data.id} setData={setData} />
 
-        {relatedBook && (
+        {relatedBook.length ? (
           <div className='p-4 flex flex-col gap-0.5 h-[500px]'>
             <div className='flex items-center justify-between'>
               <h2 className='my-1 dark:text-gray-400 text-[#2b2a2a] text-[16px] font-bold'>
@@ -170,7 +171,18 @@ export default function BookPage({ id }: { id: number }) {
               </Swiper>
             </div>
           </div>
-        )}
+        ) : <div className="flex flex-col items-center justify-center gap-4 p-8 my-10 border border-dashed border-gray-400 dark:border-gray-600 rounded-2xl bg-gray-50 dark:bg-gray-800">
+          <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 text-center">
+            کتب بعدی توی این دسته‌بندی رو شما ایجاد کنید!
+          </h3>
+          <Link
+            href="/post"
+            className="px-6 py-2 rounded-xl bg-[#00A693] hover:bg-[#008c7d] text-white font-medium shadow-md transition-all duration-300"
+          >
+            📚 افزودن کتاب جدید
+          </Link>
+        </div>
+        }
       </div>
     </>
   )
