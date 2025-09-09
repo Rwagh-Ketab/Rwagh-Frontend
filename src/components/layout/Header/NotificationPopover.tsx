@@ -127,7 +127,7 @@ export default function NotificationPopover() {
       <Link href="/notification" className="md:hidden relative" onClick={() => {
         setUnreadCount(0)
       }}>
-        <Bell className="text-black md:text-[#FAF9F6]" size={20} />
+        <Bell className="text-black md:text-[#FAF9F6] dark:text-white" size={20} />
         {unreadCount > 0 && (
           <span className="absolute -top-2 -right-2 flex items-center justify-center 
             w-5 h-5 rounded-full bg-red-600 text-white dark:text-white 

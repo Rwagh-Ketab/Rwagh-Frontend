@@ -106,7 +106,7 @@ const BookForm = () => {
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
-      className='max-w-2xl mx-auto p-6 bg-white  dark:bg-black rounded md:border md:dark:border-gray-800 md:border-gray-100'
+      className='max-w-2xl mx-auto p-6 bg-cream  dark:bg-black rounded md:border md:dark:border-gray-800 md:border-gray-100'
     >
       <h1 className='text-2xl font-bold text-gray-800 dark:text-white mb-8'>
         افزودن کتاب جدید
