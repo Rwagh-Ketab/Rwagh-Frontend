@@ -11,28 +11,51 @@ import { Dialog_update } from '@/components/dashboard/Dialog_update'
 import { Card, CardHeader, CardContent } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import toPersianDigits from '@/toPersionDigit'
+import toast from 'react-hot-toast'
+import { Button } from '@/components/ui/button'
 
 function Dashboard() {
-  const { access } = useContext(AppContext)
   const [data, setData] = useState<{
     first_name: string
     last_name: string
     phone_number: string
+    address_line: string
+    postal_code: string
   }>()
   const [loading, setLoading] = useState(true)
   const router = useRouter()
+  const { setAccess, access } = useContext(AppContext)
+
+
+  const logout = async () => {
+    try {
+      await axios.post(
+        `${BASE_URL}/auth/logout/`,
+        { refresh: localStorage.getItem("refresh") },
+        {
+          headers: {
+            ...(access && { Authorization: `Bearer ${access}` }),
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      localStorage.removeItem("refresh");
+      setAccess('');
+      toast.success("!با موفقیت خارج شدید");
+    } catch { }
+  };
 
   useEffect(() => {
     if (access) {
       const fetchData = async () => {
         try {
-          const response = await axios.get(`${BASE_URL}/account/me/`, {
+          const { data } = await axios.get(`${BASE_URL}/account/me/`, {
             headers: {
               ...(access && { Authorization: `Bearer ${access}` }),
               'Content-Type': 'application/json',
             },
           })
-          setData(response.data)
+          setData(data)
         } catch {
           if (!localStorage.getItem('refresh')) router.push('/login')
         } finally {
@@ -85,6 +108,25 @@ function Dashboard() {
               <CardContent className="text-foreground font-semibold">{data.last_name}</CardContent>
             </Card>
 
+            {data.address_line &&
+              <Card className="hover:shadow-lg transition duration-200 rounded-2xl border border-muted">
+                <CardHeader className="pb-2">
+                  <div className="flex w-full justify-between items-center">
+                    <p className="text-sm text-muted-foreground font-medium">آدرس</p>
+                    {data.postal_code && <div className="flex gap-2 items-center text-sm">
+                      <span className="text-muted-foreground">کد پستی:</span>
+                      <span className="font-semibold text-foreground">{data.postal_code ? toPersianDigits(data.postal_code) : ''}</span>
+                    </div>}
+                  </div>
+                </CardHeader>
+
+                <CardContent>
+                  <p className="text-foreground font-medium leading-relaxed">
+                    {data.address_line}
+                  </p>
+                </CardContent>
+              </Card>}
+
             <Card className="hover:shadow-md transition duration-200 rounded">
               <CardHeader>
                 <p className="text-sm text-muted-foreground font-medium">شماره تماس</p>
@@ -114,12 +156,28 @@ function Dashboard() {
               </Card>
             </Link>
 
+            <Link href="/post">
+              <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
+                <CardHeader>
+                  <p className="text-sm text-muted-foreground font-medium">اضافه کردن کتاب جدید</p>
+                </CardHeader>
+                <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
+                  رفتن به صفحه اضافه کردن →
+                </CardContent>
+              </Card>
+            </Link>
 
             <Dialog_update
               first_name={data?.first_name}
               last_name={data?.last_name}
+              postal_code={data?.postal_code}
+              address_line={data?.address_line}
               setData={setData}
             />
+
+            <Button variant={'destructive'} onClick={logout}>
+              خروج از حساب کاربری
+            </Button>
           </div>
         )}
       </div>
