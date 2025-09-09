@@ -2,7 +2,7 @@
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef } from 'react'
 import Link from 'next/link'
-import { House, Search, ShoppingCart, User } from 'lucide-react'
+import { House, Plus, Search, ShoppingCart, User } from 'lucide-react'
 import NotificationPopover from './NotificationPopover'
 
 export default function Buttons_Main() {
@@ -43,6 +43,13 @@ export default function Buttons_Main() {
       className='md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full justify-center border'
     >
       <div className='relative w-full'>
+        <Link
+          href="/post"
+          className="absolute -top-20 right-10 p-4 bg-green-1  text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+        >
+          <Plus className="w-5 h-5" />
+        </Link>
+
         <motion.div
           className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
         >
