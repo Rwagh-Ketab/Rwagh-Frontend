@@ -1,0 +1,55 @@
+'use client'
+
+import { Mail, Send } from "lucide-react"
+
+export default function ContactPage() {
+    return (
+        <div dir="rtl" className="max-w-2xl mx-auto px-6 py-12">
+            <h1 className="text-3xl font-bold text-center mb-8">تماس با ما</h1>
+
+            <p className="text-center text-gray-600 dark:text-gray-300 mb-10">
+                برای ارتباط با تیم «رواق»، می‌توانید از روش‌های زیر استفاده کنید:
+            </p>
+
+            <div className="grid gap-6">
+                {/* ایمیل */}
+                <a
+                    href="mailto:m.hassani4951383@gmail.com"
+                    className="flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition p-5"
+                >
+                    <div className="p-3 bg-blue-500 text-white rounded-full">
+                        <Mail size={20} />
+                    </div>
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-800 dark:text-white">
+                            ایمیل
+                        </h2>
+                        <p className="text-gray-600 dark:text-gray-300 text-sm">
+                            m.hassani4951383@gmail.com
+                        </p>
+                    </div>
+                </a>
+
+                {/* تلگرام */}
+                <a
+                    href="https://t.me/mahdihassanie"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition p-5"
+                >
+                    <div className="p-3 bg-sky-500 text-white rounded-full">
+                        <Send size={20} />
+                    </div>
+                    <div>
+                        <h2 className="text-lg font-semibold text-gray-800 dark:text-white">
+                            تلگرام
+                        </h2>
+                        <p className="text-gray-600 dark:text-gray-300 text-sm">
+                            mahdihassanie@
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    )
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { Dispatch, SetStateAction, useContext, useState } from 'react'
+import React, {useContext, useState } from 'react'
 import axios from 'axios'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
@@ -8,10 +8,9 @@ import { useRouter } from 'next/navigation'
 import BASE_URL from '@/const/config'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
-import { ArrowRight } from 'lucide-react'
 import toPersianDigits from '@/toPersionDigit'
 
-export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Dispatch<SetStateAction<number>> }) {
+export default function BuyerInvoice({ data }: { data: invoice | undefined }) {
     const { access } = useContext(AppContext)
     const [loadingButton, setLoadingButton] = useState(false)
     const router = useRouter()
@@ -20,7 +19,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
         setLoadingButton(true)
         try {
             await axios.post(
-                `${BASE_URL}/payment/invoices/${data.id}/pay/`,
+                `${BASE_URL}/payment/invoices/${data?.id}/pay/`,
                 {},
                 {
                     headers: {
@@ -65,21 +64,19 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
         <div className="relative max-w-2xl mx-auto bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow p-8 print:p-4 print:shadow-none print:border-none">
             <header className="mb-6 border-b pb-4 text-center">
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">پیش‌فاکتور فروش</h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data.id}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data?.id}</p>
             </header>
 
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                <p>🧍 خریدار: <strong>{data.buyer.first_name} {data.buyer.last_name}</strong></p>
-                <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
-                <p>📍 آدرس: {data.address.address_line}</p>
-                <p>🏤 کدپستی: {data.address.postal_code}</p>
-                <p>🚚 هزینه ارسال: {toPersianDigits(String(data.shipping_cost))} تومان</p>
+                <p>🧍 خریدار: <strong>{data?.buyer.first_name} {data?.buyer.last_name}</strong></p>
+                <p>📦 وضعیت فاکتور: <span className="font-semibold">{data?.status_display}</span></p>
+                <p>📍 آدرس: {data?.address?.address_line}</p>
+                <p>🏤 کدپستی: {data?.address?.postal_code}</p>
+                <p>🚚 هزینه ارسال: {toPersianDigits(String(data?.shipping_cost))} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
-                    {toPersianDigits(String(data.total_price)).toLocaleString()} تومان
+                    {toPersianDigits(String(data?.total_price)).toLocaleString()} تومان
                 </strong></p>
             </section>
-
-            <ArrowRight size={25} onClick={() => { setId(-1) }} className='absolute top-8 right-5' />
 
 
             <table className="w-full text-sm border-t border-gray-300 dark:border-gray-600">
@@ -91,7 +88,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                     </tr>
                 </thead>
                 <tbody>
-                    {data.cart.items.map(item => (
+                    {data?.cart.items.map(item => (
                         <tr key={item.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
                             <td className="py-2 px-3 text-right">
                                 <Link href={`/book/${item.book.id}`}>
@@ -117,7 +114,7 @@ export default function BuyerInvoice({ data, setId }: { data: invoice, setId: Di
                 onClick={handle_click}
                 className={`${loadingButton ? 'opacity-20' : ''} w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition`}
             >
-                {data.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data.status == 2 ? 'پرداخت مبلغ' : data.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data.status == 4 ? "صبرکن تا کتابها به دستت برسه" : 'تحویل داده شده'}
+                {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : 'تحویل داده شده'}
             </button>
         </div>
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Dispatch, SetStateAction, useContext } from 'react'
+import { useContext } from 'react'
 import axios from 'axios'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
@@ -10,10 +10,9 @@ import * as Yup from 'yup'
 import toEnglishDigits from '@/toEnglishDigit'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
-import { ArrowRight } from 'lucide-react'
 import toPersianDigits from '@/toPersionDigit'
 
-export default function SellerInvoice({ data, setId }: { data: invoice, setId: Dispatch<SetStateAction<number>> }) {
+export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)
 
     const formik = useFormik({
@@ -92,17 +91,14 @@ export default function SellerInvoice({ data, setId }: { data: invoice, setId: D
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <p>🧍 خریدار: <strong>{data.buyer.first_name} {data.buyer.last_name}</strong></p>
                 <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
-                <p>📍 آدرس: {data.address.address_line}</p>
-                <p>🏤 کدپستی: {data.address.postal_code}</p>
+                <p>📍 آدرس: {data.address?.address_line}</p>
+                <p>🏤 کدپستی: {data.address?.postal_code}</p>
                 <p>🚚 هزینه ارسال: {toPersianDigits(String(data.shipping_cost))} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
                     {toPersianDigits(String(data.total_price)).toLocaleString()} تومان
                 </strong>
                 </p>
             </section>
-
-            <ArrowRight size={25} onClick={() => { setId(-1) }} className='absolute top-8 right-5' />
-
 
             <table className="w-full text-sm border-t border-gray-300 dark:border-gray-600">
                 <thead>
