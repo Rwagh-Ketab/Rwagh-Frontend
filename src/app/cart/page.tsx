@@ -7,7 +7,6 @@ import Image from "next/image"
 import { ArrowLeft, Store, Trash2 } from 'lucide-react'
 import Link from "next/link"
 import loading_img from '../../assets/loading.svg'
-import Modal, { addressT } from "@/components/Modal/modal"
 import BASE_URL from "@/const/config"
 import EmptyComponent from "@/assets/Empty/Empty"
 
@@ -20,6 +19,8 @@ import {
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import toPersianDigits from "@/toPersionDigit"
+import toast from "react-hot-toast"
+import { useRouter } from "next/navigation"
 
 export interface CartItem {
     id: number;
@@ -84,15 +85,12 @@ function Cart() {
     const [data, setData] = useState<Order[]>([])
     const [loading, setLoading] = useState(true)
     const [loading_button, set_loading_button] = useState(false)
-    const [showModal, setShowModal] = useState(false)
-    const [select_cart_id, set_select_cart_id] = useState<number | null>(null)
-    const [addres, setAddress] = useState<addressT[] | []>()
-    const [success, setSuccess] = useState(false)
 
     // Dialog control
     const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null)
     const [selectedSellerPhone, setSelectedSellerPhone] = useState<string>('')
+    const router = useRouter()
 
     useEffect(() => {
         const fetchData = async () => {
@@ -148,27 +146,35 @@ function Cart() {
 
     const add_to_invoice = async (cart_id: number) => {
         set_loading_button(true)
-        await axios.get(`${BASE_URL}/account/address`, {
-            headers: { ...(access && { Authorization: `Bearer ${access}` }) }
+        console.log(cart_id);
+
+        await axios.post(`${BASE_URL}/cart/invoice/${cart_id}/`, {
+            "address_id": 4
+        }, {
+            headers: { Authorization: `Bearer ${access}` }
         }).then((res) => {
-            setAddress(res.data)
-            set_select_cart_id(cart_id);
-            setShowModal(true)
+            console.log(res);
+            toast.success('سبدت به فروشنده اضافه شد!', { duration: 4000 })
+            router.push('/invoices')
+        }).catch((error) => {
+            console.log(error);
+            toast.error(error.response.data.detail + 'برای ثبت ادرس میتوانید به داشبورد رفته و مشخصات فردی را تغییر دهید', { duration: 7000 })
+            router.push('/dashboard')
         }).finally(() => {
             set_loading_button(false)
         })
     }
 
-    useEffect(() => {
-        if (success)
-            setData(prevData =>
-                prevData.map(order =>
-                    order.id === select_cart_id
-                        ? { ...order, is_invoiced: true }
-                        : order
-                )
-            );
-    }, [success])
+    // useEffect(() => {
+    //     if (success)
+    //         setData(prevData =>
+    //             prevData.map(order =>
+    //                 order.id === select_cart_id
+    //                     ? { ...order, is_invoiced: true }
+    //                     : order
+    //             )
+    //         );
+    // }, [success])
 
     return (
         <div className="w-full max-w-4xl mx-auto p-4 flex flex-col gap-6 min-h-screen">
@@ -188,9 +194,16 @@ function Cart() {
             ) : (
                 <div>
                     {data.length === 0 ? (
-                        <div className='w-full flex justify-center items-center'>
+                        <div className="w-full h-screen flex flex-col justify-center items-center text-center gap-4">
                             <EmptyComponent />
+                            <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300">
+                                هنوز سبدی ندارید
+                            </h3>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">
+                                برای شروع خرید، به صفحه اصلی سر بزنید
+                            </p>
                         </div>
+
                     ) : (
                         data.map((order) => (
                             <div key={order.id} className="dark:bg-gray-800 dark:border-gray-700 border rounded-3xl p-3 bg-white space-y-4 transition-all duration-300">
@@ -295,14 +308,6 @@ function Cart() {
                 </DialogContent>
             </Dialog>
 
-            <Modal
-                cart_id={select_cart_id}
-                address={(addres ?? [])}
-                setAddress={setAddress}
-                showModal={showModal}
-                setShowModal={setShowModal}
-                setSuccess={setSuccess}
-            />
         </div>
     )
 }
