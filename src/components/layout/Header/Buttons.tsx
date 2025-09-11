@@ -1,14 +1,16 @@
 'use client'
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
-import { useState, useRef } from 'react'
+import { useState, useRef, useContext } from 'react'
 import Link from 'next/link'
 import { House, Plus, Search, ShoppingCart, User } from 'lucide-react'
 import NotificationPopover from './NotificationPopover'
+import { AppContext } from '@/context/AppContext'
 
 export default function Buttons_Main() {
   const [hidden, setHidden] = useState(false)
   const { scrollY } = useScroll()
   const lastYRef = useRef(0)
+  const { access } = useContext(AppContext)  // ✅ دسترسی به access
 
   useMotionValueEvent(scrollY, 'change', y => {
     const difference = y - lastYRef.current
@@ -18,12 +20,16 @@ export default function Buttons_Main() {
     }
   })
 
+  // ✅ تب‌ها رو بر اساس access بساز
   const tabs = [
     { id: 'home', com: <House />, href: '/' },
-    { id: 'notifications', com: <NotificationPopover />, href: '/notification' },
+    ...(access
+      ? [{ id: 'notifications', com: <NotificationPopover />, href: '/notification' }]
+      : []),
     { id: 'cart', com: <ShoppingCart />, href: '/cart' },
     { id: 'search', com: <Search />, href: '/search' },
-    { id: 'profile', com: <User />, href: '/dashboard' },
+    { id: 'profile', com: <User />, href: '/dashboard' }
+
   ]
 
   return (
@@ -43,24 +49,20 @@ export default function Buttons_Main() {
       className='md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full justify-center border'
     >
       <div className='relative w-full'>
-        <Link
-          href="/post"
-          className="absolute -top-20 right-10 p-4 bg-green-1  text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-        >
-          <Plus className="w-5 h-5" />
-        </Link>
+        {access && ( // ✅ دکمه پست فقط وقتی لاگین باشه
+          <Link
+            href="/post"
+            className="absolute -top-20 right-10 p-4 bg-green-1 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+          >
+            <Plus className="w-5 h-5" />
+          </Link>
+        )}
 
-        <motion.div
-          className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'
-        >
+        <motion.div className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'>
           {tabs.map((tab, index) => (
-            index != 1 ? <Link
-
-              href={tab.href}
-              key={index}
-            >
+            <Link href={tab.href} key={index}>
               {tab.com}
-            </Link> : <div key={index}>{tab.com}</div>
+            </Link>
           ))}
         </motion.div>
       </div>

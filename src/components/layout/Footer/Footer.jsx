@@ -41,7 +41,7 @@ export default function Footer () {
           {/*second item*/}
           <div className='flex flex-col gap-4'>
             <Link
-              href={'/rules'}
+              href={'/about'}
               className='text-[#23404C] dark:text-gray-300 text-[16px]'
             >
               درباره ما
@@ -52,10 +52,16 @@ export default function Footer () {
             >
               تماس با ما
             </Link>
-            <Link href={'#introduction'} className='text-[#23404C] dark:text-gray-300 text-[16px]'>
+            <Link
+              href={'/'}
+              className='text-[#23404C] dark:text-gray-300 text-[16px]'
+            >
               محصولات
             </Link>
-            <Link href={'/article'} className='text-[#23404C] dark:text-gray-300 text-[16px]'>
+            <Link
+              href={'/article'}
+              className='text-[#23404C] dark:text-gray-300 text-[16px]'
+            >
               مقالات
             </Link>
           </div>
@@ -80,18 +86,21 @@ export default function Footer () {
               شبکه های اجتماعی
             </h3>
             <div className='flex gap-4'>
-              <div className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'>
-                <Instagram
-                  size={18}
-                  className='text-gray-600 dark:text-gray-300'
-                />
-              </div>
-              <div className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'>
+              <Link
+                href='mailto:m.hassani4951383@gmail.com'
+                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+              >
+                <Mail size={18} className='text-gray-600 dark:text-gray-300' />
+              </Link>
+              <Link
+                href='https://t.me/mahdihassanie'
+                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+              >
                 <FaTelegram
                   size={18}
                   className='text-gray-600 dark:text-gray-300'
                 />
-              </div>
+              </Link>
             </div>
           </div>
 
