@@ -34,19 +34,19 @@ function Dashboard() {
         { refresh: localStorage.getItem("refresh") },
         {
           headers: {
-            ...(access && { Authorization: `Bearer ${access}` }),
+            ...(access && { Authorization: `Bearer ${localStorage.getItem('access')}` }),
             "Content-Type": "application/json",
           },
         }
       );
       localStorage.removeItem("refresh");
+      localStorage.removeItem('access')
       setAccess('');
       toast.success("!با موفقیت خارج شدید");
     } catch { }
   };
 
   useEffect(() => {
-    if (access) {
       const fetchData = async () => {
         try {
           const { data } = await axios.get(`${BASE_URL}/account/me/`, {
@@ -64,10 +64,6 @@ function Dashboard() {
       }
 
       fetchData()
-    }
-    else {
-      router.push('/login')
-    }
   }, [access])
 
   if (loading) {

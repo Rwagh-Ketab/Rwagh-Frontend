@@ -5,7 +5,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { AppContext } from "../../../context/AppContext";
 import Buttons_Main from "./Buttons";
 import axios from "axios";
-import  { Toaster } from "react-hot-toast";
+import { Toaster } from "react-hot-toast";
 import BASE_URL from "../../../const/config";
 import { Button } from "@/components/ui/button";
 import {
@@ -57,6 +57,7 @@ export default function Header() {
       .then((res) => {
         const data = res.data;
         localStorage.setItem("refresh", data.refresh);
+        localStorage.setItem('access', data.access);
         setAccess(data.access);
       })
   };
@@ -241,11 +242,11 @@ export default function Header() {
               {/* منو سمت راست */}
               <div className="flex gap-7 justify-center items-center">
                 {[
-                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" /> , to:'/'},
-                  { title: 'کتابها درهرجا', icon: <ShoppingCart size={16} color="#AFB9BD" /> , to:'/search' },
-                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />  , to:'#introduction'},
-                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" /> , to:'/about'},
-                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" /> , to:'/contact'},
+                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" />, to: '/' },
+                  { title: 'کتابها درهرجا', icon: <ShoppingCart size={16} color="#AFB9BD" />, to: '/search' },
+                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />, to: '#introduction' },
+                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" />, to: '/about' },
+                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" />, to: '/contact' },
                 ].map((item, index) => (
                   <Link href={item.to} key={index} className="flex justify-center items-center gap-1">
                     <div>{item.icon}</div>

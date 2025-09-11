@@ -48,7 +48,7 @@ function FormSection() {
       setError(false)
 
       console.log(values);
-      
+
 
       try {
         const response = await axios.post(`${BASE_URL}/auth/login/`, values, {
@@ -56,9 +56,10 @@ function FormSection() {
         })
 
         setAccess(response.data.access)
+        localStorage.setItem('access', response.data.access)
         localStorage.setItem('refresh', response.data.refresh)
         router.push('/')
-      } catch (error){
+      } catch (error) {
         setError(true)
         console.log(error);
       } finally {
