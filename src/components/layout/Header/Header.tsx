@@ -244,7 +244,7 @@ export default function Header() {
                 {[
                   { title: 'خانه', icon: <Home size={16} color="#AFB9BD" />, to: '/' },
                   { title: 'کتابها درهرجا', icon: <ShoppingCart size={16} color="#AFB9BD" />, to: '/search' },
-                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />, to: '#introduction' },
+                  { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />, to: '/article' },
                   { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" />, to: '/about' },
                   { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" />, to: '/contact' },
                 ].map((item, index) => (
