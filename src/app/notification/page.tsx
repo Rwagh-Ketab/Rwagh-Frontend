@@ -111,9 +111,7 @@ function Notification() {
             <CardContent>
               <Link
                 href={
-                  notif.link.includes("/book")
-                    ? notif.link
-                    : `/invoices?invoiceId=${notif.link}`
+                  notif.link
                 }>
                 <p className="text-gray-800 dark:text-gray-200">{notif.message}</p>
                 <div className="flex justify-between mt-2 text-xs text-gray-400 dark:text-gray-500">
