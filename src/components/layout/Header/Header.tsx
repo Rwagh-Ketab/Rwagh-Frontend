@@ -48,6 +48,7 @@ import LOGO from '../../../assets/iconTransparent.png'
 import NotificationPopover from "./NotificationPopover";
 import toPersianDigits from "@/toPersionDigit";
 import { Dialog_update } from "@/components/dashboard/Dialog_update";
+import { UserPopover } from "@/components/dashboard/UserPopover";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -56,10 +57,9 @@ export default function Header() {
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
-  const [userData, setUserData] = useState(null)
+  const [userData, setUserData] = useState<{ first_name: string, phone_number: string, last_name: string, profile: string, address_line: string, postal_code: string }>({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' })
 
-  const fetchUserData = async () => {
-    let access_name = null
+  const fetchRefreshToken = async () => {
     try {
       const refreshResponse = await axios.post(`${BASE_URL}/auth/refresh/`, {
         refresh: localStorage.getItem("refresh"),
@@ -67,23 +67,27 @@ export default function Header() {
 
       const data = refreshResponse.data;
       localStorage.setItem("refresh", data.refresh);
-      setAccess(data.access);
-      access_name = data.access;
-
-      const userResponse = await axios.get(`${BASE_URL}/account/me/`, {
-        headers: { Authorization: `Bearer ${access_name}` }
-      });
-
-      console.log('userLog', userResponse.data);
-      setUserData(userResponse.data);
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
   };
 
+  const fetchUserData = async () => {
+    await axios.get(`${BASE_URL}/account/me/`, {
+      headers: { Authorization: `Bearer ${access}` }
+    }).then(({ data }) => {
+      setUserData(data)
+    });
+  }
+
+  useEffect(() => {
+    fetchUserData()
+  }, [access])
+
+
   useEffect(() => {
     if (localStorage.getItem("refresh")) {
-      fetchUserData();
+      fetchRefreshToken();
     }
 
     const handleResize = () => {
@@ -106,8 +110,8 @@ export default function Header() {
   // تابع برای خروج کاربر
   const handleLogout = () => {
     localStorage.removeItem("refresh");
-    setAccess(null);
-    setUserData(null);
+    setAccess('');
+    setUserData({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' });
     setOpen(false);
     router.push("/");
   };
@@ -205,9 +209,9 @@ export default function Header() {
                     </SheetHeader>
 
                     {/* بخش اطلاعات کاربر */}
-                    {userData && (
+                    {access && (
                       <div className="mt-4 p-4 rounded-lg">
-                        <div className="flex justiy-between">
+                        <div className="flex justiy-between w-full">
                           <div className="flex items-center gap-3 mb-3">
                             <div className="w-12 h-12 bg-green-1 rounded-full flex items-center justify-center text-white">
                               {userData.profile ?
@@ -217,10 +221,12 @@ export default function Header() {
                             </div>
                             <div>
                               <h3 className="font-medium text-sm">{userData.first_name} {userData.last_name}</h3>
-                              <p className="text-xs text-gray-500 dark:text-gray-400">خوش آمدید</p>
+                              <div className="text-xs text-gray-500 dark:text-gray-400 flex justify-center items-center gap-1">
+                                <p>خوش آمدید</p>
+                                <Dialog_update address_line={userData.address_line} first_name={userData.first_name} last_name={userData.last_name} postal_code={userData.postal_code} profile={userData.profile} setData={setUserData} />
+                              </div>
                             </div>
                           </div>
-                          <Dialog_update/>
                         </div>
 
                         <Separator className="my-2" />
@@ -247,14 +253,14 @@ export default function Header() {
                             </div>
                           )}
 
-                          <Link href={'/dashboard/mybook'} className="flex items-center gap-2">
+                          <Link href={'/dashboard/mybook'} onClick={() => { setOpen(false) }} className="flex items-center gap-2">
                             <BookOpen size={14} className="text-green-1" />
                             <span>کتابهای من</span>
                             <ArrowRight size={10} />
                           </Link>
 
 
-                          <Link href={'/invoices'} className="flex items-center gap-2">
+                          <Link href={'/invoices'} onClick={() => { setOpen(false) }} className="flex items-center gap-2">
                             <Receipt size={14} className="text-green-1" />
                             <span>فاکتورهای من</span>
                             <ArrowRight size={10} />
@@ -390,9 +396,7 @@ export default function Header() {
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
-                <Link href={'/dashboard'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
-                  <User color="#FAF9F6" size={20} />
-                </Link>
+                <UserPopover userData={userData} setUserData={setUserData} handleLogout={handleLogout} />
                 <Button
                   variant="link"
                   size="icon"

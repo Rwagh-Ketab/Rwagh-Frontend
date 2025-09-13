@@ -21,7 +21,7 @@ import axios, { AxiosError } from "axios"
 import BASE_URL from "@/const/config"
 import Image from "next/image"
 import loading_svg from "../../assets/loading.svg"
-import { Card, CardContent, CardHeader } from "../ui/card"
+import { Pen } from "lucide-react"
 
 const validationSchema = Yup.object().shape({
   first_name: Yup.string()
@@ -45,10 +45,13 @@ export function Dialog_update({
   last_name,
   setData,
   postal_code,
-  address_line
+  address_line,
 }: {
   first_name?: string
   last_name?: string
+  profile?: string
+  postal_code?: string
+  address_line?: string
   setData: React.Dispatch<
     React.SetStateAction<{
       first_name: string
@@ -56,10 +59,9 @@ export function Dialog_update({
       phone_number: string
       address_line: string
       postal_code: string
-    } | undefined>
+      profile: string
+    }>
   >
-  postal_code?: string
-  address_line?: string
 }) {
   const [loading, setLoading] = useState(false)
   const [errors_, setError] = useState<string[]>()
@@ -92,13 +94,14 @@ export function Dialog_update({
 
         console.log(res);
 
-        setData({
+        setData(pre => ({
           first_name: values.first_name,
           last_name: values.last_name,
           phone_number: res.data.phone_number,
           postal_code: values.postal_code,
-          address_line: values.address_line
-        })
+          address_line: values.address_line,
+          profile: pre.profile
+        }))
 
         setOpen(false)
       } catch (error) {
@@ -122,14 +125,7 @@ export function Dialog_update({
   return (
     <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>
-        <Card className="cursor-pointer hover:shadow-md transition duration-200 rounded">
-          <CardHeader>
-            <p className="text-sm text-muted-foreground font-medium">بروزرسانی مشخصات فردی</p>
-          </CardHeader>
-          <CardContent className="text-blue-600 dark:text-blue-400 font-semibold">
-            رفتن به بروزرسانی →
-          </CardContent>
-        </Card>
+        <Pen size={12} color="#556B2F" />
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-md rtl text-right">
