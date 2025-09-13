@@ -71,7 +71,6 @@ function FormSection() {
         })
 
         setAccess(loginRes.data.access)
-        localStorage.setItem('access', loginRes.data.access)
         localStorage.setItem('refresh', loginRes.data.refresh)
         router.push('/')
       } catch (error) {

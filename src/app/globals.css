@@ -26,6 +26,10 @@ body {
   .bg-green-1 {
     @apply bg-[#556B2F];
   }
+
+  .text-green-1 {
+    @apply text-[#556B2F];
+  }
 }
 
 @theme inline {

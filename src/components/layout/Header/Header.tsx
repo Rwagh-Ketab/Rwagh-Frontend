@@ -31,6 +31,12 @@ import {
   Phone,
   Gift,
   Percent,
+  MapPin,
+  Mail,
+  PhoneCall,
+  BookOpen,
+  Receipt,
+  ArrowRight,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -40,6 +46,8 @@ import Head from "next/head";
 import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
 import NotificationPopover from "./NotificationPopover";
+import toPersianDigits from "@/toPersionDigit";
+import { Dialog_update } from "@/components/dashboard/Dialog_update";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -48,23 +56,35 @@ export default function Header() {
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
+  const [userData, setUserData] = useState(null)
 
   const fetchUserData = async () => {
-    await axios
-      .post(`${BASE_URL}/auth/refresh/`, {
+    let access_name = null
+    try {
+      const refreshResponse = await axios.post(`${BASE_URL}/auth/refresh/`, {
         refresh: localStorage.getItem("refresh"),
-      })
-      .then((res) => {
-        const data = res.data;
-        localStorage.setItem("refresh", data.refresh);
-        localStorage.setItem('access', data.access);
-        setAccess(data.access);
-      })
+      });
+
+      const data = refreshResponse.data;
+      localStorage.setItem("refresh", data.refresh);
+      setAccess(data.access);
+      access_name = data.access;
+
+      const userResponse = await axios.get(`${BASE_URL}/account/me/`, {
+        headers: { Authorization: `Bearer ${access_name}` }
+      });
+
+      console.log('userLog', userResponse.data);
+      setUserData(userResponse.data);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+    }
   };
 
-
   useEffect(() => {
-    fetchUserData();
+    if (localStorage.getItem("refresh")) {
+      fetchUserData();
+    }
 
     const handleResize = () => {
       if (window.innerWidth > 760)
@@ -82,6 +102,15 @@ export default function Header() {
     { href: "/cart", icon: <ShoppingCart size={18} />, text: "سبد خرید" },
     { href: "/dashboard", icon: <User size={18} />, text: "پروفایل" },
   ];
+
+  // تابع برای خروج کاربر
+  const handleLogout = () => {
+    localStorage.removeItem("refresh");
+    setAccess(null);
+    setUserData(null);
+    setOpen(false);
+    router.push("/");
+  };
 
   return (
     <div>
@@ -174,6 +203,67 @@ export default function Header() {
                         </Button>
                       </SheetTitle>
                     </SheetHeader>
+
+                    {/* بخش اطلاعات کاربر */}
+                    {userData && (
+                      <div className="mt-4 p-4 rounded-lg">
+                        <div className="flex justiy-between">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-12 h-12 bg-green-1 rounded-full flex items-center justify-center text-white">
+                              {userData.profile ?
+                                <Image alt="عکس" src={userData.profile} width={48} height={48} className="rounded-full" />
+                                : <User size={20} />
+                              }
+                            </div>
+                            <div>
+                              <h3 className="font-medium text-sm">{userData.first_name} {userData.last_name}</h3>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">خوش آمدید</p>
+                            </div>
+                          </div>
+                          <Dialog_update/>
+                        </div>
+
+                        <Separator className="my-2" />
+
+                        <div className="space-y-2 text-xs">
+                          {userData.phone_number && (
+                            <div className="flex items-center gap-2">
+                              <PhoneCall size={14} className="text-green-1" />
+                              <span>{toPersianDigits(userData.phone_number)}</span>
+                            </div>
+                          )}
+
+                          {userData.address_line && (
+                            <div className="flex items-center gap-2">
+                              <MapPin size={14} className="text-green-1" />
+                              <span>{userData.address_line}</span>
+                            </div>
+                          )}
+
+                          {userData.postal_code && (
+                            <div className="flex items-center gap-2">
+                              <Mail size={14} className="text-green-1" />
+                              <span>کد پستی: {toPersianDigits(userData.postal_code)}</span>
+                            </div>
+                          )}
+
+                          <Link href={'/dashboard/mybook'} className="flex items-center gap-2">
+                            <BookOpen size={14} className="text-green-1" />
+                            <span>کتابهای من</span>
+                            <ArrowRight size={10} />
+                          </Link>
+
+
+                          <Link href={'/invoices'} className="flex items-center gap-2">
+                            <Receipt size={14} className="text-green-1" />
+                            <span>فاکتورهای من</span>
+                            <ArrowRight size={10} />
+                          </Link>
+
+                        </div>
+                      </div>
+                    )}
+
                     <div className="mt-4 flex flex-col gap-3">
                       {navLinks.map((link) => (
                         <Link
@@ -196,7 +286,7 @@ export default function Header() {
                       </button>
                     </div>
                     <div className="mt-6 mx-3">
-                      {!access &&
+                      {!access ? (
                         <Button
                           onClick={() => {
                             router.push("/login");
@@ -205,38 +295,24 @@ export default function Header() {
                           className="w-full  bg-[#00A693] hover:bg-[#008974]"
                         >
                           ورود / ثبت‌نام
-                        </Button>
+                        </Button>)
+                        : (
+                          <Button
+                            onClick={handleLogout}
+                            className="w-full mt-3 bg-red-600 hover:bg-red-700 text-white text-xs"
+                            size="sm"
+                          >
+                            خروج از حساب
+                          </Button>)
                       }
                     </div>
                   </SheetContent>
                 }
               </Sheet>
-
-              {/* {access ? (
-                <Button
-                  onClick={logout}
-                  size="sm"
-                  className="hidden md:flex bg-[#CB1D11] hover:bg-[#a8170e] text-white"
-                >
-                  خروج
-                </Button>
-              ) : loading ? (
-                <Button disabled size="sm" className="hidden  md:flex opacity-50">
-                  ورود / ثبت‌نام
-                </Button>
-              ) : (
-                <Button
-                  onClick={() => router.push("/login")}
-                  size="sm"
-                  className="hidden  md:flex bg-[#00A693] hover:bg-[#008974] text-white"
-                >
-                  ورود / ثبت‌نام
-                </Button>
-              )} */}
             </div>
-
           </div>
 
+          {/* بقیه کد بدون تغییر */}
           <div className="absolute hidden md:flex w-full top-[95px] justify-center right-0">
             <div className="h-[52px] w-[949px] flex justify-between mx-auto bg-[#FFFFFF] dark:bg-[#1f2937] rounded-3xl px-5">
               {/* منو سمت راست */}

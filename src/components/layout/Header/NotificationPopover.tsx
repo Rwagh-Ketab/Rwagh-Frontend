@@ -9,6 +9,7 @@ import { AppContext } from "@/context/AppContext"
 import axios from "axios"
 import { Bell } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useContext, useEffect, useState } from "react"
 
 export default function NotificationPopover() {
@@ -16,6 +17,7 @@ export default function NotificationPopover() {
   const [notifications, setNotifications] = useState<notifications>([])
   const [unreadCount, setUnreadCount] = useState<number>(0)
   const { access } = useContext(AppContext)
+  const router = useRouter()
 
   const fetchUnreadNotificationCount = async () => {
     await axios
@@ -90,10 +92,12 @@ export default function NotificationPopover() {
             <div className="max-h-80 overflow-y-auto space-y-2 overflow-hidden">
               {notifications.length > 0 ? (
                 notifications.map((n) => (
-                  <Link
+                  <button
                     key={n.id}
-                    onClick={() => { setOpen(false) }}
-                    href={n.link}
+                    onClick={() => {
+                      setOpen(false);
+                      router.push('https://rwagh.ir/invoices/18')
+                    }}
                     className={`block rounded-lg p-2 border transition
                   ${n.is_read
                         ? "bg-gray-100 dark:bg-gray-800 border-gray-300"
@@ -113,7 +117,7 @@ export default function NotificationPopover() {
                         {new Date(n.created_at).toLocaleDateString("fa-IR")}
                       </span>
                     </div>
-                  </Link>
+                  </button>
                 ))
               ) : (
                 <p className="text-sm text-center text-gray-500">

@@ -60,9 +60,13 @@ export default function Buttons_Main() {
 
         <motion.div className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'>
           {tabs.map((tab, index) => (
-            <Link href={tab.href} key={index}>
-              {tab.com}
-            </Link>
+            tab.href != '/notification' ?
+              <Link href={tab.href} key={index}>
+                {tab.com}
+              </Link> :
+              <div key={index}>
+                {tab.com}
+              </div>
           ))}
         </motion.div>
       </div>
