@@ -67,6 +67,7 @@ export default function Header() {
 
       const data = refreshResponse.data;
       localStorage.setItem("refresh", data.refresh);
+      setAccess(data.access)
     } catch (error) {
       console.error('Error fetching user data:', error);
     }
@@ -190,7 +191,7 @@ export default function Header() {
                   :
                   <SheetContent side="right" className="w-72 sm:w-80">
                     <SheetHeader>
-                      <SheetTitle className="text-right flex justify-between items-center">
+                      <SheetTitle className="text-right flex justify-between items-center text">
                         <Link href={'/'} onClick={() => {
                           setOpen(false)
                         }}>رواق
