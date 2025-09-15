@@ -96,16 +96,16 @@ export default function NotificationPopover() {
                     key={n.id}
                     onClick={() => {
                       setOpen(false);
-                      router.push('https://rwagh.ir/invoices/18')
+                      router.push(n.link)
                     }}
-                    className={`block rounded-lg p-2 border transition
+                    className={`block rounded-lg p-2 border transition flex flex-col items-start w-full  
                   ${n.is_read
                         ? "bg-gray-100 dark:bg-gray-800 border-gray-300"
                         : "bg-blue-50 dark:bg-blue-900 border-blue-300"
                       }`}
                   >
-                    <p className="text-sm font-medium">{n.message}</p>
-                    <div className="flex justify-between items-center mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-sm flex-start font-medium">{n.message}</p>
+                    <div className="flex justify-between items-center mt-1 text-xs text-gray-500 dark:text-gray-400 w-full">
                       <span>
                         {n.type == "invoice_seller"
                           ? "خریدار"
@@ -130,7 +130,7 @@ export default function NotificationPopover() {
         <Link
           href="/notification"
           onClick={() => setUnreadCount(0)}
-          className="flex items-center gap-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition relative"
+          className="flex items-center md:hidden gap-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition relative"
         >
           <Bell size={14} className="text-green-1" />
           <span className="text-sm font-medium">اعلان‌ها</span>

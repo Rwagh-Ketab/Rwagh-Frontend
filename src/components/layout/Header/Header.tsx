@@ -290,7 +290,7 @@ export default function Header() {
                             {link.icon}
                             {link.text}
                           </Link>
-                      {index == 0 && <Separator />}
+                          {index == 0 && link.href == '/login' && <Separator />}
 
                         </div>
                       ))}
