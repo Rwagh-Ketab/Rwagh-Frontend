@@ -6,7 +6,7 @@ import CardSkeleton from './CardSkeleton'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import Link from 'next/link'
-import { HighlightedCategory } from '@/components/types/Home'
+import { HighlightedCategory } from '@/types/Home'
 
 export default function Slider({ data }: { data: HighlightedCategory[]}) {
   return (

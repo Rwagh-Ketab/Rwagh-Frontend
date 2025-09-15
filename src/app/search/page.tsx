@@ -25,10 +25,7 @@ export const metadata: Metadata = {
     title: 'جستجوی کتاب | رواق',
     description: 'کتاب‌های مختلف را بر اساس قیمت، شهر و دسته‌بندی جستجو کنید و بهترین انتخاب را انجام دهید.',
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: false, follow: false },
 }
 
 function page() {

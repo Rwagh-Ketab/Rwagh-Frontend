@@ -1,4 +1,4 @@
-import { Article } from '@/components/types/article'
+import { Article } from '@/types/article'
 import BASE_URL from '@/const/config'
 import axios from 'axios'
 import { Metadata } from 'next'
@@ -57,7 +57,7 @@ export default async function Articles() {
   const articles: Article[] = res.data
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-3">
       {articles.map((post, index) => (
         <Link
           key={index}

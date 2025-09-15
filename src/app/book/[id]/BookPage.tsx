@@ -12,7 +12,7 @@ import Card from '../../../components/Home/slider/Card'
 import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
-import { Tbook } from '@/components/types/Book'
+import { Tbook } from '@/types/Book'
 import { NextSeo } from 'next-seo'
 
 export default function BookPage({ id }: { id: number }) {
@@ -31,7 +31,7 @@ export default function BookPage({ id }: { id: number }) {
         })
 
         console.log(data);
-        
+
 
         const relatedBookData = await axios.get(`${BASE_URL}/bookcase/books/${data.id}/related/`,
           { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
@@ -106,7 +106,7 @@ export default function BookPage({ id }: { id: number }) {
                 <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
                 <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
               </div>
-              <button className='text-[#00A693] text-xl/relaxed'>
+              <button className='text-green-1 text-xl/relaxed font-bold'>
                 {Number(data.sale_price).toLocaleString('fa-IR')} تومان
               </button>
             </div>
@@ -139,7 +139,7 @@ export default function BookPage({ id }: { id: number }) {
               </h2>
               <Link
                 href={`/search?category=${data.category}`}
-                className='text-[#00A693] light:text-gray-600 text-[12px] cursor-pointer hover:text-blue-500 transition-all duration-200'
+                className='text-green-1 light:text-gray-600 text-[12px] cursor-pointer transition-all duration-200'
               >
                 مشاهده‌همه {'>'}
               </Link>

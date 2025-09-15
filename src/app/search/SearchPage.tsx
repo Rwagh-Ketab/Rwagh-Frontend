@@ -16,7 +16,7 @@ import Head from 'next/head'
 import BASE_URL from '../../const/config'
 import { category } from '../post/category'
 import { province } from '../post/province'
-import { Tbook } from '@/components/types/Book'
+import { Tbook } from '@/types/Book'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import toPersianDigits from '@/toPersionDigit'
 import Empty from '../../assets/Empty/Empty'
@@ -165,9 +165,9 @@ const Infinite = () => {
                         <h3 className='text-lg font-semibold text-gray-800 dark:text-white'>{post.title}</h3>
                         <p className='text-sm text-gray-500 dark:text-gray-400'>{post.author}</p>
                       </div>
-                      <div className='flex justify-between items-end mt-2'>
+                      <div className='flex justify-between items-end mt-2 '>
                         <span className='text-xs px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full'>{post.province}</span>
-                        <span className='text-sm text-gray-700 dark:text-gray-300'>
+                        <span className='text-sm text-green-1'>
                           {toPersianDigits(String(post.sale_price))} <span className='text-xs'>تومان</span>
                         </span>
                       </div>

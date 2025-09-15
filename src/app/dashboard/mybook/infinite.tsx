@@ -7,7 +7,7 @@ import InfiniteScroll from 'react-infinite-scroll-component'
 import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
-import { Tbook } from '@/components/types/Book'
+import { Tbook } from '@/types/Book'
 
 
 const Infinite = () => {

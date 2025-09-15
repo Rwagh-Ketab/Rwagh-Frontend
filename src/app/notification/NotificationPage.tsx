@@ -1,5 +1,5 @@
 'use client'
-import { notifications } from '@/components/types/notification'
+import { notifications } from '@/types/notification'
 // Metadata export is not supported on client components; using <Head> below
 import Head from 'next/head'
 import BASE_URL from '@/const/config'
@@ -113,7 +113,7 @@ function NotificationPage() {
                 </span>
               </div>
               {notif.is_read ? (
-                <CheckCircle2 className="w-4 h-4 text-green-500 dark:text-green-400" />
+                <CheckCircle2 className="w-4 h-4 text-green-1" />
               ) : (
                 <Circle className="w-3 h-3 text-blue-600 dark:text-blue-400 fill-blue-600 dark:fill-blue-400" />
               )}

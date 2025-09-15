@@ -71,7 +71,7 @@ const Card: React.FC<CardProps> = ({
             <h2 className='text-[#979797] text-[9px] sm:text-[8px] dark:text-gray-400'>
               {province}
             </h2>
-            <div className='flex items-center mt-2 sm:mt-3 gap-1 text-[#556B2F] dark:text-lime-400'>
+            <div className='flex items-center mt-2 sm:mt-3 gap-1 text-[#556B2F]'>
               <h2 className='text-[12px] sm:text-[12px]'>
                 {Number(sale_price).toLocaleString('fa-IR')}
               </h2>

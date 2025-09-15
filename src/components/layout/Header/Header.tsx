@@ -11,8 +11,6 @@ import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { useTheme } from "next-themes";
@@ -37,6 +35,7 @@ import {
   BookOpen,
   Receipt,
   ArrowRight,
+  LogIn,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -105,8 +104,11 @@ export default function Header() {
     { href: "/", icon: <Home size={18} />, text: "خانه" },
     { href: "/search", icon: <Search size={18} />, text: "جستجو" },
     { href: "/cart", icon: <ShoppingCart size={18} />, text: "سبد خرید" },
-    { href: "/dashboard", icon: <User size={18} />, text: "پروفایل" },
   ];
+
+  if (!access) {
+    navLinks.unshift({ href: '/login', icon: <LogIn size={18} />, text: 'ورود به رواق' });
+  }
 
   // تابع برای خروج کاربر
   const handleLogout = () => {
@@ -129,7 +131,7 @@ export default function Header() {
         <meta property="og:url" content="https://yourdomain.com/" />
         <meta property="og:type" content="website" />
       </Head>
-      <header className="relative bg-[#556B2F] backdrop-blur border-b min-h-[30px] md:min-h-[120px]">
+      <header className="relative bg-green-1 backdrop-blur border-b min-h-[30px] md:min-h-[120px] md:mb-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Logo & Theme Toggle */}
           <div className="flex items-center gap-4">
@@ -144,7 +146,7 @@ export default function Header() {
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
-                      className="h-6 w-6 text-[#00A693]"
+                      className="h-6 w-6 text-gray-300"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -189,31 +191,29 @@ export default function Header() {
                     </ScrollArea>
                   </SheetContent>
                   :
-                  <SheetContent side="right" className="w-72 sm:w-80">
-                    <SheetHeader>
-                      <SheetTitle className="text-right flex justify-between items-center text">
-                        <Link href={'/'} onClick={() => {
-                          setOpen(false)
-                        }}>رواق
-                        </Link>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() =>
-                            setTheme(theme === "dark" ? "light" : "dark")
-                          }
-                        >
-                          <Moon className="dark:hidden" />
-                          <Sun className="hidden dark:inline-block" />
-                        </Button>
-                      </SheetTitle>
-                    </SheetHeader>
+                  <SheetContent side="right" className="w-72 sm:w-80 p-4">
+                    <div className="flex justify-between items-center">
+                      <Link href={'/'} key={-1} onClick={() => {
+                        setOpen(false)
+                      }}>رواق
+                      </Link>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() =>
+                          setTheme(theme === "dark" ? "light" : "dark")
+                        }
+                      >
+                        <Moon className="dark:hidden" />
+                        <Sun className="hidden dark:inline-block" />
+                      </Button>
+                    </div>
 
                     {/* بخش اطلاعات کاربر */}
                     {access && (
-                      <div className="mt-4 p-4 rounded-lg">
-                        <div className="flex justiy-between w-full">
-                          <div className="flex items-center gap-3 mb-3">
+                      <div className="border-b border-t p-1 py-3">
+                        <div className="flex justiy-between w-full mb-2">
+                          <div className="flex items-center gap-3">
                             <div className="w-12 h-12 bg-green-1 rounded-full flex items-center justify-center text-white">
                               {userData.profile ?
                                 <Image alt="عکس" src={userData.profile} width={48} height={48} className="rounded-full" />
@@ -229,8 +229,6 @@ export default function Header() {
                             </div>
                           </div>
                         </div>
-
-                        <Separator className="my-2" />
 
                         <div className="space-y-2 text-xs">
                           {userData.phone_number && (
@@ -254,6 +252,12 @@ export default function Header() {
                             </div>
                           )}
 
+                          {userData &&
+                            <button onClick={() => { setOpen(false) }}>
+                              <NotificationPopover />
+                            </button>
+                          }
+
                           <Link href={'/dashboard/mybook'} onClick={() => { setOpen(false) }} className="flex items-center gap-2">
                             <BookOpen size={14} className="text-green-1" />
                             <span>کتابهای من</span>
@@ -272,18 +276,23 @@ export default function Header() {
                     )}
 
                     <div className="mt-4 flex flex-col gap-3">
-                      {navLinks.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          onClick={() => {
-                            setOpen(false);
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
+                      {navLinks.map((link, index) => (
+                        <div
+                          key={index}
                         >
-                          {link.icon}
-                          {link.text}
-                        </Link>
+                          <Link
+                            href={link.href}
+                            onClick={() => {
+                              setOpen(false);
+                            }}
+                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
+                          >
+                            {link.icon}
+                            {link.text}
+                          </Link>
+                      {index == 0 && <Separator />}
+
+                        </div>
                       ))}
 
                       <button
@@ -293,24 +302,14 @@ export default function Header() {
                       </button>
                     </div>
                     <div className="mt-6 mx-3">
-                      {!access ? (
+                      {access && (
                         <Button
-                          onClick={() => {
-                            router.push("/login");
-                            setOpen(false);
-                          }}
-                          className="w-full  bg-[#00A693] hover:bg-[#008974]"
+                          onClick={handleLogout}
+                          className="w-full mt-3 bg-red-600 hover:bg-red-700 text-white text-xs"
+                          size="sm"
                         >
-                          ورود / ثبت‌نام
+                          خروج از حساب
                         </Button>)
-                        : (
-                          <Button
-                            onClick={handleLogout}
-                            className="w-full mt-3 bg-red-600 hover:bg-red-700 text-white text-xs"
-                            size="sm"
-                          >
-                            خروج از حساب
-                          </Button>)
                       }
                     </div>
                   </SheetContent>
@@ -365,12 +364,12 @@ export default function Header() {
               </div>
 
               {/* کادر جستجو */}
-              <div className="w-full md:w-[663px] flex border border-[#FAF9F6] dark:border-gray-700 rounded-xl justify-center ">
-                <div className="flex-1 flex ">
+              <div className="w-full md:w-[663px] flex border-2 rounded-4xl justify-center">
+                <div className="flex-1 flex">
                   <input
                     type="text"
-                    placeholder="جستجومحصولات"
-                    className="w-full text-[#EDE7D1] dark:text-white text-[12px] bg-transparent outline-none pr-4 placeholder:text-[#EDE7D1] dark:placeholder:text-gray-400"
+                    placeholder="جستوجو در رواق"
+                    className="w-full text-[#EDE7D1] dark:text-white text-[13px] bg-transparent outline-none pr-4 placeholder:text-gray-100 dark:placeholder:text-gray-400"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter')
                         if (saerchTerm)
@@ -382,12 +381,12 @@ export default function Header() {
                   />
                 </div>
 
-                <div className="flex justify-center items-center">
+                <div className="flex justify-center items-center text-[#EDE7D1]">
                   <button className="p-3" onClick={() => {
                     if (saerchTerm)
                       router.push(`/search?query=${saerchTerm}`)
                   }}>
-                    <Search size={20} color="#FAF9F6" />
+                    <Search size={20} />
                   </button>
                 </div>
               </div>
@@ -412,7 +411,8 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <div className="w-full h-10 bg-red-300 bg-cream dark:bg-black"></div>
+
+      {/* <div className="w-full h-10 bg-red-300 bg-cream dark:bg-black"></div> */}
 
       <Toaster position="top-left" />
       <Buttons_Main />

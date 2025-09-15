@@ -3,7 +3,7 @@ import BASE_URL from '../const/config';
 import Slider from '../components/Home/slider/Slider';
 import BookIntroduction from '@/components/Home/BookIntroduction';
 import Publication from '@/components/Home/Publication';
-import { HomeT } from '@/components/types/Home';
+import { HomeT } from '@/types/Home';
 import NewestBooks from '@/components/Home/NewestBooks';
 import Reviewers from '@/components/Home/reviewer/Reviewers';
 import type { Metadata } from 'next'

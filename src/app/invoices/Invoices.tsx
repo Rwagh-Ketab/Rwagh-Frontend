@@ -1,5 +1,5 @@
 'use client'
-import { invoices } from '@/components/types/Invoices'
+import { invoices } from '@/types/Invoices'
 // Metadata export is not supported on client components; using <Head> below
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
@@ -98,7 +98,7 @@ export default function InvoiceList() {
                                                 {' '}وضعیت :
                                             </h3>
                                             <span className={`font-medium ${invoice.status_display === 'پرداخت شده'
-                                                ? 'text-green-600 dark:text-green-400'
+                                                ? 'text-green-1'
                                                 : 'text-yellow-600 dark:text-yellow-400'
                                                 }`}>
                                                 {invoice.status_display}

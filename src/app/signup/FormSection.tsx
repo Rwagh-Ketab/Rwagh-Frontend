@@ -105,7 +105,7 @@ function FormSection() {
                 id="first_name"
                 placeholder="نام"
                 {...formik.getFieldProps("first_name")}
-                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.first_name && formik.errors.first_name ? "border-red-500" : ""}`}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-green-1 ${formik.touched.first_name && formik.errors.first_name ? "border-red-500" : ""}`}
               />
               {formik.touched.first_name && formik.errors.first_name && (
                 <p className="text-red-500 text-xs">{formik.errors.first_name}</p>
@@ -121,7 +121,7 @@ function FormSection() {
                 id="last_name"
                 placeholder="نام خانوادگی"
                 {...formik.getFieldProps("last_name")}
-                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.last_name && formik.errors.last_name ? "border-red-500" : ""}`}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-green-1 ${formik.touched.last_name && formik.errors.last_name ? "border-red-500" : ""}`}
               />
               {formik.touched.last_name && formik.errors.last_name && (
                 <p className="text-red-500 text-xs">{formik.errors.last_name}</p>
@@ -142,7 +142,7 @@ function FormSection() {
                   formik.setFieldValue("phone_number", englishValue)
                 }}
                 onBlur={formik.handleBlur}
-                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.phone_number && formik.errors.phone_number ? "border-red-500" : ""}`}
+                className={`rtl:text-xl rounded-lg focus-visible:ring-2 focus-visible:ring-green-1 ${formik.touched.phone_number && formik.errors.phone_number ? "border-red-500" : ""}`}
               />
               {formik.touched.phone_number && formik.errors.phone_number && (
                 <p className="text-red-500 text-xs">{formik.errors.phone_number}</p>
@@ -160,7 +160,7 @@ function FormSection() {
                 placeholder="••••••"
                 value={toPersianDigits(formik.values.password)}
                 onChange={(e) => formik.setFieldValue("password", e.target.value)}
-                className={`rtl:text-xl pr-10 rounded-lg focus-visible:ring-2 focus-visible:ring-[#00A693] ${formik.touched.password && formik.errors.password ? "border-red-500" : ""}`}
+                className={`rtl:text-xl pr-10 rounded-lg focus-visible:ring-2 focus-visible:ring-green-1 ${formik.touched.password && formik.errors.password ? "border-red-500" : ""}`}
               />
               <button
                 type="button"
@@ -178,7 +178,7 @@ function FormSection() {
             <Button
               type="submit"
               disabled={loading}
-              className="w-full text-white font-medium rounded-xl py-3 bg-gradient-to-r from-[#00A693] to-[#00947c] hover:opacity-90 transition shadow-md"
+              className="w-full text-white font-medium rounded-xl py-3 bg-green-1 hover:opacity-90 transition shadow-md"
             >
               {loading ? "در حال ثبت‌نام..." : "ثبت‌نام"}
             </Button>
@@ -198,7 +198,7 @@ function FormSection() {
           {/* Login Link */}
           <div className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
             حساب دارید؟{" "}
-            <Link href="/login" className="text-[#00A693] font-semibold hover:underline">
+            <Link href="/login" className="text-green-1 font-semibold hover:underline">
               وارد شوید
             </Link>
           </div>

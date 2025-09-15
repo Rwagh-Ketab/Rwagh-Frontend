@@ -14,7 +14,7 @@ import toast from 'react-hot-toast'
 import { condition } from './condition'
 import BASE_URL from '@/const/config'
 import ImageCropper from '../../components/post/Cropper/ImageCropper'
-import { TbookPost } from '@/components/types/Post'
+import { TbookPost } from '@/types/Post'
 
 
 const BookForm = () => {
@@ -271,7 +271,7 @@ const BookForm = () => {
                 placeholder='توضیحات درباره کتاب...'
                 {...formik.getFieldProps('description')}
                 rows={4}
-                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
               />
               {formik.errors.description && (
                 <p className='text-red-500 text-xs mt-1 text-right'>
@@ -288,10 +288,7 @@ const BookForm = () => {
         type='submit'
         whileTap={{ scale: 0.98 }}
         disabled={loading}
-        className={`w-full py-3 px-6 rounded-lg font-medium text-white transition-colors duration-200 ${loading
-          ? 'bg-green-500 cursor-not-allowed opacity-80'
-          : 'bg-green-600 hover:bg-green-700 shadow-md'
-          }`}
+        className={`w-full py-3 px-6 rounded-lg font-medium text-white transition-colors duration-200 bg-green-1`}
       >
         {loading ? (
           <div className='flex items-center justify-center space-x-2'>

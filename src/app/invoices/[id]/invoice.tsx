@@ -1,7 +1,7 @@
 'use client'
 import BuyerInvoice from '@/components/invoice/BuyerInvoice'
 import SellerInvoice from '@/components/invoice/SellerInvoice'
-import { invoice } from '@/components/types/Invoices'
+import { invoice } from '@/types/Invoices'
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import axios from 'axios'

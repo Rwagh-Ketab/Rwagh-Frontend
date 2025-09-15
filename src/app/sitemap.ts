@@ -1,4 +1,4 @@
-import { Article } from '@/components/types/article'
+import { Article } from '@/types/article'
 import BASE_URL from '@/const/config'
 import axios from 'axios'
 import type { MetadataRoute } from 'next'

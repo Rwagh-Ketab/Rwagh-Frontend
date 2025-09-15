@@ -18,11 +18,12 @@ export const metadata: Metadata = {
     title: "تماس با ما | رواق",
     description:
       "برای ارتباط با تیم رواق می‌توانید از ایمیل و تلگرام استفاده کنید.",
-    url: "https://yourwebsite.com/contact",
+    url: "https://rwagh.ir/contact",
     siteName: "رواق",
     locale: "fa_IR",
     type: "website",
   },
+  alternates: { canonical: 'https://rwagh.ir/contact' },
 }
 
 export default function ContactPage() {

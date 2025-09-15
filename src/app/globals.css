@@ -30,6 +30,14 @@ body {
   .text-green-1 {
     @apply text-[#556B2F];
   }
+
+  .border-green-1{
+    @apply border-[#556B2F]
+  }
+
+  .ring-green-1{
+    @apply ring-[#556B2F]
+  }
 }
 
 @theme inline {

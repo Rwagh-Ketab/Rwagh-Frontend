@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: 'یک کتابخانه آنلاین',
     url: 'https://rwagh.ir',
     siteName: 'رواق',
-    images: [{ url: 'https://yourdomain.com/og-image.jpg', width: 1200, height: 630, alt: 'رواق - کتابخانه آنلاین' }],
+    images: [{ url: 'https://rwagh.ir/icon.png', width: 1200, height: 630, alt: 'رواق - کتابخانه آنلاین' }],
     locale: 'fa_IR',
     type: 'website',
   },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'رواق - کتابخانه آنلاین',
     description: 'رواق یک کتابخانه آنلاین ...',
-    images: ['https://yourdomain.com/og-image.jpg'],
+    images: ['https://rwagh.ir/icon.png'],
   },
   alternates: { canonical: 'https://rwagh.ir/' },
 }

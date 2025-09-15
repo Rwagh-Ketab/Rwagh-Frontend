@@ -1,4 +1,4 @@
-import { reviewer } from '@/components/types/Home'
+import { reviewer } from '@/types/Home'
 import Image from 'next/image'
 import React from 'react'
 

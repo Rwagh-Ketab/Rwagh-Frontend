@@ -2,9 +2,8 @@
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef, useContext } from 'react'
 import Link from 'next/link'
-import { House, Plus, Search, ShoppingCart, User } from 'lucide-react'
-import NotificationPopover from './NotificationPopover'
 import { AppContext } from '@/context/AppContext'
+import { Plus } from 'lucide-react'
 
 export default function Buttons_Main() {
   const [hidden, setHidden] = useState(false)
@@ -19,18 +18,6 @@ export default function Buttons_Main() {
       lastYRef.current = y
     }
   })
-
-  // ✅ تب‌ها رو بر اساس access بساز
-  const tabs = [
-    { id: 'home', com: <House />, href: '/' },
-    ...(access
-      ? [{ id: 'notifications', com: <NotificationPopover />, href: '/notification' }]
-      : []),
-    { id: 'cart', com: <ShoppingCart />, href: '/cart' },
-    { id: 'search', com: <Search />, href: '/search' },
-    { id: 'profile', com: <User />, href: '/dashboard' }
-
-  ]
 
   return (
     <motion.div
@@ -53,18 +40,6 @@ export default function Buttons_Main() {
             <Plus className="w-5 h-5" />
           </Link>
         )}
-
-        <motion.div className='flex items-center justify-around relative px-6 py-4 bg-white dark:bg-black'>
-          {tabs.map((tab, index) => (
-            tab.href != '/notification' ?
-              <Link href={tab.href} key={index}>
-                {tab.com}
-              </Link> :
-              <div key={index}>
-                {tab.com}
-              </div>
-          ))}
-        </motion.div>
       </div>
     </motion.div>
   )

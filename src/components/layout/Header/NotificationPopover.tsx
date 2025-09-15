@@ -1,5 +1,5 @@
 'use client'
-import { notifications } from "@/components/types/notification"
+import { notifications } from "@/types/notification"
 import {
   Popover,
   PopoverContent,
@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/popover"
 import { AppContext } from "@/context/AppContext"
 import axios from "axios"
-import { Bell } from "lucide-react"
+import { ArrowRight, Bell } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useContext, useEffect, useState } from "react"
@@ -127,18 +127,26 @@ export default function NotificationPopover() {
             </div>
           </PopoverContent>
         </Popover>
-        <Link href="/notification" className="md:hidden relative" onClick={() => {
-          setUnreadCount(0)
-        }}>
-          <Bell className="text-black md:text-[#FAF9F6] dark:text-white" size={20} />
+        <Link
+          href="/notification"
+          onClick={() => setUnreadCount(0)}
+          className="flex items-center gap-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition relative"
+        >
+          <Bell size={14} className="text-green-1" />
+          <span className="text-sm font-medium">اعلان‌ها</span>
+          <ArrowRight size={10} />
+
           {unreadCount > 0 && (
-            <span className="absolute -top-2 -right-2 flex items-center justify-center 
-            w-5 h-5 rounded-full bg-red-600 text-white dark:text-white 
-            text-[11px] font-medium leading-none">
+            <span
+              className="absolute -top-1 -right-1 flex items-center justify-center
+      w-5 h-5 rounded-full bg-red-600 text-white dark:text-white
+      text-[11px] font-medium leading-none"
+            >
               {unreadCount.toLocaleString("fa-IR")}
             </span>
           )}
-        </Link >
+        </Link>
+
       </>
     );
   else

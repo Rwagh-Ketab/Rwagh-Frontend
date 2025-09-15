@@ -10,7 +10,7 @@ import { motion } from 'framer-motion'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import ImageCropper from '../../components/post/Cropper/ImageCropper'
-import { TbookPost } from '@/components/types/Post'
+import { TbookPost } from '@/types/Post'
 import { Button } from "@/components/ui/button"
 import {
   Drawer,

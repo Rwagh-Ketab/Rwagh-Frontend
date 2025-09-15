@@ -1,15 +1,36 @@
 'use client'
 import React from 'react'
 import { FaTelegram } from 'react-icons/fa'
-import { Instagram, Mail, Phone, Send } from 'lucide-react'
+import {
+  ArrowUp,
+  ArrowUp01,
+  ArrowUpAZ,
+  ArrowUpCircle,
+  ArrowUpDownIcon,
+  ArrowUpFromDot,
+  ArrowUpFromDotIcon,
+  ArrowUpToLine,
+  Instagram,
+  Mail,
+  Phone,
+  Send
+} from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default function Footer () {
   return (
     <footer className='w-full min-h-[278px] bg-[#556B2F] relative md:mt-24 mt-[700px]'>
-      <div className=' absolute bottom-10 opacity-70 flex justify-center w-full'>
+      <div className=' absolute bottom-10 opacity-70 flex justify-center w-full flex justify-center items-center gap-3'>
+        <Button
+          size={'icon'}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className='border-1 border-[#FFFFFF]'
+        >
+          <ArrowUpFromDotIcon className='text-[#FFFFFF] dark:text-black'/>
+        </Button>
         <h1 className='text-[14px] text-[#FFFFFF]'>
           تمامی حقوق مادی و معنوی برای رواق محفوظ است
         </h1>
@@ -102,8 +123,20 @@ export default function Footer () {
                 />
               </Link>
 
-              <Link referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'>
-                <Image width={50} height={50} referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb' alt='' style='cursor:pointer' code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'/>
+              <Link
+                referrerpolicy='origin'
+                target='_blank'
+                href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+              >
+                <Image
+                  width={50}
+                  height={50}
+                  referrerpolicy='origin'
+                  src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                  alt=''
+                  style='cursor:pointer'
+                  code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                />
               </Link>
             </div>
           </div>
@@ -127,11 +160,8 @@ export default function Footer () {
         </div>
       </div>
 
-      <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className='absolute right-2 md:right-10 md:bottom-30 bottom-8 w-[36px] h-[36px] flex items-center justify-center rounded-xl border-1 border-white text-[20px] text-white shadow-lg hover:bg-[#345e36] transition-colors z-50'
-      >
-        ↑
+      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <ArrowUpCircle />
       </button>
     </footer>
   )
