@@ -20,7 +20,7 @@ export async function generateMetadata(
         data.sale_price
       ).toLocaleString("fa-IR")} تومان`;
 
-    const canonicalUrl = `https://yourwebsite.com/book/${id}`;
+    const canonicalUrl = `https://rwagh.ir/book/${id}`;
 
     return {
       title: data.title,
@@ -43,7 +43,7 @@ export async function generateMetadata(
             },
           ]
           : [],
-        siteName: "فروشگاه کتاب شما",
+        siteName: "رواق",
       },
       twitter: {
         card: data.front_image_details?.image ? "summary_large_image" : "summary",
@@ -64,5 +64,21 @@ export async function generateMetadata(
 // ✅ Server Component Wrapper
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <BookPage id={Number(id)} />;
+  return <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: 'کتاب',
+          sku: id,
+          brand: { '@type': 'Brand', name: 'رواق' },
+          offers: { '@type': 'Offer', priceCurrency: 'IRR' }
+        })
+      }}
+    />
+    <BookPage id={Number(id)} />
+  </>
+  ;
 }

@@ -39,13 +39,9 @@ export default function Buttons_Main() {
       onFocusCapture={hidden ? () => setHidden(false) : undefined}
       variants={{
         visible: { y: 0, opacity: 1 },
-        hidden: { y: '100%', opacity: 0.9 }
+        hidden: { y: 200, opacity: 0.5 }
       }}
-      transition={{
-        type: 'spring',
-        damping: 20,
-        stiffness: 300
-      }}
+      transition={{duration:.2}}
       className='md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full justify-center border'
     >
       <div className='relative w-full'>

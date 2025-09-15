@@ -101,6 +101,10 @@ export default function Footer () {
                   className='text-gray-600 dark:text-gray-300'
                 />
               </Link>
+
+              <Link referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'>
+                <Image width={50} height={50} referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb' alt='' style='cursor:pointer' code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'/>
+              </Link>
             </div>
           </div>
 

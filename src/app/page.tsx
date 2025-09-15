@@ -6,14 +6,37 @@ import Publication from '@/components/Home/Publication';
 import { HomeT } from '@/components/types/Home';
 import NewestBooks from '@/components/Home/NewestBooks';
 import Reviewers from '@/components/Home/reviewer/Reviewers';
+import type { Metadata } from 'next'
+
+export const revalidate = 3600
+
+export const metadata: Metadata = {
+  title: 'رواق | کتابخانه آنلاین رواق',
+  description: 'رواق؛ خرید و فروش کتاب‌های نو و دست‌دوم، مقالات و نقد کتاب. ارسال سریع و جستجوی پیشرفته.',
+  alternates: { canonical: 'https://rwagh.ir/' },
+  openGraph: {
+    title: 'رواق | کتابخانه آنلاین رواق',
+    description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
+    url: 'https://rwagh.ir/',
+    siteName: 'رواق',
+    locale: 'fa_IR',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'رواق | کتابخانه آنلاین',
+    description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
+  },
+}
 
 export default async function Home() {
-  const res = await fetch(`${BASE_URL}/bookcase/home/`, { cache: 'no-cache' })
+  const res = await fetch(`${BASE_URL}/bookcase/home/`, { next: { revalidate } })
   const home: HomeT = await res.json()
 
   return (
     <>
       <div className="overflow-hidden mx-auto">
+        <h1 className='sr-only'>رواق | کتابخانه آنلاین رواق</h1>
         <div className='my-3'>
           {home?.boost_books && (
             <ImageBottomHeader data={home.boost_books} />
@@ -49,6 +72,23 @@ export default async function Home() {
           </div>
         )}
       </div>
+      
+      {/* JSON-LD Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'رواق',
+            url: 'https://rwagh.ir/',
+            logo: 'https://rwagh.ir/icon.png',
+            sameAs: [
+              'https://t.me/rwagh',
+            ],
+          }),
+        }}
+      />
     </>
   );
 }

@@ -16,11 +16,12 @@ export async function generateMetadata(
     return {
         title: article.title,
         description: article.excerpt || article.content.slice(0, 160),
+        keywords: ['مقاله', 'فرهنگ', 'ادبیات', 'اجتماعی', 'رواق'],
         openGraph: {
             title: article.title,
             description: article.excerpt || article.content.slice(0, 160),
-            url: `${BASE_URL}/rwagh/articles/${id}`,
-            siteName: 'Rwagh',
+            url: `https://rwagh.ir/article/${id}`,
+            siteName: 'رواق',
             images: article.cover
                 ? [
                     {
@@ -40,6 +41,14 @@ export async function generateMetadata(
             description: article.excerpt || article.content.slice(0, 160),
             images: article.cover ? [article.cover] : [],
         },
+        robots: {
+            index: true,
+            follow: true,
+        },
+        alternates: { canonical: `https://rwagh.ir/article/${id}` },
+        authors: article.author
+            ? [{ name: `${article.author.first_name} ${article.author.last_name}` }]
+            : [],
     };
 }
 
@@ -52,6 +61,19 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify({
+                        '@context': 'https://schema.org',
+                        '@type': 'Article',
+                        headline: article.title,
+                        datePublished: article.created_at,
+                        image: article.cover ? [article.cover] : [],
+                        publisher: { '@type': 'Organization', name: 'رواق' }
+                    })
+                }}
+            />
             <main
                 dir="rtl"
                 lang="fa"

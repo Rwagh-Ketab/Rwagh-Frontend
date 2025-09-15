@@ -119,7 +119,7 @@ export function UserPopover({
                             <ArrowRight size={12} />
                         </Link>
 
-                        <Link href="/dashboard/mybook" className="flex items-center gap-2 hover:underline">
+                        <Link href="/post" className="flex items-center gap-2 hover:underline">
                             <BookCheck size={16} className="text-green-1" />
                             <span className="font-medium">افزودن کتاب جدید</span>
                             <ArrowRight size={12} />
