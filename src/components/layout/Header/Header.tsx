@@ -125,7 +125,6 @@ export default function Header() {
   return (
     <div>
       <Head>
-        <title>خانه | رواق</title>
         <meta name="description" content="خرید محصولات و کتاب‌های دیجیتال در رواق" />
         <meta name="keywords" content="کتاب، آموزش، محصولات دیجیتال، رواق" />
         <link rel="canonical" href="https://yourdomain.com/" />

@@ -33,7 +33,7 @@ function FormSection() {
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
-  const { setAccess } = useContext(AppContext)
+  const { setAccess, setUser } = useContext(AppContext)
   const router = useRouter()
 
   const formik = useFormik<FormValues>({
@@ -50,12 +50,13 @@ function FormSection() {
 
 
       try {
-        const response = await axios.post(`${BASE_URL}/auth/login/`, values, {
+        const { data } = await axios.post(`${BASE_URL}/auth/login/`, values, {
           headers: { 'Content-Type': 'application/json' }
         })
 
-        setAccess(response.data.access)
-        localStorage.setItem('refresh', response.data.refresh)
+        setAccess(data.access)
+        localStorage.setItem('refresh', data.refresh)
+        setUser(data.user)
         router.push('/')
       } catch (error) {
         setError(true)
@@ -81,7 +82,7 @@ function FormSection() {
 
           {/* Phone Number Field */}
           <div className='flex flex-col space-y-1 rtl:text-right'>
-            
+
             <Input
               id='phone_number'
               type='text'
