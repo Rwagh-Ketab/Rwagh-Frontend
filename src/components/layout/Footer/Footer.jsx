@@ -1,6 +1,5 @@
 'use client'
 import React from 'react'
-import { FaTelegram } from 'react-icons/fa'
 import { ArrowUpFromDotIcon, Mail, Send } from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
@@ -104,13 +103,12 @@ export default function Footer () {
                 href='https://t.me/mahdihassanie'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
-                <FaTelegram
+                {/* <Telegra
                   size={18}
                   className='text-gray-600 dark:text-gray-300'
-                />
-              </Link>
-
-              <Link
+                /> */}
+              </Link>{' '}
+              {/* <Link
                 referrerpolicy='origin'
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
@@ -124,7 +122,7 @@ export default function Footer () {
                   style='cursor:pointer'
                   code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                 />
-              </Link>
+              </Link> */}
             </div>
           </div>
 

@@ -17,7 +17,6 @@ function Images_bottom_Header({ data }: { data: Tbook[] }) {
         dir="rtl"
         slidesPerView="auto"
         spaceBetween={0}
-        initialSlide={1}
         navigation={{
           nextEl: '.custom-next',
           prevEl: '.custom-prev',

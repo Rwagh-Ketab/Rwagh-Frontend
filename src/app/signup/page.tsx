@@ -1,4 +1,3 @@
-import './signUpCss.css'
 import FormSection from './FormSection'
 import type { Metadata } from 'next'
 

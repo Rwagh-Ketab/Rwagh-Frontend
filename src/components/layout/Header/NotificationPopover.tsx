@@ -12,7 +12,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useContext, useEffect, useState } from "react"
 
-export default function NotificationPopover() {
+export default function NotificationPopover({ setOpenSheet }: { setOpenSheet: React.Dispatch<React.SetStateAction<boolean>> }) {
 
   const [notifications, setNotifications] = useState<notifications>([])
   const [unreadCount, setUnreadCount] = useState<number>(0)
@@ -72,6 +72,7 @@ export default function NotificationPopover() {
               className="relative md:p-1 hidden md:flex rounded-xl md:border-[1px] md:border-[#FAF9F6] md:dark:border-gray-700 md:size-[32px] md:justify-center md:items-center"
               onClick={() => {
                 setUnreadCount(0);
+                setOpenSheet(false)
                 setOpen(true);
                 fetchMarkNotification();
               }}
@@ -129,7 +130,10 @@ export default function NotificationPopover() {
         </Popover>
         <Link
           href="/notification"
-          onClick={() => setUnreadCount(0)}
+          onClick={() => {
+            setUnreadCount(0)
+            setOpenSheet(false)
+          }}
           className="flex items-center md:hidden gap-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition relative"
         >
           <Bell size={20} />

@@ -52,7 +52,7 @@ export default function UserInfo() {
                     {/* کد پستی */}
                     <div className="space-y-1">
                         <h4 className="text-gray-500 font-medium mx-3">کد پستی</h4>
-                        <p className="border-b border-border p-2 rounded-sm bg-background">
+                        <p className="border-border p-2 rounded-sm bg-background">
                             {user?.postal_code || "—"}
                         </p>
                     </div>

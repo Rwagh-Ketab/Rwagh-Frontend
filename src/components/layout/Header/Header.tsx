@@ -84,7 +84,8 @@ export default function Header() {
   }
 
   useEffect(() => {
-    fetchUserData()
+    if (access)
+      fetchUserData()
   }, [access])
 
 
@@ -116,6 +117,7 @@ export default function Header() {
   // تابع برای خروج کاربر
   const handleLogout = () => {
     localStorage.removeItem("refresh");
+    localStorage.removeItem('access')
     setAccess('');
     setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' });
     setOpen(false);
@@ -230,7 +232,7 @@ export default function Header() {
                         {/* اطلاعات کاربر */}
                         {access && (
                           <>
-                            <Link href={'/dashboard'} onClick={()=>{setOpen(false)}} className="flex justify-between items-center w-full mb-2">
+                            <Link href={'/dashboard'} onClick={() => { setOpen(false) }} className="flex justify-between items-center w-full mb-2">
                               <div className="flex items-center gap-3">
                                 <div className="size-[40px] bg-green-500 rounded-full flex items-center justify-center overflow-hidden">
                                   {user?.profile ? (
@@ -262,9 +264,7 @@ export default function Header() {
                               <h2 className="text-xs text-gray-400">(موجودی 0 تومان)</h2>
                             </div>
 
-                            <button onClick={() => setOpen(false)}>
-                              <NotificationPopover />
-                            </button>
+                            <NotificationPopover setOpenSheet={setOpen}/>
 
                             <Separator />
                           </>
@@ -406,7 +406,7 @@ export default function Header() {
               </div>
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <NotificationPopover />
+                <NotificationPopover setOpenSheet={setOpen}/>
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>

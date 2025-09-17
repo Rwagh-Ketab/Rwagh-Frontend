@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { AppContext } from './AppContext'
 import { User } from '@/types/User'
 
@@ -8,8 +8,13 @@ export default function MainLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const [access, setAccess] = useState<string>('')
+  const [access, setAccess] = useState<string | undefined | null>()
   const [user, setUser] = useState<User | null>(null)
+
+  useEffect(() => {
+    setAccess(localStorage.getItem('access'))
+  }, [])
+
 
   return (
     <AppContext.Provider

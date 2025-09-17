@@ -13,7 +13,6 @@ import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Tbook } from '@/types/Book'
-import { NextSeo } from 'next-seo'
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tbook>()
@@ -51,49 +50,9 @@ export default function BookPage({ id }: { id: number }) {
 
   if (!data) return <div>کتاب پیدا نشد</div>
 
-  // ایجاد خلاصه کوتاه برای متا تگ‌ها
-  const shortDescription = data.description?.substring(0, 160) || `کتاب ${data.title} نوشته ${data.author} با قیمت ${Number(data.sale_price).toLocaleString('fa-IR')} تومان`;
-  const canonicalUrl = `https://yourwebsite.com/book/${id}`;
-
   return (
     <>
-      <NextSeo
-        title={`${data.title} - ${data.author}`}
-        description={shortDescription}
-        canonical={canonicalUrl}
-        openGraph={{
-          type: 'book',
-          url: canonicalUrl,
-          title: data.title,
-          description: shortDescription,
-          images: data.front_image_details?.image ? [
-            {
-              url: data.front_image_details.image,
-              width: 400,
-              height: 600,
-              alt: data.title,
-            },
-          ] : [],
-          site_name: 'فروشگاه کتاب شما',
-          book: {
-            authors: [data.author],
-            isbn: data.id.toString(),
-            releaseDate: data.publish_year?.toString(),
-            tags: [data.category_title, data.author],
-          }
-        }}
-        twitter={{
-          handle: '@handle',
-          site: '@site',
-          cardType: data.front_image_details?.image ? 'summary_large_image' : 'summary',
-        }}
-        additionalMetaTags={[
-          {
-            name: 'keywords',
-            content: `کتاب, ${data.title}, ${data.author}, ${data.category_title}, کتاب دست دوم`,
-          },
-        ]}
-      />
+
 
       <div className='md:pt-12 relative border-b dark:bg-black bg-cream dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
         <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
