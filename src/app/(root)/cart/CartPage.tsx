@@ -3,11 +3,11 @@
 
 import axios from "axios"
 import { useContext, useEffect, useState } from "react"
-import { AppContext } from "../../context/AppContext"
+import { AppContext } from "@/context/AppContext"
 import Image from "next/image"
 import { ArrowLeft, Store, Trash2 } from 'lucide-react'
 import Link from "next/link"
-import loading_img from '../../assets/loading.svg'
+import loading_img from '@/assets/loading.svg'
 import BASE_URL from "@/const/config"
 import EmptyComponent from "@/assets/Empty/Empty"
 

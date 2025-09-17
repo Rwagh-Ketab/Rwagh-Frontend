@@ -1,11 +1,16 @@
-import React from "react";
+import { User } from '@/types/User'
+import React from 'react'
 
 export type contextT = {
-  access: string;
-  setAccess: React.Dispatch<React.SetStateAction<string>>;
-};
+  access: string
+  setAccess: React.Dispatch<React.SetStateAction<string>>
+  user: User | null
+  setUser: React.Dispatch<React.SetStateAction<User | null>>
+}
 
 export const AppContext = React.createContext<contextT>({
-  access: "",
+  access: '',
   setAccess: () => {},
-});
+  user: null,
+  setUser: () => {}
+})

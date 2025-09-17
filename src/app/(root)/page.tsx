@@ -1,6 +1,6 @@
-import ImageBottomHeader from '../components/Home/Images_bottom_Header';
-import BASE_URL from '../const/config';
-import Slider from '../components/Home/slider/Slider';
+import ImageBottomHeader from '../../components/Home/Images_bottom_Header';
+import BASE_URL from '../../const/config';
+import Slider from '../../components/Home/slider/Slider';
 import BookIntroduction from '@/components/Home/BookIntroduction';
 import Publication from '@/components/Home/Publication';
 import { HomeT } from '@/types/Home';

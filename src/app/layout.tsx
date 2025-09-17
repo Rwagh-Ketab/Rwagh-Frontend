@@ -2,8 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Providers } from './Provider'
 import MainLayout from '../context/MainLayout'
-import Header from '../components/layout/Header/Header'
-import Footer from '../components/layout/Footer/Footer'
+import Header from '@components/layout/Header/Header'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rwagh.ir'),
@@ -33,15 +32,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fa" suppressHydrationWarning>
       <body className="max-w-[1440px] mx-auto bg-[#FAF9F6] dark:bg-black">
-        <Providers>
-          <MainLayout>
-            <div className='border-x-0 md:border-x-2'>
-              <Header />
-              {children}
-              <Footer />
-            </div>
-          </MainLayout>
-        </Providers>
+          <Providers>
+            <MainLayout>
+              <div className='border-x-0 md:border-x-2'>
+                <Header />
+                {children}
+              </div>
+            </MainLayout>
+          </Providers>
       </body>
     </html>
   )

@@ -28,10 +28,6 @@ const validationSchema = Yup.object().shape({
     .required("نام الزامی است")
     .min(3, "نام باید حداقل ۳ کاراکتر باشد")
     .max(20, "نام نمی‌تواند بیشتر از ۲۰ کاراکتر باشد"),
-  last_name: Yup.string()
-    .required("نام خانوادگی الزامی است")
-    .min(3, "نام خانوادگی باید حداقل ۳ کاراکتر باشد")
-    .max(20, "نام خانوادگی نمی‌تواند بیشتر از ۲۰ کاراکتر باشد"),
   address_line: Yup
     .string()
     .max(250, "آدرس نمی‌تواند بیشتر از ۲۵۰ کاراکتر باشد."),
@@ -40,40 +36,17 @@ const validationSchema = Yup.object().shape({
     .matches(/^\d{10}$/, "کد پستی باید دقیقا ۱۰ رقم باشد.")
 })
 
-export function Dialog_update({
-  first_name,
-  last_name,
-  setData,
-  postal_code,
-  address_line,
-}: {
-  first_name?: string
-  last_name?: string
-  profile?: string
-  postal_code?: string
-  address_line?: string
-  setData: React.Dispatch<
-    React.SetStateAction<{
-      first_name: string
-      last_name: string
-      phone_number: string
-      address_line: string
-      postal_code: string
-      profile: string
-    }>
-  >
-}) {
+export function Dialog_update() {
   const [loading, setLoading] = useState(false)
   const [errors_, setError] = useState<string[]>()
-  const { access } = useContext(AppContext)
+  const { access, user, setUser } = useContext(AppContext)
   const [open, setOpen] = useState(false)
 
   const formik = useFormik({
     initialValues: {
-      first_name: first_name || "",
-      last_name: last_name || "",
-      postal_code: postal_code || '',
-      address_line: address_line || ""
+      first_name: user?.first_name || "",
+      postal_code: user?.postal_code || '',
+      address_line: user?.address_line || ""
     },
     enableReinitialize: true,
     validationSchema,
@@ -82,7 +55,6 @@ export function Dialog_update({
       setError(undefined)
 
       console.log(values);
-
 
       try {
         const res = await axios.patch(`${BASE_URL}/account/me/`, values, {
@@ -94,14 +66,27 @@ export function Dialog_update({
 
         console.log(res);
 
-        setData(pre => ({
-          first_name: values.first_name,
-          last_name: values.last_name,
-          phone_number: res.data.phone_number,
-          postal_code: values.postal_code,
-          address_line: values.address_line,
-          profile: pre.profile
-        }))
+        setUser(pre => {
+          if (pre)
+            return {
+              first_name: values.first_name,
+              last_name: '',
+              phone_number: res.data.phone_number,
+              postal_code: values.postal_code,
+              address_line: values.address_line,
+              profile: pre.profile
+            }
+          else
+            return {
+              first_name: values.first_name,
+              last_name: '',
+              phone_number: res.data.phone_number,
+              postal_code: values.postal_code,
+              address_line: values.address_line,
+              profile: ''
+            }
+        }
+        )
 
         setOpen(false)
       } catch (error) {
@@ -125,13 +110,14 @@ export function Dialog_update({
   return (
     <Dialog open={open} onOpenChange={setOpen} modal={false}>
       <DialogTrigger asChild>
-        <Pen size={12} color="#556B2F" />
+        <Pen size={15} color="#556B2F" />
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-md rtl text-right">
+
         <DialogHeader>
-          <DialogTitle className="text-2xl text-foreground">ویرایش اطلاعات</DialogTitle>
-          <DialogDescription className="text-muted-foreground">
+          <DialogTitle className="text-2xl text-foreground text-right">ویرایش اطلاعات</DialogTitle>
+          <DialogDescription className="text-muted-foreground text-right">
             لطفاً اطلاعات مورد نظر را وارد کرده و روی ذخیره کلیک کنید.
           </DialogDescription>
         </DialogHeader>
@@ -151,23 +137,6 @@ export function Dialog_update({
             />
             {formik.touched.first_name && formik.errors.first_name && (
               <p className="text-sm text-red-500">{formik.errors.first_name}</p>
-            )}
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="last_name" className="text-foreground">
-              نام خانوادگی
-            </Label>
-            <Input
-              id="last_name"
-              name="last_name"
-              value={formik.values.last_name}
-              onChange={formik.handleChange}
-              className="bg-background border-muted text-foreground"
-              placeholder="مثلاً رضایی"
-            />
-            {formik.touched.last_name && formik.errors.last_name && (
-              <p className="text-sm text-red-500">{formik.errors.last_name}</p>
             )}
           </div>
 
@@ -215,8 +184,8 @@ export function Dialog_update({
             </div>
           )}
 
-          <DialogFooter className="pt-4 gap-2 flex-row-reverse">
-            <Button type="submit" disabled={loading} className="bg-[#00A693] text-white hover:bg-[#00998a]">
+          <DialogFooter className="pt-4 gap-2 flex-row-reverse text-right w-full">
+            <Button type="submit" disabled={loading} className="bg-[#00A693] text-white hover:bg-[#00998a] w-[50%]">
               {loading ? (
                 <span className="flex items-center gap-2">
                   <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />
@@ -227,13 +196,13 @@ export function Dialog_update({
               )}
             </Button>
             <DialogClose asChild>
-              <Button variant="outline" type="button">
+              <Button variant="outline" type="button" className="w-[50%]">
                 انصراف
               </Button>
             </DialogClose>
           </DialogFooter>
         </form>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   )
 }

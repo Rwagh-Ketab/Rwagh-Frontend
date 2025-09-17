@@ -22,7 +22,8 @@
     "paths": {
       "@/*": ["./src/*"],
       "@shared/*": ["./src/shared/*"],
-      "@types/*": ["./src/components/types/*"]
+      "@types/*": ["./src/components/types/*"],
+      "@components/*" : ["./src/components/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/components/Header/Drawer.jsx", "src/app/notification/page.tsx"],

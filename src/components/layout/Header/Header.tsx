@@ -29,34 +29,37 @@ import {
   Phone,
   Gift,
   Percent,
-  MapPin,
-  Mail,
-  PhoneCall,
   BookOpen,
   Receipt,
-  ArrowRight,
   LogIn,
+  ChevronRight,
+  ChevronLeft,
+  Wallet,
+  LogOut,
+  Headset,
+  FileText,
+  BookOpenCheck,
+  Store,
+  LogInIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { category } from "@/app/post/category";
+import { category } from "@/app/(root)/post/category";
 import Head from "next/head";
 import Image from "next/image";
 import LOGO from '../../../assets/iconTransparent.png'
 import NotificationPopover from "./NotificationPopover";
 import toPersianDigits from "@/toPersionDigit";
-import { Dialog_update } from "@/components/dashboard/Dialog_update";
 import { UserPopover } from "@/components/dashboard/UserPopover";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const { setAccess, access } = useContext(AppContext);
+  const { setAccess, access, setUser, user } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
   const { theme, setTheme } = useTheme();
   const [saerchTerm, setSearchTerm] = useState('')
   const router = useRouter();
-  const [userData, setUserData] = useState<{ first_name: string, phone_number: string, last_name: string, profile: string, address_line: string, postal_code: string }>({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' })
 
   const fetchRefreshToken = async () => {
     try {
@@ -76,7 +79,7 @@ export default function Header() {
     await axios.get(`${BASE_URL}/account/me/`, {
       headers: { Authorization: `Bearer ${access}` }
     }).then(({ data }) => {
-      setUserData(data)
+      setUser(data)
     });
   }
 
@@ -114,7 +117,7 @@ export default function Header() {
   const handleLogout = () => {
     localStorage.removeItem("refresh");
     setAccess('');
-    setUserData({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' });
+    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' });
     setOpen(false);
     router.push("/");
   };
@@ -162,9 +165,9 @@ export default function Header() {
                 </SheetTrigger>
                 {openCategories
                   ?
-                  <SheetContent side="right" className="w-72 sm:w-80">
+                  <SheetContent side="right" className="w-60 sm:w-80">
                     <div className="w-full flex justify-between items-center relative">
-                      <h4 className="text-sm mt-3 px-4 font-medium text-right">لیست دسته بندی</h4>
+                      <h4 className="text-[12px] mt-3 px-4 font-medium text-right">لیست دسته بندی</h4>
                       <button className="text-[20px] absolute top-4 left-5" onClick={() => { setOpenCategories(false) }}><MoveLeft size={15} /></button>
                     </div>
                     <Separator />
@@ -178,141 +181,153 @@ export default function Header() {
                               setOpenCategories(false)
                               setOpen(false)
                             }}
-                            className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
+                            className="flex items-center gap-2 text-[12px] text-gray-700 dark:text-gray-200 px-4 py-1 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
                           >
                             {item.display_name}
                           </Link>
                         ))}
                       </div>
                       <button
-                        className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-sm w-full"
+                        className="flex items-center justify-between px-4 py-2 rounded-md hover:bg-muted transition text-[12px] w-full"
                       >
                       </button>
                     </ScrollArea>
                   </SheetContent>
                   :
-                  <SheetContent side="right" className="w-72 sm:w-80 p-4">
-                    <div className="flex justify-between items-center">
-                      <Link href={'/'} key={-1} onClick={() => {
-                        setOpen(false)
-                      }}>رواق
-                      </Link>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() =>
-                          setTheme(theme === "dark" ? "light" : "dark")
-                        }
-                      >
-                        <Moon className="dark:hidden" />
-                        <Sun className="hidden dark:inline-block" />
-                      </Button>
-                    </div>
+                  <SheetContent side="right" className="min-h-full w-65 p-4">
+                    <ScrollArea dir="rtl" className="h-[calc(100vh-2rem)]">
+                      <div className="flex flex-col gap-4">
 
-                    {/* بخش اطلاعات کاربر */}
-                    {access && (
-                      <div className="border-b border-t p-1 py-3">
-                        <div className="flex justiy-between w-full mb-2">
-                          <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 bg-green-1 rounded-full flex items-center justify-center text-white">
-                              {userData.profile ?
-                                <Image alt="عکس" src={userData.profile} width={48} height={48} className="rounded-full" />
-                                : <User size={20} />
-                              }
-                            </div>
-                            <div>
-                              <h3 className="font-medium text-sm">{userData.first_name} {userData.last_name}</h3>
-                              <div className="text-xs text-gray-500 dark:text-gray-400 flex justify-center items-center gap-1">
-                                <p>خوش آمدید</p>
-                                <Dialog_update address_line={userData.address_line} first_name={userData.first_name} last_name={userData.last_name} postal_code={userData.postal_code} profile={userData.profile} setData={setUserData} />
-                              </div>
-                            </div>
+                        {/* هدر */}
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2">
+                            <button onClick={() => setOpen(false)}>
+                              <ChevronRight size={18} className="text-gray-500" />
+                            </button>
+                            <Link href="/" className="text-xl font-bold" onClick={() => setOpen(false)}>
+                              رواق
+                            </Link>
                           </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                          >
+                            <Moon className="dark:hidden" />
+                            <Sun className="hidden dark:inline-block" />
+                          </Button>
                         </div>
 
-                        <div className="space-y-2 text-xs">
-                          {userData.phone_number && (
-                            <div className="flex items-center gap-2">
-                              <PhoneCall size={14} className="text-green-1" />
-                              <span>{toPersianDigits(userData.phone_number)}</span>
-                            </div>
-                          )}
+                        {!access &&
+                          <>
+                            <Link href="/login" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                              <LogInIcon size={18} />
+                              <span className="text-[12px]">ورود به رواق</span>
+                            </Link>
+                            <Separator />
+                          </>
+                        }
 
-                          {userData.address_line && (
-                            <div className="flex items-center gap-2">
-                              <MapPin size={14} className="text-green-1" />
-                              <span>{userData.address_line}</span>
-                            </div>
-                          )}
+                        {/* اطلاعات کاربر */}
+                        {access && (
+                          <>
+                            <Link href={'/dashboard'} onClick={()=>{setOpen(false)}} className="flex justify-between items-center w-full mb-2">
+                              <div className="flex items-center gap-3">
+                                <div className="size-[40px] bg-green-500 rounded-full flex items-center justify-center overflow-hidden">
+                                  {user?.profile ? (
+                                    <Image
+                                      alt="عکس"
+                                      src={user.profile}
+                                      width={40}
+                                      height={40}
+                                      className="rounded-full object-cover"
+                                    />
+                                  ) : (
+                                    <User size={22} className="text-white" />
+                                  )}
+                                </div>
+                                <div>
+                                  <h3 className="font-medium">{user?.first_name} {user?.last_name}</h3>
+                                  <p className="text-xs text-gray-500">{toPersianDigits(user?.phone_number ? user?.phone_number : '')}</p>
+                                </div>
+                              </div>
+                              <ChevronLeft className="text-gray-500" size={20} />
+                            </Link>
 
-                          {userData.postal_code && (
-                            <div className="flex items-center gap-2">
-                              <Mail size={14} className="text-green-1" />
-                              <span>کد پستی: {toPersianDigits(userData.postal_code)}</span>
+                            {/* موجودی حساب */}
+                            <div className="flex justify-between items-center">
+                              <div className="flex items-center gap-2">
+                                <Wallet size={18} />
+                                <h2 className="text-[12px] font-medium">موجودی حساب</h2>
+                              </div>
+                              <h2 className="text-xs text-gray-400">(موجودی 0 تومان)</h2>
                             </div>
-                          )}
 
-                          {userData &&
-                            <button onClick={() => { setOpen(false) }}>
+                            <button onClick={() => setOpen(false)}>
                               <NotificationPopover />
                             </button>
-                          }
 
-                          <Link href={'/dashboard/mybook'} onClick={() => { setOpen(false) }} className="flex items-center gap-2">
-                            <BookOpen size={14} className="text-green-1" />
-                            <span>کتابهای من</span>
-                            <ArrowRight size={10} />
+                            <Separator />
+                          </>
+                        )}
+
+                        {/* لینک‌ها */}
+                        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                          <Store size={18} />
+                          <span className="text-[12px]">بازارچه</span>
+                        </Link>
+
+                        <Link href="/search" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                          <BookOpen size={18} />
+                          <span className="text-[12px]">همه کتاب‌ها</span>
+                        </Link>
+
+                        <button onClick={() => setOpenCategories(true)} className="flex items-center gap-2">
+                          <List size={18} />
+                          <span className="text-[12px]">دسته‌بندی‌ها</span>
+                        </button>
+
+                        <Separator />
+
+                        {access && <>
+                          <Link href="/profile/mybook" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                            <BookOpenCheck size={18} />
+                            <span className="text-[12px]">کتاب‌های من</span>
                           </Link>
 
-
-                          <Link href={'/invoices'} onClick={() => { setOpen(false) }} className="flex items-center gap-2">
-                            <Receipt size={14} className="text-green-1" />
-                            <span>فاکتورهای من</span>
-                            <ArrowRight size={10} />
+                          <Link href="/cart" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                            <ShoppingCart size={18} />
+                            <span className="text-[12px]">سبد خرید</span>
                           </Link>
 
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="mt-4 flex flex-col gap-3">
-                      {navLinks.map((link, index) => (
-                        <div
-                          key={index}
-                        >
-                          <Link
-                            href={link.href}
-                            onClick={() => {
-                              setOpen(false);
-                            }}
-                            className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm"
-                          >
-                            {link.icon}
-                            {link.text}
+                          <Link href="/invoices" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                            <Receipt size={18} />
+                            <span className="text-[12px]">سفارش‌های من</span>
                           </Link>
-                          {index == 0 && link.href == '/login' && <Separator />}
 
-                        </div>
-                      ))}
+                          <Separator /></>}
 
-                      <button
-                        className="flex items-center gap-2 px-4 py-2 rounded-md hover:bg-muted transition text-sm" onClick={() => { setOpenCategories(true) }}>
-                        <List className="w-4 h-4" />
-                        <span>دسته بندی</span>
-                      </button>
-                    </div>
-                    <div className="mt-6 mx-3">
-                      {access && (
-                        <Button
+                        <Link href="/article" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                          <FileText size={18} />
+                          <span className="text-[12px]">معرفی کتاب</span>
+                        </Link>
+
+                        <Link href="/contact" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                          <Headset size={18} />
+                          <span className="text-[12px]">ارتباط با پشتیبانی</span>
+                        </Link>
+
+                        {access && <button
                           onClick={handleLogout}
-                          className="w-full mt-3 bg-red-600 hover:bg-red-700 text-white text-xs"
-                          size="sm"
+                          className="flex items-center gap-2"
                         >
-                          خروج از حساب
-                        </Button>)
-                      }
-                    </div>
+                          <LogOut size={18} />
+                          <span className="text-[12px]">خروج از حساب کاربری</span>
+                        </button>}
+                      </div>
+                    </ScrollArea>
                   </SheetContent>
+
                 }
               </Sheet>
             </div>
@@ -396,7 +411,7 @@ export default function Header() {
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>
-                <UserPopover userData={userData} setUserData={setUserData} handleLogout={handleLogout} />
+                <UserPopover userData={user} setUserData={setUser} handleLogout={handleLogout} />
                 <Button
                   variant="link"
                   size="icon"

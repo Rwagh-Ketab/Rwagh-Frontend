@@ -4,139 +4,118 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 import { Separator } from "@/components/ui/separator"
 import Image from "next/image"
 import Link from "next/link"
-import { User, PhoneCall, MapPin, Mail, BookOpen, ArrowRight, Receipt, BookCheck } from "lucide-react"
+import { BookOpen, Receipt, ChevronLeft, Wallet, LogOut, User2 } from "lucide-react"
 import toPersianDigits from "@/toPersionDigit"
-import { Dialog_update } from "@/components/dashboard/Dialog_update"
 import { useContext } from "react"
 import { AppContext } from "@/context/AppContext"
 import { Button } from "../ui/button"
+import { User } from "@/types/User"
 
 export function UserPopover({
-    userData,
-    setUserData,
-    handleLogout
+	userData,
+	handleLogout
 }: {
-    handleLogout: () => void,
-    userData: {
-        first_name: string
-        last_name: string
-        phone_number: string
-        address_line: string
-        postal_code: string
-        profile: string
-    }
-    setUserData: React.Dispatch<
-        React.SetStateAction<{
-            first_name: string
-            phone_number: string
-            last_name: string
-            profile: string
-            address_line: string
-            postal_code: string
-        }>
-    >
+	handleLogout: () => void,
+	userData: User | null
+	setUserData: React.Dispatch<
+		React.SetStateAction<User | null>
+	>
 }) {
-    const { access } = useContext(AppContext)
+	const { access } = useContext(AppContext)
 
-    return (
-        <Popover>
-            {/* Trigger (click to open) */}
-            <PopoverTrigger asChild>
-                <div className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
-                    <User color="#FAF9F6" size={20} /> </div>
-            </PopoverTrigger>
+	return (
+		<Popover>
+			{/* Trigger (click to open) */}
+			<PopoverTrigger asChild>
+				<div className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+					<User2 color="#FAF9F6" size={20} /> </div>
+			</PopoverTrigger>
 
-            {/* Popover Content */}
-            {access ? (
-                <PopoverContent className="w-80 p-5 rounded-xl text-[15px]">
-                    {/* User Info */}
-                    <div className="flex items-center gap-4 mb-4">
-                        <div className="w-14 h-14 bg-green-1 rounded-full flex items-center justify-center text-white">
-                            {userData?.profile ? (
-                                <Image
-                                    alt="عکس"
-                                    src={userData.profile}
-                                    width={56}
-                                    height={56}
-                                    className="rounded-full"
-                                />
-                            ) : (
-                                <User size={22} />
-                            )}
-                        </div>
-                        <div>
-                            <h3 className="font-semibold text-base">
-                                {userData?.first_name} {userData?.last_name}
-                            </h3>
-                            <div className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                                <p>خوش آمدید</p>
-                                <Dialog_update
-                                    address_line={userData?.address_line}
-                                    first_name={userData?.first_name}
-                                    last_name={userData?.last_name}
-                                    postal_code={userData?.postal_code}
-                                    profile={userData?.profile}
-                                    setData={setUserData}
-                                />
-                            </div>
-                        </div>
-                    </div>
+			{/* Popover Content */}
+			{access ? (<PopoverContent className="w-80 p-5 rounded-2xl shadow-xl bg-white dark:bg-gray-900 text-[15px]">
 
-                    <Separator className="my-3" />
+				{/* User Info */}
+				<Link href={'/dashboard'} className="flex items-center justify-between mb-5">
+					<div  className="flex items-center gap-3">
+						<div className="size-[40px] bg-green-500 rounded-full flex items-center justify-center overflow-hidden">
+							{userData?.profile ? (
+								<Image
+									alt="عکس"
+									src={userData.profile}
+									width={40}
+									height={40}
+									className="rounded-full object-cover"
+								/>
+							) : (
+								<User2 size={22} className="text-white" />
+							)}
+						</div>
+						<div>
+							<h3 className="text-[16px] font-semibold">
+								{userData?.first_name} {userData?.last_name}
+							</h3>
+							<p className="text-sm text-gray-500 dark:text-gray-400">
+								{toPersianDigits(userData?.phone_number && userData?.phone_number || '')}
+							</p>
+						</div>
+					</div>
+					<ChevronLeft className="text-gray-400 w-5 h-5" />
+				</Link>
 
-                    {/* User Details + Links */}
-                    <div className="space-y-3 text-[15px] leading-relaxed">
-                        {userData?.phone_number && (
-                            <div className="flex items-center gap-2">
-                                <PhoneCall size={16} className="text-green-1" />
-                                <span>{toPersianDigits(userData.phone_number)}</span>
-                            </div>
-                        )}
+				{/* User Details + Links */}
+				<div className="space-y-3 text-[14px] sm:text-[15px] leading-relaxed">
 
-                        {userData?.address_line && (
-                            <div className="flex items-center gap-2">
-                                <MapPin size={16} className="text-green-1" />
-                                <span>{userData.address_line}</span>
-                            </div>
-                        )}
+					{/* موجودی حساب */}
+					<div className="flex justify-between items-center px-1 py-2">
+						<div className="flex items-center gap-2">
+							<Wallet className=" w-5 h-5" />
+							<h2 className="text-[15px]">موجودی حساب</h2>
+						</div>
+						<h2 className="text-sm text-gray-400">(موجودی 0 تومان)</h2>
+					</div>
 
-                        {userData?.postal_code && (
-                            <div className="flex items-center gap-2">
-                                <Mail size={16} className="text-green-1" />
-                                <span>کد پستی: {toPersianDigits(userData.postal_code)}</span>
-                            </div>
-                        )}
+					<Separator className="border-gray-200" />
 
-                        <Link href="/dashboard/mybook" className="flex items-center gap-2 hover:underline">
-                            <BookOpen size={16} className="text-green-1" />
-                            <span className="font-medium">کتاب‌های من</span>
-                            <ArrowRight size={12} />
-                        </Link>
+					{/* کتاب‌های من */}
+					<Link
+						href="/dashboard/mybook"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2"
+					>
+						<BookOpen className=" w-5 h-5" />
+						<h2 className="text-[15px] font-medium">کتاب‌های من</h2>
+					</Link>
 
-                        <Link href="/invoices" className="flex items-center gap-2 hover:underline">
-                            <Receipt size={16} className="text-green-1" />
-                            <span className="font-medium">فاکتورهای من</span>
-                            <ArrowRight size={12} />
-                        </Link>
+					{/* سفارش‌ها */}
+					<Link
+						href="/invoices"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2"
+					>
+						<Receipt className="w-5 h-5" />
+						<h2 className="text-[15px] font-medium">سفارش‌های من</h2>
+					</Link>
 
-                        <Link href="/post" className="flex items-center gap-2 hover:underline">
-                            <BookCheck size={16} className="text-green-1" />
-                            <span className="font-medium">افزودن کتاب جدید</span>
-                            <ArrowRight size={12} />
-                        </Link>
+					<Separator className="border-gray-200" />
 
-                        <Button variant="destructive" onClick={handleLogout} className="w-full mt-2 text-base">
-                            خروج
-                        </Button>
-                    </div>
-                </PopoverContent>
-            ) : (
-                <PopoverContent className="p-4">
-                    <Link href={'/login'}>
-                    <Button className="bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
-                    </Link>
-                </PopoverContent>
-            )}
-        </Popover>
-    )
+					{/* خروج از حساب */}
+					<button
+						onClick={handleLogout}
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors w-full text-left px-1 py-2"
+					>
+						<LogOut className="w-5 h-5" />
+						<h2 className="text-[15px] font-medium">خروج از حساب کاربری</h2>
+					</button>
+
+				</div>
+
+			</PopoverContent>
+
+			) : (
+				<PopoverContent className="p-4">
+					<Link href={'/login'}>
+						<Button className="bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
+					</Link>
+				</PopoverContent>
+			)}
+		</Popover>
+	)
 }

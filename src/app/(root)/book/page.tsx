@@ -1,6 +1,6 @@
 import axios from 'axios'
 import Card from './Card'
-import BASE_URL from '../../const/config'
+import BASE_URL from '@/const/config'
 import type { Metadata } from 'next'
 
 export type Root = Item[]

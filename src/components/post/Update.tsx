@@ -21,9 +21,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer"
-import { province } from '@/app/post/province'
-import { category } from '@/app/post/category'
-import { condition } from '@/app/post/condition'
+import { province } from '@/app/(root)/post/province'
+import { category } from '@/app/(root)/post/category'
+import { condition } from '@/app/(root)/post/condition'
 import { Tbook } from '../types/Book'
 
 const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: Dispatch<SetStateAction<boolean>> }) => {
@@ -62,9 +62,9 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
     },
     validationSchema,
     onSubmit: values => {
-      console.log('values',values);
-      console.log('data',data);
-      
+      console.log('values', values);
+      console.log('data', data);
+
       const post = async () => {
         setLoading(true)
         await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, values, {

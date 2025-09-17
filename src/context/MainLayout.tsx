@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react'
 import { AppContext } from './AppContext'
+import { User } from '@/types/User'
 
 export default function MainLayout({
   children
@@ -8,10 +9,11 @@ export default function MainLayout({
   children: React.ReactNode
 }>) {
   const [access, setAccess] = useState<string>('')
+  const [user, setUser] = useState<User | null>(null)
 
   return (
     <AppContext.Provider
-      value={{ access, setAccess }}
+      value={{ access, setAccess, user, setUser }}
     >
       <div>
         {children}

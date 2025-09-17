@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/popover"
 import { AppContext } from "@/context/AppContext"
 import axios from "axios"
-import { ArrowRight, Bell } from "lucide-react"
+import { Bell } from "lucide-react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useContext, useEffect, useState } from "react"
@@ -69,7 +69,7 @@ export default function NotificationPopover() {
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <button
-              className="relative md:p-1 hidden md:flex rounded-xl md:border-[1px] md:border-[#FAF9F6] md:dark:border-gray-700 md:size-[32px] md:justify-center md:items-center "
+              className="relative md:p-1 hidden md:flex rounded-xl md:border-[1px] md:border-[#FAF9F6] md:dark:border-gray-700 md:size-[32px] md:justify-center md:items-center"
               onClick={() => {
                 setUnreadCount(0);
                 setOpen(true);
@@ -132,13 +132,11 @@ export default function NotificationPopover() {
           onClick={() => setUnreadCount(0)}
           className="flex items-center md:hidden gap-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition relative"
         >
-          <Bell size={14} className="text-green-1" />
-          <span className="text-sm font-medium">اعلان‌ها</span>
-          <ArrowRight size={10} />
-
+          <Bell size={20} />
+          <span className="text-[12px] font-medium">اعلان‌ها</span>
           {unreadCount > 0 && (
             <span
-              className="absolute -top-1 -right-1 flex items-center justify-center
+              className="absolute flex items-center justify-center
       w-5 h-5 rounded-full bg-red-600 text-white dark:text-white
       text-[11px] font-medium leading-none"
             >

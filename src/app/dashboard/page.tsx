@@ -1,0 +1,73 @@
+"use client"
+
+import { Dialog_update } from "@/components/dashboard/Dialog_update"
+import { AppContext } from "@/context/AppContext"
+import toPersianDigits from "@/toPersianDigit"
+import { useContext } from "react"
+
+export default function UserInfo() {
+    const { user } = useContext(AppContext)
+
+    return (
+        <div className="min-h-screen flex flex-col items-center gap-6 px-4">
+            {/* عنوان صفحه */}
+            <h2 className="text-2xl font-bold text-foreground mt-10">
+                اطلاعات حساب کاربری
+            </h2>
+
+            {/* کارت اطلاعات کاربر */}
+            <div className="p-6 rounded-2xl bg-card shadow-md space-y-6">
+                <p className="text-sm text-muted-foreground text-center">
+                    اطلاعات ثبت شده شما در اینجا نمایش داده می‌شود.
+                </p>
+
+                <div className="space-y-5">
+                    {/* نام */}
+                    <div className="space-y-1">
+                        <div className="flex justify-between items-center mx-3">
+                            <h4 className="text-gray-500 font-medium">نام</h4>
+                            <Dialog_update />
+                        </div>
+                        <p className="border-b border-border p-2 rounded-sm bg-background">
+                            {user?.first_name || "—"}
+                        </p>
+                    </div>
+
+
+                    <div className="space-y-1">
+                        <h4 className="text-gray-500 font-medium mx-3">شماره تلفن</h4>
+                        <p className="border-b border-border p-2 rounded-sm bg-background">
+                            {toPersianDigits(user?.phone_number ? user?.phone_number : '') || "—"}
+                        </p>
+                    </div>
+
+                    {/* آدرس */}
+                    <div className="space-y-1">
+                        <h4 className="text-gray-500 font-medium mx-3">آدرس</h4>
+                        <p className="border-b border-border p-2 rounded-sm bg-background">
+                            {user?.address_line || "—"}
+                        </p>
+                    </div>
+
+                    {/* کد پستی */}
+                    <div className="space-y-1">
+                        <h4 className="text-gray-500 font-medium mx-3">کد پستی</h4>
+                        <p className="border-b border-border p-2 rounded-sm bg-background">
+                            {user?.postal_code || "—"}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            {/* دکمه حذف حساب */}
+            <div className="flex flex-col items-center gap-2 mt-4">
+                <h4 className="text-[13px] text-muted-foreground">
+                    می‌خواهی حساب کاربری‌ات را حذف کنی؟
+                </h4>
+                <button className="text-sm text-red-600 hover:text-white bg-transparent hover:bg-red-500 px-4 py-2 rounded-xl text-[12px] transition-all duration-300">
+                    حذف حساب کاربری
+                </button>
+            </div>
+        </div>
+    )
+}

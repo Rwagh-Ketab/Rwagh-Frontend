@@ -1,20 +1,7 @@
 'use client'
 import React from 'react'
 import { FaTelegram } from 'react-icons/fa'
-import {
-  ArrowUp,
-  ArrowUp01,
-  ArrowUpAZ,
-  ArrowUpCircle,
-  ArrowUpDownIcon,
-  ArrowUpFromDot,
-  ArrowUpFromDotIcon,
-  ArrowUpToLine,
-  Instagram,
-  Mail,
-  Phone,
-  Send
-} from 'lucide-react'
+import { ArrowUpFromDotIcon, Mail, Send } from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -29,7 +16,7 @@ export default function Footer () {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className='border-1 border-[#FFFFFF]'
         >
-          <ArrowUpFromDotIcon className='text-[#FFFFFF] dark:text-black'/>
+          <ArrowUpFromDotIcon className='text-[#FFFFFF] dark:text-black' />
         </Button>
         <h1 className='text-[14px] text-[#FFFFFF]'>
           تمامی حقوق مادی و معنوی برای رواق محفوظ است
@@ -159,10 +146,6 @@ export default function Footer () {
           </div>
         </div>
       </div>
-
-      <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-        <ArrowUpCircle />
-      </button>
     </footer>
   )
 }
