@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Home() {
-  const res = await fetch(`${BASE_URL}/bookcase/home/`, { next: { revalidate } })
+  const res = await fetch(`${BASE_URL}/bookcase/home/`, { cache: 'no-cache' })
   const home: HomeT = await res.json()
 
   return (
@@ -72,7 +72,7 @@ export default async function Home() {
           </div>
         )}
       </div>
-      
+
       {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
