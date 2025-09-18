@@ -6,7 +6,7 @@ import Header from '@components/layout/Header/Header'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rwagh.ir'),
-  title: { default: 'رواق', template: '%s | رواق' },
+  title: { default: 'رواق', template: '%s' },
   description: 'رواق یک کتابخانه آنلاین',
   keywords: ['کتاب خانه انلاین', 'کتاب دسته دوم'],
   icons: { icon: '/icon.png' }, // حتما فایل در public باشد

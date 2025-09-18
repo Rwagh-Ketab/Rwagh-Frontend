@@ -11,7 +11,7 @@ import type { Metadata } from 'next'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'کتابخانه آنلاین رواق',
+  title: 'بازارجه کتاب دسته دوم',
   description: 'رواق؛ خرید و فروش کتاب‌های نو و دست‌دوم، مقالات و نقد کتاب. ارسال سریع و جستجوی پیشرفته.',
   alternates: { canonical: 'https://rwagh.ir/' },
   openGraph: {

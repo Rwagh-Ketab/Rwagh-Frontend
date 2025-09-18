@@ -109,12 +109,14 @@ export default function Footer () {
                 /> */}
               </Link>
               <a
-                referrerpolicy='origin'
+                referrerPolicy='origin'
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
               >
                 <Image
-                  referrerpolicy='origin'
+                  width={24}
+                  height={50}
+                  referrerPolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                   alt='نماد تجارت الکترونیک'
                   style={{ cursor: 'pointer' }}
