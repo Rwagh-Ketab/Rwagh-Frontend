@@ -113,11 +113,11 @@ export default function Footer () {
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
               >
-                <img
+                <Image
                   referrerpolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                   alt='نماد تجارت الکترونیک'
-                  style='cursor:pointer'
+                  style={{ cursor: 'pointer' }}
                   code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                 />
               </a>
