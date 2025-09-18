@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { ArrowUpFromDotIcon, Mail, Send } from 'lucide-react'
+import { ArrowUpFromDotIcon, Mail, Send, User } from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -108,20 +108,6 @@ export default function Footer () {
                   className='text-gray-600 dark:text-gray-300'
                 /> */}
               </Link>
-              <div className='w-24'>
-                <a
-                  referrerPolicy='origin'
-                  target='_blank'
-                  href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                >
-                  <img
-                    referrerPolicy='origin'
-                    src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                    alt='نماد تجارت الکترونیک'
-                    style={{ cursor: 'pointer' }}
-                  />
-                </a>
-              </div>
             </div>
           </div>
 
@@ -139,6 +125,21 @@ export default function Footer () {
               <div className='absolute top-3 left-2'>
                 <Send size={18} className='text-gray-500 dark:text-gray-400' />
               </div>
+            </div>
+
+            <div className='w-24'>
+              <a
+                referrerPolicy='origin'
+                target='_blank'
+                href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+              >
+                <img
+                  referrerPolicy='origin'
+                  src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                  alt='نماد تجارت الکترونیک'
+                  style={{ cursor: 'pointer' }}
+                />
+              </a>
             </div>
           </div>
         </div>
