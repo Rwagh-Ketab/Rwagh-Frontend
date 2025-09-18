@@ -113,16 +113,18 @@ function FormSection() {
   }
 
   return (
-    <div className='flex flex-col items-center gap-10 bg-cream dark:bg-black w-full'>
+    <div className='mt-20 flex flex-col items-center gap-20 justify-center bg-cream dark:bg-black w-full p-5'>
 
-      <h3 className='text-gray-500'>خوش اومدی 👋</h3>
+
+      <div className='flex flex-col items-center gap-3'>
+        <h3 className='text-gray-500 font-extrabold'>خوش اومدی 👋</h3>
+        <h1 className='text-center text-2xl font-bold text-black dark:text-white'>
+          ثبت نام و ساخت حساب کاربری
+        </h1>
+
+      </div>
       {page === 1 ? (
         <>
-          <div className='flex flex-col items-center gap-3'>
-            <h1 className='text-center text-2xl font-bold text-black dark:text-white'>
-              ثبت نام و ساخت حساب کاربری
-            </h1>
-          </div>
 
           {/* فرم ثبت‌نام */}
           <form onSubmit={formik.handleSubmit} className='space-y-6 flex flex-col w-[100%] md:w-[30%]'>
@@ -197,7 +199,7 @@ function FormSection() {
               حساب کاربری دارید؟{' '}
               <Link
                 href='/login'
-                className='text-green-1 dark:text-white font-medium underline-offset-4 hover:opacity-90'
+                className='text-green-1 dark:text-green-1 font-medium underline-offset-4 hover:opacity-90'
               >
                 ورود
               </Link>
@@ -214,10 +216,11 @@ function FormSection() {
             setTimer(120)
             setPage(1)
           }}>
+            <Pen size={15} />
+
             <h5>
               ویرایش {toPersianDigits(formik.values.phone_number)}
             </h5>
-            <Pen size={15} />
           </button>
           {/* ✅ OTP Input با shadcn */}
           <InputOTP maxLength={4} value={toPersianDigits(otp)} onChange={(value) => setOtp(toEnglishDigits(value))}>
@@ -231,7 +234,7 @@ function FormSection() {
 
           <div className="text-center text-sm text-gray-500">
             {timer > 0 ? (
-              `زمان باقی‌مانده: ${toPersianDigits(timer.toString())} ثانیه`
+              ` ارسال مجدد کد پس از ${toPersianDigits(timer.toString())} ثانیه`
             ) : (
               <button type="button" onClick={handleResend} className="text-green-700 font-semibold hover:underline">
                 ارسال مجدد کد

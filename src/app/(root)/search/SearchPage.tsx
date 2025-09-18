@@ -115,10 +115,10 @@ const Infinite = () => {
         <meta property="og:description" content="جستجو و مشاهده کتاب‌ها با قابلیت فیلتر بر اساس قیمت، دسته بندی و شهر" />
       </Head>
 
-      <div className='px-4 flex flex-col md:flex-row gap-4'>
+      <div className='flex flex-col md:flex-row gap-4'>
         {/* Mobile Filter Buttons */}
-        <div className='flex md:hidden gap-2 flex-wrap'>
-          <Button onClick={() => setDrawerOpen(true)}>اعمال فیلتر</Button>
+        <div className='flex md:hidden gap-2 flex-wrap m-2'>
+          <Button onClick={() => setDrawerOpen(true)} className='rounded-3xl'>اعمال فیلتر</Button>
           {categoryNumber && <FilterButton label={category[Number(categoryNumber) - 1].display_name} onClick={() => setCategoryNumber('')} />}
           {provinceFilter && <FilterButton label={provinceFilter} onClick={() => setProvinceFilter('')} />}
           {priceRange[0] !== 0 && <FilterButton label={`حداقل قیمت: ${toPersianDigits(priceRange[0].toLocaleString())}`} onClick={() => setPriceRange([0, priceRange[1]])} />}
@@ -141,50 +141,67 @@ const Infinite = () => {
 
         {/* Posts Grid */}
         <main className='flex-1'>
-          <InfiniteScroll
-            dataLength={posts.length}
-            next={() => setPage(prev => prev + 1)}
-            hasMore={hasMore}
-            loader={<LoadingSkeleton />}
-            endMessage={<p className='text-center py-4 text-gray-500 dark:text-gray-400'>پایان لیست</p>}
-          >
-            <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
-              {posts.map((post, index) => (
-                <motion.article
-                  key={post.id}
-                  variants={cardVariants}
-                  initial='hidden'
-                  animate='visible'
-                  transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className='bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300'
-                >
-                  <Link href={`/book/${post.id}`} className='flex gap-3 p-3'>
-                    <Image src={post.front_image_details.image} alt={post.title} width={100} height={140} className='object-cover rounded-lg' />
-                    <div className='flex flex-col justify-between flex-grow'>
-                      <div>
-                        <h3 className='text-lg font-semibold text-gray-800 dark:text-white'>{post.title}</h3>
-                        <p className='text-sm text-gray-500 dark:text-gray-400'>{post.author}</p>
-                      </div>
-                      <div className='flex justify-between items-end mt-2 '>
-                        <span className='text-xs px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full'>{post.province}</span>
-                        <span className='text-sm text-green-1'>
-                          {toPersianDigits(String(post.sale_price))} <span className='text-xs'>تومان</span>
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-          </InfiniteScroll>
+          {/* وقتی اولین بار داره داده لود میشه */}
+          {loading && posts.length == 0 && (
+            <LoadingSkeleton />
+          )}
 
-          {/* Empty State */}
-          {posts.length === 0 && !loading && (
+          {/* وقتی داده‌ها اومده و لودینگ نیست */}
+          {!loading && posts.length > 0 && (
+            <InfiniteScroll
+              dataLength={posts.length}
+              next={() => setPage(prev => prev + 1)}
+              hasMore={hasMore}
+              loader={<LoadingSkeleton />}
+              endMessage={<p className='text-center py-4 text-gray-500 dark:text-gray-400'>پایان لیست</p>}
+            >
+              <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
+                {posts.map((post, index) => (
+                  <motion.article
+                    key={post.id}
+                    variants={cardVariants}
+                    initial='hidden'
+                    animate='visible'
+                    transition={{ duration: 0.3, delay: index * 0.05 }}
+                    className='bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300'
+                  >
+                    <Link href={`/book/${post.id}`} className='flex gap-3 p-3'>
+                      <Image
+                        src={post.front_image_details.image}
+                        alt={post.title}
+                        width={100}
+                        height={140}
+                        className='object-cover rounded-lg'
+                      />
+                      <div className='flex flex-col justify-between flex-grow'>
+                        <div>
+                          <h3 className='text-lg font-semibold text-gray-800 dark:text-white'>{post.title}</h3>
+                          <p className='text-sm text-gray-500 dark:text-gray-400'>{post.author}</p>
+                        </div>
+                        <div className='flex justify-between items-end mt-2'>
+                          <span className='text-xs px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full'>
+                            {post.province}
+                          </span>
+                          <span className='text-sm text-green-1'>
+                            {toPersianDigits(String(post.sale_price))} <span className='text-xs'>تومان</span>
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </motion.article>
+                ))}
+              </div>
+            </InfiniteScroll>
+          )}
+
+          {/* وقتی هیچ نتیجه‌ای نیست */}
+          {!loading && posts.length === 0 && (
             <div className='flex justify-center items-center mt-12'>
               <Empty />
             </div>
           )}
         </main>
+
       </div>
 
       {/* Drawer for Mobile Filters */}

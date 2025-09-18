@@ -68,7 +68,7 @@ function FormSection() {
   })
 
   return (
-    <div className='mt-10 flex flex-col items-center gap-10 justify-center bg-cream dark:bg-black w-full'>
+    <div className='mt-20 flex flex-col items-center gap-30 justify-center bg-cream dark:bg-black w-full'>
       <div className='flex flex-col justify-center items-center gap-3'>
         <h3 className='text-gray-500'>
           خوش برگشتی:)
@@ -147,12 +147,12 @@ function FormSection() {
       </form>
 
       {/* Sign Up Link */}
-      <div className='flex flex-col justify-center items-center gap-3'>
+      <div className='flex flex-col justify-center items-center gap-3 mb-5'>
         <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400'>
           حساب کاربری ندارید؟{' '}
           <a
             href='/signup'
-            className='text-green-1 dark:text-white font-medium underline-offset-4 hover:opacity-90'
+            className='text-green-1 dark:text-green-1 font-medium underline-offset-4 hover:opacity-90'
           >
             ثبت‌نام کنید
           </a>

@@ -264,7 +264,7 @@ export default function Header() {
                               <h2 className="text-xs text-gray-400">(موجودی 0 تومان)</h2>
                             </div>
 
-                            <NotificationPopover setOpenSheet={setOpen}/>
+                            <NotificationPopover setOpenSheet={setOpen} />
 
                             <Separator />
                           </>
@@ -289,7 +289,7 @@ export default function Header() {
                         <Separator />
 
                         {access && <>
-                          <Link href="/profile/mybook" onClick={() => setOpen(false)} className="flex items-center gap-2">
+                          <Link href="/dashboard/mybook" onClick={() => setOpen(false)} className="flex items-center gap-2">
                             <BookOpenCheck size={18} />
                             <span className="text-[12px]">کتاب‌های من</span>
                           </Link>
@@ -406,7 +406,7 @@ export default function Header() {
               </div>
               {/* آیکون‌های سمت چپ */}
               <div className="gap-5 hidden md:flex justify-between items-center">
-                <NotificationPopover setOpenSheet={setOpen}/>
+                <NotificationPopover setOpenSheet={setOpen} />
                 <Link href={'/cart'} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
                   <ShoppingBag color="#FAF9F6" size={20} />
                 </Link>

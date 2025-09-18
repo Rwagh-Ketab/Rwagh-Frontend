@@ -6,7 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
-export default function Footer () {
+export default function Footer() {
   return (
     <footer className='w-full min-h-[278px] bg-[#556B2F] relative md:mt-24 mt-[700px]'>
       <div className=' absolute bottom-10 opacity-70 flex justify-center w-full flex justify-center items-center gap-3'>
@@ -108,21 +108,21 @@ export default function Footer () {
                   className='text-gray-600 dark:text-gray-300'
                 /> */}
               </Link>{' '}
-              {/* <Link
+              <a
                 referrerpolicy='origin'
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
               >
                 <Image
-                  width={50}
-                  height={50}
+                  width={100}
+                  height={100}
                   referrerpolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                   alt=''
                   style='cursor:pointer'
                   code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                 />
-              </Link> */}
+              </a>
             </div>
           </div>
 

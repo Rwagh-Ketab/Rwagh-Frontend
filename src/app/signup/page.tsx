@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import FormSection from './FormSection'
 import type { Metadata } from 'next'
 
@@ -17,10 +18,27 @@ export const metadata: Metadata = {
   }
 }
 
-export default function SignUp () {
+export default function SignUp() {
   return (
-    <div className='p-8 gap-5 mx-auto md:mx-5 lg:mx-40 mb-20 '>
+    <div className=''>
       <FormSection />
+
+      <div className='flex flex-col justify-center items-center gap-3 mb-5'>
+        <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400'>
+          حساب کاربری ندارید؟{' '}
+          <a
+            href='/signup'
+            className='text-green-1 dark:text-green-1 font-medium underline-offset-4 hover:opacity-90'
+          >
+            ثبت‌نام کنید
+          </a>
+        </div>
+        <div className='flex gap-1 text-[15px] text-gray-500'>
+          <h4>برامی مشاهده</h4>
+          <Link href='/rules' className='text-green-1 underline'>قوانین استفاده</Link>
+          <h4>از رواق کلیک کنید.</h4>
+        </div>
+      </div>
     </div>
   )
 }

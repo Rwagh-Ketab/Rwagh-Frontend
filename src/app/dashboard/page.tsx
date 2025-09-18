@@ -53,21 +53,21 @@ export default function UserInfo() {
                     <div className="space-y-1">
                         <h4 className="text-gray-500 font-medium mx-3">کد پستی</h4>
                         <p className="border-border p-2 rounded-sm bg-background">
-                            {user?.postal_code || "—"}
+                            {toPersianDigits(user?.postal_code ? user?.postal_code : '—') || "—"}
                         </p>
                     </div>
                 </div>
             </div>
 
             {/* دکمه حذف حساب */}
-            <div className="flex flex-col items-center gap-2 mt-4">
+            {/* <div className="flex flex-col items-center gap-2 mt-4">
                 <h4 className="text-[13px] text-muted-foreground">
                     می‌خواهی حساب کاربری‌ات را حذف کنی؟
                 </h4>
                 <button className="text-sm text-red-600 hover:text-white bg-transparent hover:bg-red-500 px-4 py-2 rounded-xl text-[12px] transition-all duration-300">
                     حذف حساب کاربری
                 </button>
-            </div>
+            </div> */}
         </div>
     )
 }
