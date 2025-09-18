@@ -103,21 +103,21 @@ export default function Footer () {
                 href='https://t.me/mahdihassanie'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
-                {/* <Telegra
+                {/* <Telegram
                   size={18}
                   className='text-gray-600 dark:text-gray-300'
                 /> */}
               </Link>
               <a
-                referrerpolicy='origin'
+                referrerPolicy='origin'
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
               >
                 <img
-                  referrerpolicy='origin'
+                  referrerPolicy='origin'
                   src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                   alt='نماد تجارت الکترونیک'
-                  style='cursor:pointer'
+                  style={{ cursor: 'pointer' }}
                   code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                 />
               </a>
