@@ -110,7 +110,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
               <div className="flex justify-center gap-4">
                 <button
                   onClick={() => { if (!loading) delete_by_force() }}
-                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-1 text-white rounded-lg font-semibold transition duration-300`}
+                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 text-white rounded-lg font-semibold transition duration-300`}
                 >
                   ادامه
                 </button>
@@ -164,7 +164,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
         className={`w-full sm:w-40 flex items-center justify-center gap-2 px-4 py-3 text-sm font-medium rounded-xl shadow-md transition-all duration-300
     ${isMine || in_cart
             ? 'bg-red-100 dark:bg-red-300 text-red-600 hover:bg-red-200 dark:hover:bg-red-400'
-            : 'bg-green-1 text-white'}
+            : 'bg-green-500 text-white'}
     ${loading ? 'opacity-60 cursor-not-allowed' : ''}
   `}
       >

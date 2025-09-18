@@ -65,7 +65,7 @@ export default function BookPage({ id }: { id: number }) {
                 <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
                 <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
               </div>
-              <button className='text-green-1 text-xl/relaxed font-bold'>
+              <button className='text-green-500 text-xl/relaxed font-bold'>
                 {Number(data.sale_price).toLocaleString('fa-IR')} تومان
               </button>
             </div>
