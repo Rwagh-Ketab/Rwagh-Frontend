@@ -1,6 +1,6 @@
 'use client'
 import React from 'react'
-import { ArrowUpFromDotIcon, Mail, Send } from 'lucide-react'
+import { ArrowUpFromDotIcon, Mail, Send, UserCheck2 } from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -109,19 +109,12 @@ export default function Footer () {
                 /> */}
               </Link>
               <Link
-                referrerPolicy='origin'
-                target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                target='_blank'
+                rel='noopener noreferrer'
+                referrerPolicy='origin'
               >
-                <Image
-                  width={24}
-                  height={50}
-                  referrerPolicy='origin'
-                  src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                  alt='نماد تجارت الکترونیک'
-                  style={{ cursor: 'pointer' }}
-                  code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                />
+                <UserCheck2 size={50}/>
               </Link>
             </div>
           </div>
