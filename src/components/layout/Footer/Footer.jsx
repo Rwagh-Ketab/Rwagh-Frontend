@@ -108,7 +108,7 @@ export default function Footer () {
                   className='text-gray-600 dark:text-gray-300'
                 /> */}
               </Link>
-              <a
+              <Link
                 referrerPolicy='origin'
                 target='_blank'
                 href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
@@ -122,7 +122,7 @@ export default function Footer () {
                   style={{ cursor: 'pointer' }}
                   code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
                 />
-              </a>
+              </Link>
             </div>
           </div>
 
