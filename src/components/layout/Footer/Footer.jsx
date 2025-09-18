@@ -108,19 +108,20 @@ export default function Footer () {
                   className='text-gray-600 dark:text-gray-300'
                 /> */}
               </Link>
-              <a
-                referrerPolicy='origin'
-                target='_blank'
-                href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-              >
-                <img
+              <div className='w-24'>
+                <a
                   referrerPolicy='origin'
-                  src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                  alt='نماد تجارت الکترونیک'
-                  style={{ cursor: 'pointer' }}
-                  code='qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                />
-              </a>
+                  target='_blank'
+                  href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                >
+                  <img
+                    referrerPolicy='origin'
+                    src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                    alt='نماد تجارت الکترونیک'
+                    style={{ cursor: 'pointer' }}
+                  />
+                </a>
+              </div>
             </div>
           </div>
 
