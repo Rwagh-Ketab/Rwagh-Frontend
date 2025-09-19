@@ -1,6 +1,6 @@
 'use client'
 
-import React, {useContext, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import axios from 'axios'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
@@ -18,18 +18,25 @@ export default function BuyerInvoice({ data }: { data: invoice | undefined }) {
     const pay = async () => {
         setLoadingButton(true)
         try {
-            await axios.post(
-                `${BASE_URL}/payment/invoices/${data?.id}/pay/`,
-                {},
-                {
-                    headers: {
-                        ...(access && { Authorization: `Bearer ${access}` }),
-                    },
-                }
-            )
+            // await axios.post(
+            //     `${BASE_URL}/payment/invoices/${data?.id}/pay/`,
+            //     {},
+            //     {
+            //         headers: {
+            //             ...(access && { Authorization: `Bearer ${access}` }),
+            //         },
+            //     }
+            // )
 
-            toast.success('پرداخت با موفقیت انجام شد')
-            router.back()
+            // toast.success('پرداخت با موفقیت انجام شد')
+            // router.back()
+
+            await axios.post(`${BASE_URL}/payment/create/`, {
+                invoice_id: data?.id
+            }, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
+                console.log(data);
+                router.push(data.payment_url)
+            })
         } catch (err) {
             console.log(err);
         } finally {
@@ -114,7 +121,7 @@ export default function BuyerInvoice({ data }: { data: invoice | undefined }) {
                 onClick={handle_click}
                 className={`${loadingButton ? 'opacity-20' : ''} w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition`}
             >
-                {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : 'تحویل داده شده'}
+                {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : data?.status == 5 ? 'تحویل داده شده' : data?.status == 6 ? 'منقضی شده' : 'بازگشت وجه'}
             </button>
         </div>
 
