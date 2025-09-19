@@ -37,7 +37,7 @@ export default async function Home() {
     <>
       <div className="overflow-hidden mx-auto">
         <h1 className='sr-only'>رواق | کتابخانه آنلاین رواق</h1>
-        <div className='my-3'>
+        <div className='my-3 max-w-[1600px] mx-auto'>
           {home?.boost_books && (
             <ImageBottomHeader data={home.boost_books} />
           )}

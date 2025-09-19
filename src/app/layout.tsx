@@ -31,15 +31,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" suppressHydrationWarning>
-      <body className="max-w-[1440px] mx-auto bg-[#FAF9F6] dark:bg-black">
-          <Providers>
-            <MainLayout>
-              <div className='border-x-0 md:border-x-2'>
-                <Header />
-                {children}
-              </div>
-            </MainLayout>
-          </Providers>
+      <body className="mx-auto bg-[#FAF9F6] dark:bg-black">
+        <Providers>
+          <MainLayout>
+            <Header />
+            <div className='md:border-x-2 mx-auto'>
+              {children}
+            </div>
+          </MainLayout>
+        </Providers>
       </body>
     </html>
   )
