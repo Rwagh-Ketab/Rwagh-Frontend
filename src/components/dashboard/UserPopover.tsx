@@ -79,7 +79,7 @@ export function UserPopover({
 					{/* کتاب‌های من */}
 					<Link
 						href="/dashboard/mybook"
-						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2 dark:hover:text-black"
 					>
 						<BookOpen className=" w-5 h-5" />
 						<h2 className="text-[15px] font-medium">کتاب‌های من</h2>
@@ -88,7 +88,7 @@ export function UserPopover({
 					{/* سفارش‌ها */}
 					<Link
 						href="/invoices"
-						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2 dark:hover:text-black"
 					>
 						<Receipt className="w-5 h-5" />
 						<h2 className="text-[15px] font-medium">سفارش‌های من</h2>
@@ -99,7 +99,7 @@ export function UserPopover({
 					{/* خروج از حساب */}
 					<button
 						onClick={handleLogout}
-						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors w-full text-left px-1 py-2"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors w-full text-left px-1 py-2 dark:hover:text-black"
 					>
 						<LogOut className="w-5 h-5" />
 						<h2 className="text-[15px] font-medium">خروج از حساب کاربری</h2>
