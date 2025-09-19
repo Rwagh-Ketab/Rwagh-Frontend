@@ -1,14 +1,14 @@
 'use client'
 import BuyerInvoice from '@/components/invoice/BuyerInvoice'
 import SellerInvoice from '@/components/invoice/SellerInvoice'
-import { invoice } from '@/types/Invoices'
+import { invoice } from '@/components/types/Invoices'
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import axios from 'axios'
 import React, { useContext, useEffect, useState } from 'react'
 
 function Invoice({ id }: { id: string }) {
-    const [data, setData] = useState<{ invoiceData: invoice | undefined, loading: boolean, error: boolean }>({ invoiceData: undefined, loading: true, error: false })
+    const [data, setData] = useState<{ invoiceData: invoice | null, loading: boolean, error: boolean }>({ invoiceData: null, loading: true, error: false })
     const { access } = useContext(AppContext)
 
     useEffect(() => {

@@ -1,6 +1,5 @@
 'use client'
-import { invoices } from '@/types/Invoices'
-// Metadata export is not supported on client components; using <Head> below
+
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import axios from 'axios'
@@ -8,6 +7,7 @@ import { useContext, useEffect, useState } from 'react'
 import toPersianDigits from '@/toPersionDigit'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { invoices } from '@/components/types/Invoices'
  
 
 export default function InvoiceList() {
@@ -39,7 +39,7 @@ export default function InvoiceList() {
     }, [access, searchParams])
 
     return (
-        <div className="p-6 max-w-4xl mx-auto min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
+        <div className="p-6 max-w-4xl mx-auto min-h-screen bg-gray-50 dark:bg-black transition-colors duration-200">
             <div className="flex justify-between items-center mb-8 pt-4">
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">لیست فاکتورها</h1>
                 {data.length > 0 && (
@@ -102,7 +102,6 @@ export default function InvoiceList() {
                                                 : 'text-yellow-600 dark:text-yellow-400'
                                                 }`}>
                                                 {invoice.status_display}
-
                                             </span>
                                         </div>
                                     </div>
