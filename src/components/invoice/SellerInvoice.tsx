@@ -12,8 +12,9 @@ import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import { useRouter } from 'next/navigation'
+import ShowUserdata_phonenumber_image_name from '../ui/showUserdata_phonenumber_image_name'
 
-export default function SellerInvoice({ data }: { data: invoice }) {
+export default function SellerInvoice({ data }: { data: invoice}) {
     const { access } = useContext(AppContext)
     const router = useRouter()
 
@@ -28,8 +29,8 @@ export default function SellerInvoice({ data }: { data: invoice }) {
 
             const finish_buy = async () => {
                 try {
-                    const res = await axios.post(
-                        `${BASE_URL}/payment/invoices/${data.id}/action/`,
+                    await axios.post(
+                        `${BASE_URL}/payment/invoices/${data?.id}/action/`,
                         {
                             action: 'approve',
                             shipping_cost: values.shipping_cost,
@@ -40,22 +41,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                             },
                         }
                     )
-                    console.log('res is:::');
-
-                    console.log(res)
-
-                    // setData((pre) =>
-                    //     pre
-                    //         ? {
-                    //             ...pre,
-                    //             status: 2,
-                    //             status_display: 'تایید پیش فاکتور',
-                    //             shipping_cost: Number(values.shipping_cost),
-                    //             total_price: pre.total_price + Number(values.shipping_cost),
-                    //         }
-                    //         : pre
-                    // )
-
+                    window.location.reload()
                 } catch (err) {
                     console.error(err)
                     if (axios.isAxiosError(err) && err.response?.status == 409) {
@@ -85,7 +71,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
 
     const rejectInvoice = async () => {
         await axios.post(
-            `${BASE_URL}/payment/invoices/${data.id}/action/`,
+            `${BASE_URL}/payment/invoices/${data?.id}/action/`,
             {
                 action: 'reject',
                 shipping_cost: 0
@@ -105,17 +91,20 @@ export default function SellerInvoice({ data }: { data: invoice }) {
         <div className=" relative max-w-2xl mx-auto m-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded shadow-md p-8 print:p-4 print:shadow-none print:border-none">
             <header className="mb-6 border-b pb-4 text-center">
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">پیش‌فاکتور فروش</h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data.id}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data?.id}</p>
             </header>
 
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                <p>🧍 خریدار: <strong>{data.buyer.first_name} {data.buyer.last_name}</strong></p>
-                <p>📦 وضعیت فاکتور: <span className="font-semibold">{data.status_display}</span></p>
-                <p>📍 آدرس: {data.address?.address_line}</p>
-                <p>🏤 کدپستی: {data.address?.postal_code}</p>
-                <p>🚚 هزینه ارسال: {toPersianDigits(String(data.shipping_cost))} تومان</p>
+                <div className='flex justify-between'>
+                    {data &&
+                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile: data.buyer.profile }} />}
+                    <p className='flex items-center justify-center gap-1'><span>📦</span> <span className="font-semibold">{data?.status_display}</span></p>
+                </div>
+                <p>📍 آدرس: {data?.address_line}</p>
+                <p>🏤 کدپستی: {data?.postal_code}</p>
+                <p>🚚 هزینه ارسال: {toPersianDigits(String(data?.shipping_cost))} تومان</p>
                 <p>💰 مبلغ کل: <strong className="text-[#00A693]">
-                    {toPersianDigits(String(data.total_price)).toLocaleString()} تومان
+                    {toPersianDigits(String(data?.total_price.toLocaleString()))} تومان
                 </strong>
                 </p>
             </section>
@@ -129,7 +118,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                     </tr>
                 </thead>
                 <tbody>
-                    {data.cart.items.map(item => (
+                    {data?.cart.items.map(item => (
                         <tr key={item.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
                             <td className="py-2 px-3 text-right">
                                 <Link href={`/book/${item.book.id}`}>
@@ -151,7 +140,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                 </tbody>
             </table>
 
-            {data.status === 1 && (
+            {data?.status === 1 && (
                 <div>
 
                     <form onSubmit={formik.handleSubmit} className="mt-6 space-y-4 print:hidden">

@@ -7,7 +7,8 @@ export interface invoice {
     cart: Cart
     buyer: Buyer
     seller: Seller
-    address: Address
+    address_line: string
+    postal_code: string
     tag: string
     shipping_cost: number
     status: number
@@ -23,13 +24,6 @@ export interface Cart {
     total_price: number
     items: Item[]
     is_invoiced: boolean
-}
-
-export interface Seller {
-    id: number
-    first_name: string
-    last_name: string
-    phone_number: string
 }
 
 export interface Item {
@@ -71,6 +65,7 @@ export interface Buyer {
     first_name: string
     last_name: string
     phone_number: string
+    profile: string
 }
 
 export interface Seller {
@@ -78,6 +73,7 @@ export interface Seller {
     first_name: string
     last_name: string
     phone_number: string
+    profile: string
 }
 
 export interface Address {
