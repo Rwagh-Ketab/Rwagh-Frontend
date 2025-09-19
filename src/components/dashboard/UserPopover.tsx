@@ -2,14 +2,13 @@
 
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
-import Image from "next/image"
 import Link from "next/link"
-import { BookOpen, Receipt, ChevronLeft, Wallet, LogOut, User2 } from "lucide-react"
-import toPersianDigits from "@/toPersionDigit"
+import { BookOpen, Receipt, ChevronLeft, Wallet, LogOut, User2, BookCheck } from "lucide-react"
 import { useContext } from "react"
 import { AppContext } from "@/context/AppContext"
 import { Button } from "../ui/button"
 import { User } from "@/types/User"
+import ShowUserdata_phonenumber_image_name from "../ui/showUserdata_phonenumber_image_name"
 
 export function UserPopover({
 	userData,
@@ -36,29 +35,8 @@ export function UserPopover({
 
 				{/* User Info */}
 				<Link href={'/dashboard'} className="flex items-center justify-between mb-5">
-					<div  className="flex items-center gap-3">
-						<div className="size-[40px] bg-green-500 rounded-full flex items-center justify-center overflow-hidden">
-							{userData?.profile ? (
-								<Image
-									alt="عکس"
-									src={userData.profile}
-									width={40}
-									height={40}
-									className="rounded-full object-cover"
-								/>
-							) : (
-								<User2 size={22} className="text-white" />
-							)}
-						</div>
-						<div>
-							<h3 className="text-[16px] font-semibold">
-								{userData?.first_name} {userData?.last_name}
-							</h3>
-							<p className="text-sm text-gray-500 dark:text-gray-400">
-								{toPersianDigits(userData?.phone_number && userData?.phone_number || '')}
-							</p>
-						</div>
-					</div>
+					{userData &&
+						<ShowUserdata_phonenumber_image_name user={{ first_name: userData?.first_name, last_name: userData?.last_name, phone_number: userData?.phone_number, profile: userData?.profile }} />}
 					<ChevronLeft className="text-gray-400 w-5 h-5" />
 				</Link>
 
@@ -81,7 +59,7 @@ export function UserPopover({
 						href="/dashboard/mybook"
 						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2 dark:hover:text-black"
 					>
-						<BookOpen className=" w-5 h-5" />
+						<BookCheck className="w-5 h-5" />
 						<h2 className="text-[15px] font-medium">کتاب‌های من</h2>
 					</Link>
 
@@ -97,6 +75,14 @@ export function UserPopover({
 					<Separator className="border-gray-200" />
 
 					{/* خروج از حساب */}
+					<Link
+						href="/post"
+						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2 dark:hover:text-black"
+					>
+						<BookOpen className=" w-5 h-5" />
+						<h2 className="text-[15px] font-medium">افزودن کتاب جدید</h2>
+					</Link>
+
 					<button
 						onClick={handleLogout}
 						className="flex items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors w-full text-left px-1 py-2 dark:hover:text-black"
