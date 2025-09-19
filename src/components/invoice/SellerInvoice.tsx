@@ -11,9 +11,11 @@ import toEnglishDigits from '@/toEnglishDigit'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
+import { useRouter } from 'next/navigation'
 
 export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)
+    const router = useRouter()
 
     const formik = useFormik({
         initialValues: {
@@ -81,6 +83,24 @@ export default function SellerInvoice({ data }: { data: invoice }) {
         }
     })
 
+    const rejectInvoice = async () => {
+        await axios.post(
+            `${BASE_URL}/payment/invoices/${data.id}/action/`,
+            {
+                action: 'reject',
+                shipping_cost: 0
+            },
+            {
+                headers: {
+                    ...(access && { Authorization: `Bearer ${access}` }),
+                },
+            }
+        ).then(({ data }) => {
+            console.log(data);
+            router.refresh()
+        })
+    }
+
     return (
         <div className=" relative max-w-2xl mx-auto m-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded shadow-md p-8 print:p-4 print:shadow-none print:border-none">
             <header className="mb-6 border-b pb-4 text-center">
@@ -132,35 +152,46 @@ export default function SellerInvoice({ data }: { data: invoice }) {
             </table>
 
             {data.status === 1 && (
-                <form onSubmit={formik.handleSubmit} className="mt-6 space-y-4 print:hidden">
-                    <label htmlFor="shipping" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                        هزینه حمل و نقل: (تومان)
-                    </label>
-                    <input
-                        id="shipping_cost"
-                        type="text"
-                        inputMode="numeric"
-                        value={formik.values.shipping_cost}
-                        onChange={(e) => {
-                            formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))
-                        }}
-                        onBlur={formik.handleBlur}
-                        className={`${formik.errors.shipping_cost && formik.touched.shipping_cost
-                            ? 'border-red-600'
-                            : 'border-gray-300'
-                            } w-full p-2 border dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white`}
-                        placeholder="هزینه ارسال"
-                    />
-                    {formik.errors.shipping_cost && formik.touched.shipping_cost && (
-                        <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
-                    )}
+                <div>
+
+                    <form onSubmit={formik.handleSubmit} className="mt-6 space-y-4 print:hidden">
+                        <label htmlFor="shipping" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            هزینه حمل و نقل: (تومان)
+                        </label>
+                        <input
+                            id="shipping_cost"
+                            type="text"
+                            inputMode="numeric"
+                            value={formik.values.shipping_cost}
+                            onChange={(e) => {
+                                formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))
+                            }}
+                            onBlur={formik.handleBlur}
+                            className={`${formik.errors.shipping_cost && formik.touched.shipping_cost
+                                ? 'border-red-600'
+                                : 'border-gray-300'
+                                } w-full p-2 border dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white`}
+                            placeholder="هزینه ارسال"
+                        />
+                        {formik.errors.shipping_cost && formik.touched.shipping_cost && (
+                            <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
+                        )}
+                        <button
+                            type="submit"
+                            className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition"
+                        >
+                            تایید نهایی
+                        </button>
+                    </form>
+
+
                     <button
-                        type="submit"
-                        className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition"
+                        onClick={rejectInvoice}
+                        className="w-full py-3 bg-red-500 hover:bg-red-800 text-white font-medium rounded-md transition"
                     >
-                        تایید نهایی
+                        رد فاکتور
                     </button>
-                </form>
+                </div>
             )}
         </div>
 
