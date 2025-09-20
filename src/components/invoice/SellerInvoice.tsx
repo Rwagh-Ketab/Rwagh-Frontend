@@ -97,7 +97,7 @@ export default function SellerInvoice({ data }: { data: invoice}) {
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <div className='flex justify-between'>
                     {data &&
-                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile: data.buyer.profile }} />}
+                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile:'https://api.rwagh.ir' + data.buyer.profile }} />}
                     <p className='flex items-center justify-center gap-1'><span>📦</span> <span className="font-semibold">{data?.status_display}</span></p>
                 </div>
                 <p>📍 آدرس: {data?.address_line}</p>

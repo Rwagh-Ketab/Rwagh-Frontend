@@ -7,7 +7,6 @@ import { useRouter } from 'next/navigation'
 import axios, { AxiosError } from 'axios'
 import { AppContext, contextT } from '../../context/AppContext'
 import BASE_URL from '@/const/config'
-import Link from 'next/link'
 import { Eye, EyeOff, Loader2, Pen } from 'lucide-react'
 
 import { Input } from '@/components/ui/input'
@@ -194,17 +193,7 @@ function FormSection() {
           </form>
 
           {/* لینک ورود */}
-          <div className='flex flex-col justify-center items-center gap-3'>
-            <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400'>
-              حساب کاربری دارید؟{' '}
-              <Link
-                href='/login'
-                className='text-green-1 dark:text-green-1 font-medium underline-offset-4 hover:opacity-90'
-              >
-                ورود
-              </Link>
-            </div>
-          </div>
+         
         </>
       ) : (
         <form onSubmit={handleSubmit} className='space-y-6 flex flex-col w-[90%] md:w-[30%] justify-center items-center'>

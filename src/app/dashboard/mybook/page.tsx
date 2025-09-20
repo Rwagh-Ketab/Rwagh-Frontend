@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }, // این صفحه برای موتور جستجو ایندکس نمی‌شود
   alternates: { canonical: 'https://rwagh.ir/dashboard/mybook' },
   openGraph: {
-    title: 'کتاب‌های من | رواق',
+    title: 'کتاب‌های من | رواق', 
     description: 'پنل مدیریت کتاب‌های شما در پلتفرم رواق.',
     url: 'https://rwagh.ir/dashboard/mybook',
     siteName: 'رواق',

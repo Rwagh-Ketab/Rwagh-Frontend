@@ -11,11 +11,11 @@ import type { Metadata } from 'next'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'بازارجه کتاب دسته دوم',
+  title: 'بازارچه کتاب دسته دوم',
   description: 'رواق؛ خرید و فروش کتاب‌های نو و دست‌دوم، مقالات و نقد کتاب. ارسال سریع و جستجوی پیشرفته.',
   alternates: { canonical: 'https://rwagh.ir/' },
   openGraph: {
-    title: 'رواق | کتابخانه آنلاین رواق',
+    title: 'رواق',
     description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
     url: 'https://rwagh.ir/',
     siteName: 'رواق',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'رواق | کتابخانه آنلاین',
+    title: 'رواق',
     description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
   },
 }
