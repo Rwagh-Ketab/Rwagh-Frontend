@@ -9,6 +9,7 @@ import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import ShowUserdata_phonenumber_image_name from '../ui/showUserdata_phonenumber_image_name'
+import DialogBuyer from './DialogBuyer'
 
 export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const { access } = useContext(AppContext)
@@ -78,7 +79,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <div className='flex justify-between items-center'>
                     {data &&
-                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.seller.first_name, last_name: data.seller.last_name, phone_number: data.seller.phone_number, profile: data.seller.profile }} />}
+                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.seller.first_name, last_name: data.seller.last_name, phone_number: data.seller.phone_number, profile: 'https://api.rwagh.ir' + data.seller.profile }} />}
                     <p>
                         <span className="font-semibold">{data?.status_display}</span>
                     </p>
@@ -125,13 +126,35 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 </tbody>
             </table>
 
-            <button
-                onClick={handle_click}
-                className={`${loadingButton ? 'opacity-20' : ''} w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition`}
-            >
-                {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : data?.status == 5 ? 'تحویل داده شده' : data?.status == 6 ? 'منقضی شده' : 'بازگشت وجه'}
-            </button>
+            {data?.status != 4 &&
+                <button
+                    onClick={handle_click}
+                    className={`${loadingButton ? 'opacity-20' : ''} w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition`}
+                >
+                    {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : data?.status == 5 ? 'تحویل داده شده' : data?.status == 6 ? 'منقضی شده' : 'بازگشت وجه'}
+                </button>
+            }
 
+            {data?.status == 4 &&
+                <div className='w-full flex justify-center items-center gap-2 p-2'>
+  <DialogBuyer
+    buttonStyle='bg-green-600 text-white hover:bg-green-700'
+    truePost='مبلغ با موفقیت برای فروشنده آزاد شد.'
+    content='این مرحله پس از دریافت کتاب‌ها انجام می‌شود. در صورتی که کتاب‌ها را صحیح و سالم تحویل گرفتید، تأیید کنید تا مبلغ برای فروشنده آزاد گردد.'
+    title='آزادسازی مبلغ برای فروشنده'
+    endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+  />
+  
+  <DialogBuyer
+    buttonStyle='text-red-600 bg-red-100 hover:bg-red-200'
+    truePost='در اسرع وقت جهت پیگیری با شما تماس گرفته خواهد شد.'
+    content='در صورت طولانی شدن زمان ارسال کتاب‌ها می‌توانید درخواست رسیدگی ثبت کنید. پس از ارجاع به پشتیبانی، طبق قوانین رواق، فاکتور بررسی شده و وضعیت فروشنده و خریدار رسیدگی می‌شود.'
+    title='ارجاع به پشتیبانی'
+    endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+  />
+</div>
+
+            }
         </div>
 
     )
