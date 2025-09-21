@@ -137,22 +137,22 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
 
             {data?.status == 4 &&
                 <div className='w-full flex justify-center items-center gap-2 p-2'>
-  <DialogBuyer
-    buttonStyle='bg-green-600 text-white hover:bg-green-700'
-    truePost='مبلغ با موفقیت برای فروشنده آزاد شد.'
-    content='این مرحله پس از دریافت کتاب‌ها انجام می‌شود. در صورتی که کتاب‌ها را صحیح و سالم تحویل گرفتید، تأیید کنید تا مبلغ برای فروشنده آزاد گردد.'
-    title='آزادسازی مبلغ برای فروشنده'
-    endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
-  />
-  
-  <DialogBuyer
-    buttonStyle='text-red-600 bg-red-100 hover:bg-red-200'
-    truePost='در اسرع وقت جهت پیگیری با شما تماس گرفته خواهد شد.'
-    content='در صورت طولانی شدن زمان ارسال کتاب‌ها می‌توانید درخواست رسیدگی ثبت کنید. پس از ارجاع به پشتیبانی، طبق قوانین رواق، فاکتور بررسی شده و وضعیت فروشنده و خریدار رسیدگی می‌شود.'
-    title='ارجاع به پشتیبانی'
-    endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
-  />
-</div>
+                    <DialogBuyer
+                        buttonStyle='bg-green-600 text-white hover:bg-green-700'
+                        truePost='مبلغ با موفقیت برای فروشنده آزاد شد.'
+                        content='این مرحله پس از دریافت کتاب‌ها انجام می‌شود. در صورتی که کتاب‌ها را صحیح و سالم تحویل گرفتید، تأیید کنید تا مبلغ برای فروشنده آزاد گردد.'
+                        title='آزادسازی مبلغ برای فروشنده'
+                        endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+                    />
+
+                    <DialogBuyer
+                        buttonStyle='text-red-600 bg-red-100 hover:bg-red-200'
+                        truePost='در اسرع وقت جهت پیگیری با شما تماس گرفته خواهد شد.'
+                        content='در صورت طولانی شدن زمان ارسال کتاب‌ها می‌توانید درخواست رسیدگی ثبت کنید. پس از ارجاع به پشتیبانی، طبق قوانین رواق، فاکتور بررسی شده و وضعیت فروشنده و خریدار رسیدگی می‌شود.'
+                        title='ارجاع به پشتیبانی'
+                        endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+                    />
+                </div>
 
             }
         </div>

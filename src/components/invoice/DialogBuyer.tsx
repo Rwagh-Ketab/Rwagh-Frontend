@@ -1,18 +1,23 @@
 import BASE_URL from '@/const/config'
 import axios from 'axios'
-import React, { useState } from 'react'
+import React, { useContext, useState } from 'react'
 import toast from 'react-hot-toast'
 import { Dialog, DialogContent, DialogFooter, DialogTrigger } from '../ui/dialog'
 import { Button } from '../ui/button'
+import { AppContext } from '@/context/AppContext'
 
 function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { truePost: string, buttonStyle: string, title: string, content: string, endOfUrl: string }) {
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
+    const {access} = useContext(AppContext)
 
     const sendPost = async () => {
         setLoading(true)
-        await axios.post(`${BASE_URL}${endOfUrl}`).then(() => {
+        await axios.post(`${BASE_URL}${endOfUrl}`,{} , {
+            headers:{Authorization:`Bearer ${access}`}
+        }).then(() => {
             toast.success(truePost)
+            window.location.reload()
         }).catch(() => {
             toast.error('خطا در انجام عملیات')
         }).finally(() => {
