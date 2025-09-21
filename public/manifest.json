@@ -1,0 +1,26 @@
+{
+    "name": "Rwagh - خرید و فروش کتاب دست دوم",
+    "short_name": "Rwagh",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#FAF9F6",
+    "theme_color": "#556B2F",
+    "description": "پلتفرم خرید و فروش کتاب‌های دست دوم با طراحی مدرن و تجربه کاربری سریع.",
+    "scope": "/",
+    "id": "/",
+    "icons": [
+        {
+            "src": "/icon.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/icon.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
