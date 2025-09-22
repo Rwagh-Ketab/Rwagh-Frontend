@@ -74,7 +74,8 @@ export function Dialog_update() {
               phone_number: res.data.phone_number,
               postal_code: values.postal_code,
               address_line: values.address_line,
-              profile: pre.profile
+              profile: pre.profile,
+              balance: pre.balance
             }
           else
             return {
@@ -83,7 +84,8 @@ export function Dialog_update() {
               phone_number: res.data.phone_number,
               postal_code: values.postal_code,
               address_line: values.address_line,
-              profile: ''
+              profile: '',
+              balance: '0'
             }
         }
         )

@@ -5,4 +5,5 @@ export type User = {
   address_line: string
   phone_number: string
   profile:string
+  balance:string
 }
