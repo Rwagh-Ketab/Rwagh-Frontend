@@ -24,7 +24,6 @@ import {
   List,
   MoveLeft,
   ShoppingBag,
-  Info,
   Phone,
   Gift,
   Percent,
@@ -51,13 +50,15 @@ import LOGO from '../../../assets/iconTransparent.png'
 import NotificationPopover from "./NotificationPopover";
 import { UserPopover } from "@/components/dashboard/UserPopover";
 import ShowUserdata_phonenumber_image_name from "@/components/ui/showUserdata_phonenumber_image_name";
+import toPersianDigits from "@/toPersianDigit";
+import CategoryPopover from "./categoryPopover";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
   const { setAccess, access, setUser, user } = useContext(AppContext);
   const [openCategories, setOpenCategories] = useState(false);
   const { theme, setTheme } = useTheme();
-  const [saerchTerm, setSearchTerm] = useState('')
+  const [searchTerm, setSearchTerm] = useState('')
   const router = useRouter();
 
   const fetchRefreshToken = async () => {
@@ -118,7 +119,7 @@ export default function Header() {
     localStorage.removeItem("refresh");
     localStorage.removeItem('access')
     setAccess('');
-    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '' });
+    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '', balance: '' });
     setOpen(false);
     router.push("/");
   };
@@ -243,7 +244,8 @@ export default function Header() {
                                 <Wallet size={18} />
                                 <h2 className="text-[12px] font-medium">موجودی حساب</h2>
                               </div>
-                              <h2 className="text-xs text-gray-400">(موجودی 0 تومان)</h2>
+                              {user &&
+                                <h2 className="text-sm text-gray-400">(موجودی {toPersianDigits(user.balance ? user.balance : '0')} تومان)</h2>}
                             </div>
 
                             <NotificationPopover setOpenSheet={setOpen} />
@@ -320,17 +322,18 @@ export default function Header() {
               {/* منو سمت راست */}
               <div className="flex gap-7 justify-center items-center">
                 {[
-                  { title: 'خانه', icon: <Home size={16} color="#AFB9BD" />, to: '/' },
-                  { title: 'کتابها درهرجا', icon: <ShoppingCart size={16} color="#AFB9BD" />, to: '/search' },
+                  { title: 'بازارچه', icon: <Home size={16} color="#AFB9BD" />, to: '/' },
+                  { title: 'همه کتاب ها', icon: <ShoppingCart size={16} color="#AFB9BD" />, to: '/search' },
                   { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />, to: '/article' },
-                  { title: 'درباره ما', icon: <Info size={16} color="#AFB9BD" />, to: '/about' },
-                  { title: 'تماس ما', icon: <Phone size={16} color="#AFB9BD" />, to: '/contact' },
+                  { title: 'تماس با پشتیبانی', icon: <Phone size={16} color="#AFB9BD" />, to: '/contact' },
                 ].map((item, index) => (
                   <Link href={item.to} key={index} className="flex justify-center items-center gap-1">
                     <div>{item.icon}</div>
                     <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
                   </Link>
                 ))}
+
+                <CategoryPopover />
               </div>
 
               {/* منو سمت چپ */}
@@ -364,12 +367,15 @@ export default function Header() {
                 <div className="flex-1 flex">
                   <input
                     type="text"
-                    placeholder="جستوجو در رواق"
+                    placeholder="جست‌و‌جو در رواق"
+                    value={searchTerm}
                     className="w-full text-[#EDE7D1] dark:text-white text-[13px] bg-transparent outline-none pr-4 placeholder:text-gray-100 dark:placeholder:text-gray-400"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter')
-                        if (saerchTerm)
-                          router.push(`/search?query=${saerchTerm}`)
+                        if (searchTerm) {
+                          router.push(`/search?query=${searchTerm}`)
+                          setSearchTerm('')
+                        }
                     }}
                     onChange={(e) => {
                       setSearchTerm(e.target.value)
@@ -379,8 +385,8 @@ export default function Header() {
 
                 <div className="flex justify-center items-center text-[#EDE7D1]">
                   <button className="p-3" onClick={() => {
-                    if (saerchTerm)
-                      router.push(`/search?query=${saerchTerm}`)
+                    if (searchTerm)
+                      router.push(`/search?query=${searchTerm}`)
                   }}>
                     <Search size={20} />
                   </button>
