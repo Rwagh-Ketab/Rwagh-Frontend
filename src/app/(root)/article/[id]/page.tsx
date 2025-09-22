@@ -58,6 +58,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
     const res = await fetch(`${BASE_URL}/rwagh/articles/${id}/`, { cache: 'no-cache' });
     const article = await res.json();
+    console.log(article);
+
 
     return (
         <>
@@ -178,6 +180,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                             {article.content}
                         </ReactMarkdown>
                     </article>
+
+                    <div
+                        dangerouslySetInnerHTML={{ __html: article.html ? article.html : '<div></div>' }}
+                        className="html-content"
+                    />
 
                     {/* Footer / Meta */}
                     <footer className="mt-10 flex flex-col sm:flex-row sm:justify-between text-xs text-neutral-500 dark:text-neutral-400 gap-2 sm:gap-0">
