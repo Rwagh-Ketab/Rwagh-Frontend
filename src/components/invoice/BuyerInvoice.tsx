@@ -150,7 +150,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                         truePost='در اسرع وقت جهت پیگیری با شما تماس گرفته خواهد شد.'
                         content='در صورت طولانی شدن زمان ارسال کتاب‌ها می‌توانید درخواست رسیدگی ثبت کنید. پس از ارجاع به پشتیبانی، طبق قوانین رواق، فاکتور بررسی شده و وضعیت فروشنده و خریدار رسیدگی می‌شود.'
                         title='ارجاع به پشتیبانی'
-                        endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+                        endOfUrl={`/payment/invoices/${data.id}/refer-to-support/`}
                     />
                 </div>
 
