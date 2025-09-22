@@ -4,11 +4,12 @@ import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover
 import { Separator } from "@/components/ui/separator"
 import Link from "next/link"
 import { BookOpen, Receipt, ChevronLeft, Wallet, LogOut, User2, BookCheck } from "lucide-react"
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { AppContext } from "@/context/AppContext"
 import { Button } from "../ui/button"
 import { User } from "@/types/User"
 import ShowUserdata_phonenumber_image_name from "../ui/showUserdata_phonenumber_image_name"
+import toPersianDigits from "@/toPersianDigit"
 
 export function UserPopover({
 	userData,
@@ -22,16 +23,20 @@ export function UserPopover({
 }) {
 	const { access } = useContext(AppContext)
 
+	const [open, setOpen] = useState(false)
+
 	return (
-		<Popover>
+		<Popover open={open} onOpenChange={setOpen}>
 			{/* Trigger (click to open) */}
 			<PopoverTrigger asChild>
-				<div className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
-					<User2 color="#FAF9F6" size={20} /> </div>
+				<div onMouseEnter={() => setOpen(true)} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+					<User2 color="#FAF9F6" size={20} />
+				</div>
 			</PopoverTrigger>
 
 			{/* Popover Content */}
-			{access ? (<PopoverContent className="w-80 p-5 rounded-2xl shadow-xl bg-white dark:bg-gray-900 text-[15px]">
+			{access ? (<PopoverContent
+				onMouseLeave={() => setOpen(false)} className="w-80 p-5 rounded-2xl shadow-xl bg-white dark:bg-gray-900 text-[15px]">
 
 				{/* User Info */}
 				<Link href={'/dashboard'} className="flex items-center justify-between mb-5">
@@ -49,7 +54,8 @@ export function UserPopover({
 							<Wallet className=" w-5 h-5" />
 							<h2 className="text-[15px]">موجودی حساب</h2>
 						</div>
-						<h2 className="text-sm text-gray-400">(موجودی 0 تومان)</h2>
+						{userData &&
+							<h2 className="text-sm text-gray-400">(موجودی {toPersianDigits(userData.balance ? userData.balance : '0')} تومان)</h2>}
 					</div>
 
 					<Separator className="border-gray-200" />
@@ -96,7 +102,8 @@ export function UserPopover({
 			</PopoverContent>
 
 			) : (
-				<PopoverContent className="p-4">
+				<PopoverContent
+					onMouseLeave={() => setOpen(false)} className="p-4">
 					<Link href={'/login'}>
 						<Button className="bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
 					</Link>
