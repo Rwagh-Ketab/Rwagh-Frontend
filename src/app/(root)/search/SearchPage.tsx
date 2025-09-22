@@ -119,6 +119,7 @@ const Infinite = () => {
         {/* Mobile Filter Buttons */}
         <div className='flex md:hidden gap-2 flex-wrap m-2'>
           <Button onClick={() => setDrawerOpen(true)} className='rounded-3xl'>اعمال فیلتر</Button>
+          {searchTerm && <FilterButton label={searchTerm} onClick={() => setSearchTerm('')} />}
           {categoryNumber && <FilterButton label={category[Number(categoryNumber) - 1].display_name} onClick={() => setCategoryNumber('')} />}
           {provinceFilter && <FilterButton label={provinceFilter} onClick={() => setProvinceFilter('')} />}
           {priceRange[0] !== 0 && <FilterButton label={`حداقل قیمت: ${toPersianDigits(priceRange[0].toLocaleString())}`} onClick={() => setPriceRange([0, priceRange[1]])} />}
@@ -127,7 +128,10 @@ const Infinite = () => {
 
         {/* Sidebar Filters for Desktop */}
         <aside className='hidden md:flex flex-col gap-4 sticky top-4 border p-4 rounded-lg bg-white dark:bg-gray-900 text-black dark:text-white'>
-          <h2 className='text-xl font-semibold mb-2'>اعمال فیلتر</h2>
+          <div className='flex justify-between items-center'>
+            <h2 className='text-xl font-semibold mb-2'>اعمال فیلتر</h2>
+            {searchTerm && <FilterButton  label={searchTerm} onClick={() => setSearchTerm('')} />}
+          </div>
           <select value={provinceFilter} onChange={(e) => setProvinceFilter(e.target.value)} className='input-select'>
             <option value=''>انتخاب شهر</option>
             {province.map((p, i) => <option key={i} value={p.value}>{p.display_name}</option>)}
