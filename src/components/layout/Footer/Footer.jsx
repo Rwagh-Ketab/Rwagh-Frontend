@@ -5,8 +5,9 @@ import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { FaTelegram, FaLinkedin, FaInstagram } from 'react-icons/fa';
 
-export default function Footer () {
+export default function Footer() {
   return (
     <footer className='w-full min-h-[278px] bg-[#556B2F] relative md:mt-24 mt-[700px]'>
       <div className=' absolute bottom-10 opacity-70 flex justify-center w-full flex justify-center items-center gap-3'>
@@ -59,12 +60,7 @@ export default function Footer () {
             >
               تماس با ما
             </Link>
-            <Link
-              href={'/'}
-              className='text-[#23404C] dark:text-gray-300 text-[16px]'
-            >
-              محصولات
-            </Link>
+
             <Link
               href={'/article'}
               className='text-[#23404C] dark:text-gray-300 text-[16px]'
@@ -74,15 +70,15 @@ export default function Footer () {
           </div>
 
           <div className='flex flex-col gap-4'>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              گالری
-            </h3>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              ویدیو
-            </h3>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
+            <Link
+              href={'/'}
+              className='text-[#23404C] dark:text-gray-300 text-[16px]'
+            >
+              محصولات
+            </Link>
+            <Link href='/rules' className='text-[#23404C] dark:text-gray-300 text-[16px]'>
               قوانین و مقررات
-            </h3>
+            </Link>
             <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
               سوالات متداول
             </h3>
@@ -94,19 +90,24 @@ export default function Footer () {
             </h3>
             <div className='flex gap-4'>
               <Link
-                href='mailto:m.hassani4951383@gmail.com'
+                href='https://t.me/mahdihassanie'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
-                <Mail size={18} className='text-gray-600 dark:text-gray-300' />
+                <FaTelegram size={18} className='text-gray-600 dark:text-gray-300' />
               </Link>
               <Link
                 href='https://t.me/mahdihassanie'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
-                {/* <Telegram
-                  size={18}
-                  className='text-gray-600 dark:text-gray-300'
-                /> */}
+                <FaInstagram size={18} className='text-gray-600 dark:text-gray-300' />
+              </Link>
+
+
+              <Link
+                href='https://t.me/mahdihassanie'
+                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+              >
+                <FaLinkedin size={18} className='text-gray-600 dark:text-gray-300' />
               </Link>
             </div>
           </div>
