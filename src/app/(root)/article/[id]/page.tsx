@@ -3,6 +3,7 @@ import Image from 'next/image';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw'; // 👈 اینو اضافه کن
 import type { Metadata } from 'next';
 
 export async function generateMetadata(
@@ -60,7 +61,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     const article = await res.json();
     console.log(article);
 
-
     return (
         <>
             <script
@@ -107,23 +107,23 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                         </div>
                     )}
 
-                    {/* Content (Markdown) */}
+                    {/* Content (Markdown + HTML inside) */}
                     <article
                         className="prose prose-neutral max-w-none 
-          prose-headings:font-bold prose-headings:tracking-tight
-          prose-li:marker:text-neutral-400
-          prose-hr:my-6
-          prose-blockquote:border-s-4
-          prose-blockquote:border-neutral-300
-          prose-blockquote:text-neutral-700
-          dark:prose-invert
-          dark:prose-blockquote:border-neutral-600
-          dark:prose-blockquote:text-neutral-300
-          transition-colors duration-300
-        "
+                            prose-headings:font-bold prose-headings:tracking-tight
+                            prose-li:marker:text-neutral-400
+                            prose-hr:my-6
+                            prose-blockquote:border-s-4
+                            prose-blockquote:border-neutral-300
+                            prose-blockquote:text-neutral-700
+                            dark:prose-invert
+                            dark:prose-blockquote:border-neutral-600
+                            dark:prose-blockquote:text-neutral-300
+                            transition-colors duration-300"
                     >
                         <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
+                            rehypePlugins={[rehypeRaw]} // 👈 این اضافه شد
                             components={{
                                 a: ({ children, ...props }) => (
                                     <a
@@ -180,11 +180,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                             {article.content}
                         </ReactMarkdown>
                     </article>
-
-                    <div
-                        dangerouslySetInnerHTML={{ __html: article.html ? article.html : '<div></div>' }}
-                        className="html-content"
-                    />
 
                     {/* Footer / Meta */}
                     <footer className="mt-10 flex flex-col sm:flex-row sm:justify-between text-xs text-neutral-500 dark:text-neutral-400 gap-2 sm:gap-0">
