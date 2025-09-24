@@ -1,6 +1,9 @@
 "use client"
 
-import { Dialog_update } from "@/components/dashboard/Dialog_update"
+import PostShabaAccount from "@/components/dashboard/PostShabaAccount"
+import UpdateAddressDialog from "@/components/dashboard/UpdateAddressDialog"
+import UpdateNameDialog from "@/components/dashboard/UpdateNameDialog"
+import UpdatePhoneNumber from "@/components/dashboard/UpdatePhoneNumber"
 import { AppContext } from "@/context/AppContext"
 import toPersianDigits from "@/toPersianDigit"
 import { useContext } from "react"
@@ -26,7 +29,7 @@ export default function UserInfo() {
                     <div className="space-y-1">
                         <div className="flex justify-between items-center mx-3">
                             <h4 className="text-gray-500 font-medium">نام</h4>
-                            <Dialog_update />
+                            <UpdateNameDialog />
                         </div>
                         <p className="border-b border-border p-2 rounded-sm bg-background">
                             {user?.first_name || "—"}
@@ -35,7 +38,11 @@ export default function UserInfo() {
 
 
                     <div className="space-y-1">
-                        <h4 className="text-gray-500 font-medium mx-3">شماره تلفن</h4>
+
+                        <div className="flex justify-between items-center mx-3">
+                            <h4 className="text-gray-500 font-medium">شماره تلفن</h4>
+                            <UpdatePhoneNumber />
+                        </div>
                         <p className="border-b border-border p-2 rounded-sm bg-background">
                             {toPersianDigits(user?.phone_number ? user?.phone_number : '') || "—"}
                         </p>
@@ -43,7 +50,10 @@ export default function UserInfo() {
 
                     {/* آدرس */}
                     <div className="space-y-1">
-                        <h4 className="text-gray-500 font-medium mx-3">آدرس</h4>
+                        <div className="flex justify-between items-center mx-3">
+                            <h4 className="text-gray-500 font-medium">آدرس</h4>
+                            <UpdateAddressDialog />
+                        </div>
                         <p className="border-b border-border p-2 rounded-sm bg-background">
                             {user?.address_line || "—"}
                         </p>
@@ -59,6 +69,7 @@ export default function UserInfo() {
                 </div>
             </div>
 
+<PostShabaAccount/>
             {/* دکمه حذف حساب */}
             {/* <div className="flex flex-col items-center gap-2 mt-4">
                 <h4 className="text-[13px] text-muted-foreground">
