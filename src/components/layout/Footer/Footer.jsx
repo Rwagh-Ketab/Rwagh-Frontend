@@ -41,7 +41,7 @@ export default function Footer() {
             <div className='flex items-center gap-1'>
               <Mail className='text-[#23404C] dark:text-gray-300' size={18} />
               <h3 className='text-[#23404C] dark:text-gray-300'>
-                info@rwaq.com
+                support@rwagh.ir
               </h3>
             </div>
           </div>
@@ -90,13 +90,16 @@ export default function Footer() {
             </h3>
             <div className='flex gap-4'>
               <Link
-                href='https://t.me/mahdihassanie'
+                target='_blank'
+                href='https://t.me/+rTfmQlHA5Bc5MDc0'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
                 <FaTelegram size={18} className='text-gray-600 dark:text-gray-300' />
               </Link>
               <Link
-                href='https://t.me/mahdihassanie'
+
+                target='_blank'
+                href='https://www.instagram.com/rwagh_ketab/'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
                 <FaInstagram size={18} className='text-gray-600 dark:text-gray-300' />
@@ -104,7 +107,8 @@ export default function Footer() {
 
 
               <Link
-                href='https://t.me/mahdihassanie'
+                target='_blank'
+                href='https://www.linkedin.com/company/%D8%B1%D9%88%D8%A7%D9%82/'
                 className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
               >
                 <FaLinkedin size={18} className='text-gray-600 dark:text-gray-300' />
