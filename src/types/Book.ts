@@ -33,6 +33,8 @@ export type Tbook = {
         first_name: string
         phone_number: string
         id: number
+        eitaa_id:string
+        telegram_id:string
     }
 }
 

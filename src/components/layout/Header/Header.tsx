@@ -20,7 +20,6 @@ import {
   Home,
   Search,
   ShoppingCart,
-  Users,
   List,
   MoveLeft,
   ShoppingBag,
@@ -50,8 +49,8 @@ import LOGO from '../../../assets/iconTransparent.png'
 import NotificationPopover from "./NotificationPopover";
 import { UserPopover } from "@/components/dashboard/UserPopover";
 import ShowUserdata_phonenumber_image_name from "@/components/ui/showUserdata_phonenumber_image_name";
-import toPersianDigits from "@/toPersianDigit";
 import CategoryPopover from "./categoryPopover";
+import PostShabaAccount from "@/components/dashboard/PostShabaAccount";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -119,7 +118,7 @@ export default function Header() {
     localStorage.removeItem("refresh");
     localStorage.removeItem('access')
     setAccess('');
-    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '', balance: '' });
+    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '', balance: '', telegram_id: '', eitaa_id: '', show_phone_number: true });
     setOpen(false);
     router.push("/");
   };
@@ -245,8 +244,10 @@ export default function Header() {
                                 <h2 className="text-[12px] font-medium">موجودی حساب</h2>
                               </div>
                               {user &&
-                                <h2 className="text-sm text-gray-400">(موجودی {toPersianDigits(user.balance ? user.balance : '0')} تومان)</h2>}
+                                <h2 className="text-[12px] text-gray-400">(موجودی {Number(user.balance).toLocaleString('fa-IR')} تومان)</h2>}
                             </div>
+
+                            {user && Number(user.balance) > 5000 && <PostShabaAccount />}
 
                             <NotificationPopover setOpenSheet={setOpen} />
 
@@ -321,7 +322,7 @@ export default function Header() {
             <div className="h-[52px] w-[949px] flex justify-between mx-auto bg-[#FFFFFF] dark:bg-[#1f2937] rounded-3xl px-5">
               {/* منو سمت راست */}
               <div className="flex gap-7 justify-center items-center">
-                {[
+                {/* {[
                   { title: 'بازارچه', icon: <Home size={16} color="#AFB9BD" />, to: '/' },
                   { title: 'همه کتاب ها', icon: <ShoppingCart size={16} color="#AFB9BD" />, to: '/search' },
                   { title: 'معرفی', icon: <Users size={16} color="#AFB9BD" />, to: '/article' },
@@ -331,9 +332,19 @@ export default function Header() {
                     <div>{item.icon}</div>
                     <h2 className="text-[#23404C] dark:text-gray-100">{item.title}</h2>
                   </Link>
-                ))}
+                ))} */}
+
+                <Link href={'/'} className="flex justify-center items-center gap-1">
+                  <Home size={16} color="#AFB9BD" />
+                  <h2 className="text-[#23404C] dark:text-gray-100">بازارچه</h2>
+                </Link>
 
                 <CategoryPopover />
+
+                <Link href={'/contact'} className="flex justify-center items-center gap-1">
+                  <Phone size={16} color="#AFB9BD" />
+                  <h2 className="text-[#23404C] dark:text-gray-100">تماس با پشتیبانی</h2>
+                </Link>
               </div>
 
               {/* منو سمت چپ */}
