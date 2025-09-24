@@ -84,7 +84,8 @@ export default function BookPage({ id }: { id: number }) {
               publisher={data.publisher}
               real_price={data.real_price}
               translator={data.traslator}
-              rwagh_booth={data.rwagh_booth}
+              eitaa_id={data.created_by.eitaa_id}
+              telegram_id={data.created_by.telegram_id}
             />
           </div>
         </div>

@@ -3,7 +3,6 @@ import React, { useContext, useState } from 'react'
 import Link from 'next/link'
 import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
-import { useRouter } from 'next/navigation'
 import toPersianDigits from '@/toPersionDigit'
 import { User } from 'lucide-react'
 
@@ -21,7 +20,8 @@ function Properties({
   real_price,
   id_book,
   id_person,
-  rwagh_booth
+  eitaa_id,
+  telegram_id
 }: {
   first_name: string
   category: string
@@ -36,12 +36,12 @@ function Properties({
   page_number: string
   id_book: number
   id_person: number
-  rwagh_booth: boolean
+  eitaa_id: string
+  telegram_id: string
 }) {
   const [activePage, setActivePage] = useState<boolean>(false)
   const [showFullPhone, setShowFullPhone] = useState<boolean>(false)
   const { access } = useContext(AppContext)
-  const router = useRouter()
 
   const getMaskedPhone = (phone: string) => {
     let maskedPhone = ''
@@ -93,27 +93,48 @@ function Properties({
               <h2>{last_name}</h2>
             </div>
           </Link>
-
-          <button
-            onClick={() => {
-              if (access)
-                setShowFullPhone(!showFullPhone)
-              else {
-                toast.error('ابتدا باید وارد شوید.')
-                router.push('/login')
-              }
-            }}
-            className="flex justify-between items-center text-base sm:text-lg"
-          >
-            {rwagh_booth ? <></> : <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>}
-            <h2 className="text-[#919191] dark:text-gray-400">
-              {rwagh_booth ? 'خرید با اطمینان و مستقیم از رواق , برای خرید با پشنیبانی هماهنگ کنید'
-                : showFullPhone
+          {phone_number &&
+            <button
+              onClick={() => {
+                if (access)
+                  setShowFullPhone(!showFullPhone)
+                else {
+                  toast.error('ابتدا باید وارد شوید.')
+                }
+              }}
+              className="flex justify-between items-center text-base sm:text-lg"
+            >
+              <h1 className="text-[#000000] dark:text-gray-200">شماره تلفن</h1>
+              <h2 className="text-[#919191] dark:text-gray-400">
+                {showFullPhone
                   ? toPersianDigits(phone_number)
                   : getMaskedPhone(phone_number)
-              }
-            </h2>
-          </button>
+                }
+              </h2>
+            </button>
+          }
+
+          {eitaa_id &&
+            <div
+              className="flex justify-between items-center text-base sm:text-lg">
+
+              <h1 className="text-[#000000] dark:text-gray-200">آیدی ایتا</h1>
+              <h2 className="text-[#919191] dark:text-gray-400">
+                {eitaa_id}
+              </h2>
+            </div>
+          }
+
+           {telegram_id &&
+            <div
+              className="flex justify-between items-center text-base sm:text-lg">
+
+              <h1 className="text-[#000000] dark:text-gray-200">آیدی ایتا</h1>
+              <h2 className="text-[#919191] dark:text-gray-400">
+                {telegram_id}
+              </h2>
+            </div>
+          }
         </div>
       ) : (
         // Book Info
