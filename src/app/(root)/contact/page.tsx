@@ -38,7 +38,7 @@ export default function ContactPage() {
       <div className="grid gap-6">
         {/* ایمیل */}
         <a
-          href="mailto:m.hassani4951383@gmail.com"
+          href="mailto:support@rwagh.ir"
           className="flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition p-5"
         >
           <div className="p-3 bg-blue-500 text-white rounded-full">
@@ -49,14 +49,14 @@ export default function ContactPage() {
               ایمیل
             </h2>
             <p className="text-gray-600 dark:text-gray-300 text-sm">
-              m.hassani4951383@gmail.com
+              support@rwagh.ir
             </p>
           </div>
         </a>
 
         {/* تلگرام */}
         <a
-          href="https://t.me/mahdihassanie"
+          href="https://t.me/Rwagh_support"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition p-5"
@@ -69,7 +69,7 @@ export default function ContactPage() {
               تلگرام
             </h2>
             <p className="text-gray-600 dark:text-gray-300 text-sm">
-              mahdihassanie@
+              Rwagh_support@
             </p>
           </div>
         </a>
