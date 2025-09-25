@@ -2,6 +2,7 @@
 import { useMotionValueEvent, motion, useScroll } from 'framer-motion'
 import { useState, useRef, useContext } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'  // ✅ اضافه شد
 import { AppContext } from '@/context/AppContext'
 import { Plus } from 'lucide-react'
 
@@ -9,7 +10,8 @@ export default function Buttons_Main() {
   const [hidden, setHidden] = useState(false)
   const { scrollY } = useScroll()
   const lastYRef = useRef(0)
-  const { access } = useContext(AppContext)  // ✅ دسترسی به access
+  const { access } = useContext(AppContext)
+  const pathname = usePathname() // ✅ مسیر فعلی رو می‌گیریم
 
   useMotionValueEvent(scrollY, 'change', y => {
     const difference = y - lastYRef.current
@@ -18,6 +20,9 @@ export default function Buttons_Main() {
       lastYRef.current = y
     }
   })
+
+  // ✅ اگر صفحه /post بود، کلاً چیزی برنگردونه
+  if (pathname === '/post') return null
 
   return (
     <motion.div
@@ -28,11 +33,11 @@ export default function Buttons_Main() {
         visible: { y: 0, opacity: 1 },
         hidden: { y: 200, opacity: 0.5 }
       }}
-      transition={{duration:.2}}
+      transition={{ duration: .2 }}
       className='md:hidden fixed bottom-0 left-0 right-0 z-50 flex w-full justify-center border'
     >
       <div className='relative w-full'>
-        {access && ( // ✅ دکمه پست فقط وقتی لاگین باشه
+        {access && (
           <Link
             href="/post"
             className="absolute -top-20 right-10 p-4 bg-green-1 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300"

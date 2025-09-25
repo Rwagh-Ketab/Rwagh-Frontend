@@ -50,7 +50,6 @@ import NotificationPopover from "./NotificationPopover";
 import { UserPopover } from "@/components/dashboard/UserPopover";
 import ShowUserdata_phonenumber_image_name from "@/components/ui/showUserdata_phonenumber_image_name";
 import CategoryPopover from "./categoryPopover";
-import PostShabaAccount from "@/components/dashboard/PostShabaAccount";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -118,7 +117,7 @@ export default function Header() {
     localStorage.removeItem("refresh");
     localStorage.removeItem('access')
     setAccess('');
-    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '', balance: '', telegram_id: '', eitaa_id: '', show_phone_number: true });
+    setUser({ first_name: '', last_name: '', phone_number: '', postal_code: '', address_line: '', profile: '', balance: '', telegram_id: '', eitaa_id: '', show_phone_number: true, account_holder_name: '', shaba_number: '' });
     setOpen(false);
     router.push("/");
   };
@@ -238,16 +237,15 @@ export default function Header() {
                             </Link>
 
                             {/* موجودی حساب */}
-                            <div className="flex justify-between items-center">
+                            <Link href={'/withdrawals'} className="flex justify-between items-center">
                               <div className="flex items-center gap-2">
                                 <Wallet size={18} />
                                 <h2 className="text-[12px] font-medium">موجودی حساب</h2>
                               </div>
                               {user &&
                                 <h2 className="text-[12px] text-gray-400">(موجودی {Number(user.balance).toLocaleString('fa-IR')} تومان)</h2>}
-                            </div>
+                            </Link>
 
-                            {user && Number(user.balance) > 5000 && <PostShabaAccount />}
 
                             <NotificationPopover setOpenSheet={setOpen} />
 

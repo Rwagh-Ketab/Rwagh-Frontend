@@ -9,4 +9,6 @@ export type User = {
   show_phone_number: boolean
   telegram_id: string
   eitaa_id: string
+  account_holder_name: string,
+  shaba_number: string
 }

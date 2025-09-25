@@ -2,7 +2,6 @@
 
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogFooter,
 } from "@/components/ui/dialog"
@@ -83,7 +82,7 @@ export default function UpdateNameDialog() {
           ))}
 
           <DialogFooter>
-            <Button type="submit" disabled={loading} className="bg-[#00A693] text-white w-[50%]">
+            <Button type="submit" disabled={loading} className="bg-green-1 hover:bg-green-1 text-white w-full">
               {loading ? (
                 <span className="flex items-center gap-2">
                   <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />
@@ -91,9 +90,7 @@ export default function UpdateNameDialog() {
                 </span>
               ) : "ذخیره"}
             </Button>
-            <DialogClose asChild>
-              <Button variant="outline" type="button" className="w-[50%]">انصراف</Button>
-            </DialogClose>
+            
           </DialogFooter>
         </form>
       </DialogContent>

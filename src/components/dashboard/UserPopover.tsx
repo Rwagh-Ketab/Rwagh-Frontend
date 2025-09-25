@@ -9,7 +9,6 @@ import { AppContext } from "@/context/AppContext"
 import { Button } from "../ui/button"
 import { User } from "@/types/User"
 import ShowUserdata_phonenumber_image_name from "../ui/showUserdata_phonenumber_image_name"
-import PostShabaAccount from "./PostShabaAccount"
 export function UserPopover({
 	userData,
 	handleLogout
@@ -56,9 +55,6 @@ export function UserPopover({
 						{userData &&
 							<h2 className="text-sm text-gray-400">(موجودی {Number(userData.balance).toLocaleString('fa-IR')} تومان)</h2>}
 					</div>
-
-					{userData && Number(userData.balance) > 5000 && <PostShabaAccount />}
-
 					<Separator className="border-gray-200" />
 
 					{/* کتاب‌های من */}

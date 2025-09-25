@@ -88,7 +88,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
 
                 {data?.postal_code && <p>🏤 کدپستی: {toPersianDigits(data.postal_code)}</p>}
                 <p>🚚 هزینه ارسال: {toPersianDigits(String(data?.shipping_cost))} تومان</p>
-                <p>💰 مبلغ کل: <strong className="text-[#00A693]">
+                <p>💰 مبلغ کل: <strong className="text-green-1">
                     {toPersianDigits(String(data?.total_price.toLocaleString()))} تومان
                 </strong></p>
                 <p>📍 آدرس: {data?.address_line}</p>
@@ -131,7 +131,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                     onClick={handle_click}
                     className={`${loadingButton ? 'opacity-20' : ''} w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition`}
                 >
-                    {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : data?.status == 5 ? 'تحویل داده شده' : data?.status == 6 ? 'منقضی شده' : 'بازگشت وجه'}
+                    {data?.status == 1 ? "باید صبر کنید تا فروشنده تایید کند" : data?.status == 2 ? 'پرداخت مبلغ' : data?.status == 3 ? 'فاکتور توسط فروشنده رد شده' : data?.status == 4 ? "صبرکن تا کتابها به دستت برسه" : data?.status == 5 ? 'تحویل داده شده' : data?.status == 6 ? 'منقضی شده' : 'ارجاع به پشتیبانی'}
                 </button>
             }
 

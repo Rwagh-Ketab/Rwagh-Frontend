@@ -13,8 +13,9 @@ import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import { useRouter } from 'next/navigation'
 import ShowUserdata_phonenumber_image_name from '../ui/showUserdata_phonenumber_image_name'
+import DialogBuyer from './DialogBuyer'
 
-export default function SellerInvoice({ data }: { data: invoice}) {
+export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)
     const router = useRouter()
 
@@ -97,7 +98,7 @@ export default function SellerInvoice({ data }: { data: invoice}) {
             <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
                 <div className='flex justify-between'>
                     {data &&
-                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile:'https://api.rwagh.ir' + data.buyer.profile }} />}
+                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile: 'https://api.rwagh.ir' + data.buyer.profile }} />}
                     <p className='flex items-center justify-center gap-1'><span>📦</span> <span className="font-semibold">{data?.status_display}</span></p>
                 </div>
                 <p>📍 آدرس: {data?.address_line}</p>
@@ -182,6 +183,10 @@ export default function SellerInvoice({ data }: { data: invoice}) {
                     </button>
                 </div>
             )}
+
+            {data?.status == 6 &&
+                <DialogBuyer buttonStyle='bg-green-1 hover:bg-green-1' content='درصورت ارسال درست کتاب ها میتوانید برام دریافت مبلغ کتاب روی این گزینه بزنید' endOfUrl={`/payment/invoices/${data.id}/send-books/`} title='تایید ارسال ضحیح کتاب' truePost='شما میتوانید برای دریافت' />
+            }
         </div>
 
     )

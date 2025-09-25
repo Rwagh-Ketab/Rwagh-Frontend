@@ -1,7 +1,7 @@
 "use client"
 
-import PostShabaAccount from "@/components/dashboard/PostShabaAccount"
-import UpdateAddressDialog from "@/components/dashboard/UpdateAddressDialog"
+import PostShabaAccount from "@/components/dashboard/UpdateShabaAccount"
+import {UpdateAddressLineDialog , UpdatePostalCodeDialog} from "@/components/dashboard/UpdateAddressDialog"
 import UpdateNameDialog from "@/components/dashboard/UpdateNameDialog"
 import UpdatePhoneNumber from "@/components/dashboard/UpdatePhoneNumber"
 import { AppContext } from "@/context/AppContext"
@@ -52,7 +52,7 @@ export default function UserInfo() {
                     <div className="space-y-1">
                         <div className="flex justify-between items-center mx-3">
                             <h4 className="text-gray-500 font-medium">آدرس</h4>
-                            <UpdateAddressDialog />
+                            <UpdateAddressLineDialog />
                         </div>
                         <p className="border-b border-border p-2 rounded-sm bg-background">
                             {user?.address_line || "—"}
@@ -60,8 +60,10 @@ export default function UserInfo() {
                     </div>
 
                     {/* کد پستی */}
-                    <div className="space-y-1">
-                        <h4 className="text-gray-500 font-medium mx-3">کد پستی</h4>
+                    <div className="space-y-1"><div className="flex justify-between items-center mx-3">
+                            <h4 className="text-gray-500 font-medium">کدپستی</h4>
+                            <UpdatePostalCodeDialog />
+                        </div>
                         <p className="border-border p-2 rounded-sm bg-background">
                             {toPersianDigits(user?.postal_code ? user?.postal_code : '—') || "—"}
                         </p>

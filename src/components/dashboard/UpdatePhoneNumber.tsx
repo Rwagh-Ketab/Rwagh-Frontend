@@ -2,7 +2,6 @@
 
 import {
     Dialog,
-    DialogClose,
     DialogContent,
     DialogFooter,
 } from "@/components/ui/dialog"
@@ -19,6 +18,8 @@ import { DialogTrigger } from "@radix-ui/react-dialog"
 import { PenLine } from "lucide-react"
 import Checkbox from "@mui/material/Checkbox"
 import { Label } from "../ui/label"
+import EitaaIcon from "@/lib/EitaaIcon"
+import TelegramIcon from "@/lib/TelegramIcon"
 
 
 export default function UpdateNameDialog() {
@@ -62,42 +63,58 @@ export default function UpdateNameDialog() {
                 <PenLine size={15} color="#556B2F" />
             </DialogTrigger>
             <DialogContent className="sm:max-w-md rtl text-right">
-                <h1 className="text-center">تغییر نام کاربری</h1>
+                <h1 className="text-center">راه های ارتباطی</h1>
                 <form onSubmit={formik.handleSubmit} className="space-y-5">
                     <div className="space-y-2">
-                        <div className='flex justify-between items-center w-full rounded-[10px] border-gray-200 border-2'>
-                            <Label htmlFor="show-phone-number" className="pr-2 text-gray-500">نمایش شماره تلفن</Label>
-                            <Checkbox
-                                checked={formik.values.show_phone_number}
-                                onChange={(e) => formik.setFieldValue('show_phone_number', e.target.checked)}
-                            />
-
+                        <div className='flex justify-between items-center w-full'>
+                            <Label htmlFor="show-phone-number" className="pr-2 text-xl text-gray-800 dark:text-gray-300">نمایش شماره تلفن</Label>
+                            <div className="dark:bg-gray-700 rounded-full l">
+                                <Checkbox
+                                    checked={formik.values.show_phone_number}
+                                    onChange={(e) => formik.setFieldValue('show_phone_number', e.target.checked)}
+                                    className="bg-green-1"
+                                    color="success"
+                                />
+                            </div>
                         </div>
                         {formik.touched.telegram_id && formik.errors.telegram_id && (
                             <p className="text-sm text-red-500">{formik.errors.telegram_id}</p>
                         )}
                     </div>
                     <div className="space-y-2">
-                        <Input
-                            id="telegram_id"
-                            name="telegram_id"
-                            value={formik.values.telegram_id}
-                            onChange={formik.handleChange}
-                            placeholder="ایدی تلگرام با @"
-                        />
+                        <div className="relative">
+                            <Input
+                                dir="ltr"
+                                id="telegram_id"
+                                name="telegram_id"
+                                value={formik.values.telegram_id}
+                                onChange={formik.handleChange}
+                                placeholder="ایدی تلگرام"
+                            />
+                            <div className="absolute right-2 top-2">
+                                <TelegramIcon size={20} />
+                            </div>
+                        </div>
                         {formik.touched.telegram_id && formik.errors.telegram_id && (
                             <p className="text-sm text-red-500">{formik.errors.telegram_id}</p>
                         )}
                     </div>
 
                     <div className="space-y-2">
-                        <Input
-                            id="eitaa_id"
-                            name="eitaa_id"
-                            value={formik.values.eitaa_id}
-                            onChange={formik.handleChange}
-                            placeholder="ایدی ایتا با @"
-                        />
+                        <div className="relative">
+                            <Input
+                                dir="ltr"
+                                id="eitaa_id"
+                                name="eitaa_id"
+                                value={formik.values.eitaa_id}
+                                onChange={formik.handleChange}
+                                placeholder="آیدی ایتا"
+                            />
+
+                            <div className="absolute right-2 top-2">
+                                <EitaaIcon size={20} />
+                            </div>
+                        </div>
                         {formik.touched.eitaa_id && formik.errors.eitaa_id && (
                             <p className="text-sm text-red-500">{formik.errors.eitaa_id}</p>
                         )}
@@ -108,7 +125,7 @@ export default function UpdateNameDialog() {
                     ))}
 
                     <DialogFooter>
-                        <Button type="submit" disabled={loading} className="bg-[#00A693] text-white w-[50%]">
+                        <Button type="submit" disabled={loading} className="bg-green-1 hover:bg-green-1 text-white w-full">
                             {loading ? (
                                 <span className="flex items-center gap-2">
                                     <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />
@@ -116,9 +133,6 @@ export default function UpdateNameDialog() {
                                 </span>
                             ) : "ذخیره"}
                         </Button>
-                        <DialogClose asChild>
-                            <Button variant="outline" type="button" className="w-[50%]">انصراف</Button>
-                        </DialogClose>
                     </DialogFooter>
                 </form>
             </DialogContent>
