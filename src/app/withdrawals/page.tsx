@@ -5,6 +5,8 @@ import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersianDigit'
 import React, { useContext, useEffect, useState } from 'react'
+import UpdateShabaNumber from './UpdateShabaNumber'
+import UpdateAccountHolderName from './UpdateAccountHolderName'
 
 type Withdrawal = {
     id: number
@@ -19,7 +21,7 @@ type Withdrawal = {
 }
 
 function Page() {
-    const { access ,user} = useContext(AppContext)
+    const { access, user } = useContext(AppContext)
     const [data, setData] = useState<Withdrawal[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
@@ -51,40 +53,67 @@ function Page() {
     }, [access])
 
     if (loading)
-        return <div className="p-6 text-center text-gray-600">⏳ در حال بارگذاری...</div>
+        return <div className="p-6 text-center text-gray-600 dark:text-gray-300">⏳ در حال بارگذاری...</div>
+
     if (error)
-        return <div className="p-6 text-center text-red-500">{error}</div>
+        return <div className="p-6 text-center text-red-500 dark:text-red-400">{error}</div>
 
     return (
         <div className="max-w-2xl mx-auto p-4 space-y-6">
+            {/* Header */}
             <div className='flex justify-between items-center'>
-                <h1 className="text-2xl font-bold text-center text-gray-800">
+                <h1 className="md:text-2xl font-bold text-center text-gray-800 dark:text-gray-100 text-xl">
                     درخواست‌های برداشت از حساب
                 </h1>
                 {user && Number(user.balance) > 5000 && <UpdateShabaAccount />}
             </div>
 
+            <div className="space-y-1">
+                <div className="flex justify-between items-center mx-3">
+                    <h4 className="text-gray-500 font-medium">شماره شبا</h4>
+                    <UpdateShabaNumber />
+                </div>
+                <p className="border-b border-border p-2 rounded-sm">
+                    IR {toPersianDigits(user?.shaba_number || '') || "—"}
+                </p>
+            </div>
+
+
+            <div className="space-y-1">
+
+                <div className="flex justify-between items-center mx-3">
+                    <h4 className="text-gray-500 font-medium">نام صاحب حساب</h4>
+                    <UpdateAccountHolderName />
+                </div>
+                <p className="border-b border-border p-2 rounded-sm">
+                    {user?.account_holder_name || "—"}
+                </p>
+            </div>
+            {/* Empty State */}
             {data.length === 0 ? (
-                <div>
-                    <h4 className="text-center text-gray-500">درصورت اینکه موجودی حساب شما بیشتراز 5,000 تومان باشد میتوانید درخواست برداشت از حساب کاربری ثبت کنید.</h4>
+                <div className="text-center text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 p-6 rounded-xl">
+                    <h4>
+                        درصورتی که موجودی حساب شما بیشتر از ۵٬۰۰۰ تومان باشد، می‌توانید درخواست برداشت از حساب کاربری ثبت کنید.
+                    </h4>
                 </div>
             ) : (
                 <ul className="space-y-4">
                     {data.map((item) => (
                         <li
                             key={item.id}
-                            className="bg-white shadow-md rounded-xl p-4 border border-gray-100 hover:shadow-lg transition-shadow"
+                            className="bg-white dark:bg-gray-900 p-5 border border-gray-100 dark:border-gray-700 
+                            hover:shadow-xl hover:border-gray-300 dark:hover:border-gray-600 transition-all duration-200"
                         >
                             {/* مبلغ */}
                             <div className="flex justify-between text-lg font-semibold">
-                                <span>💰 مبلغ:</span>
-                                <span className="text-green-600">
+                                <span className="text-gray-700 dark:text-gray-300">💰 مبلغ:</span>
+                                <span className="text-green-600 dark:text-green-400">
                                     {Number(item.amount).toLocaleString('fa-IR')} تومان
                                 </span>
                             </div>
 
                             {/* شبا و نام */}
-                            <div className="mt-3 space-y-1 text-gray-700 text-sm">
+                            <div className="mt-3 space-y-1 text-gray-700 dark:text-gray-300 text-sm">
                                 <div className="flex justify-between">
                                     <span>🏦 شماره شبا:</span>
                                     <span className="font-mono">{toPersianDigits(item.shaba_number)}</span>
@@ -97,20 +126,20 @@ function Page() {
 
                             {/* وضعیت */}
                             <div className="mt-4 flex justify-between items-center">
-                                <span>وضعیت:</span>
+                                <span className="text-gray-700 dark:text-gray-400">وضعیت:</span>
                                 <span
                                     className={`px-3 py-1 rounded-full text-xs font-bold ${item.status === 1
-                                        ? 'bg-yellow-100 text-yellow-700'
-                                        : 'bg-green-100 text-green-700'
+                                        ? 'bg-yellow-100 dark:bg-yellow-800/30 text-yellow-700 dark:text-yellow-300'
+                                        : 'bg-green-100 dark:bg-green-800/30 text-green-700 dark:text-green-300'
                                         }`}
                                 >
-                                    {item.status === 1 ? 'در حال بررسی' : '✅ تسویه شده'}
+                                    {item.status === 1 ? '⏳ در حال بررسی' : '✅ تسویه شده'}
                                 </span>
                             </div>
 
                             {/* تاریخ پرداخت */}
                             {item.payment_date && (
-                                <div className="mt-2 flex justify-between text-gray-600 text-sm">
+                                <div className="mt-2 flex justify-between text-gray-600 dark:text-gray-400 text-sm">
                                     <span>📅 تاریخ پرداخت:</span>
                                     <span>
                                         {new Date(item.payment_date).toLocaleDateString('fa-IR')}
