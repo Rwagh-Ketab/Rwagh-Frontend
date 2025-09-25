@@ -5,6 +5,8 @@ import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
 import toPersianDigits from '@/toPersionDigit'
 import { User } from 'lucide-react'
+import EitaaIcon from '@/lib/EitaaIcon'
+import TelegramIcon from '@/lib/TelegramIcon'
 
 function Properties({
   province,
@@ -114,27 +116,19 @@ function Properties({
             </button>
           }
 
-          {eitaa_id &&
-            <div
-              className="flex justify-between items-center text-base sm:text-lg">
+          <div className='flex justify-center items-center'>
+            {eitaa_id &&
+              <Link href={`https://eitaa.com/${eitaa_id}`} target='_blank'>
+                <EitaaIcon size={30} />
+              </Link>
+            }
 
-              <h1 className="text-[#000000] dark:text-gray-200">آیدی ایتا</h1>
-              <h2 className="text-[#919191] dark:text-gray-400">
-                {eitaa_id}
-              </h2>
-            </div>
-          }
-
-           {telegram_id &&
-            <div
-              className="flex justify-between items-center text-base sm:text-lg">
-
-              <h1 className="text-[#000000] dark:text-gray-200">آیدی ایتا</h1>
-              <h2 className="text-[#919191] dark:text-gray-400">
-                {telegram_id}
-              </h2>
-            </div>
-          }
+            {telegram_id &&
+              <Link href={`https://t.me/${telegram_id}`} target='_blank'>
+                <TelegramIcon size={30} />
+              </Link>
+            }
+          </div>
         </div>
       ) : (
         // Book Info
