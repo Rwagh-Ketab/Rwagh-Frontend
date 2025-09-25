@@ -8,12 +8,13 @@ import BASE_URL from '@/const/config'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
 import toEnglishDigits from '@/toEnglishDigit'
-import { invoice } from '../types/Invoices'
+import { Book, invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import { useRouter } from 'next/navigation'
 import ShowUserdata_phonenumber_image_name from '../ui/showUserdata_phonenumber_image_name'
 import DialogBuyer from './DialogBuyer'
+import { Loader2 } from 'lucide-react'
 
 export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)
@@ -24,170 +25,171 @@ export default function SellerInvoice({ data }: { data: invoice }) {
             shipping_cost: ''
         },
         validationSchema: Yup.object({
-            shipping_cost: Yup.string().required('نباید این فیلد خالی باشید')
+            shipping_cost: Yup.string().required('هزینه ارسال الزامی است')
         }),
-        onSubmit: (values) => {
-
-            const finish_buy = async () => {
-                try {
-                    await axios.post(
-                        `${BASE_URL}/payment/invoices/${data?.id}/action/`,
-                        {
-                            action: 'approve',
-                            shipping_cost: values.shipping_cost,
+        onSubmit: async (values) => {
+            try {
+                await axios.post(
+                    `${BASE_URL}/payment/invoices/${data?.id}/action/`,
+                    {
+                        action: 'approve',
+                        shipping_cost: values.shipping_cost,
+                    },
+                    {
+                        headers: {
+                            ...(access && { Authorization: `Bearer ${access}` }),
                         },
-                        {
-                            headers: {
-                                ...(access && { Authorization: `Bearer ${access}` }),
-                            },
-                        }
-                    )
-                    window.location.reload()
-                } catch (err) {
-                    console.error(err)
-                    if (axios.isAxiosError(err) && err.response?.status == 409) {
-                        const books = err.response.data.invoiced_books;
-                        let invoiced_books_name = ''
-
-                        for (let index = 0; index < books.length; index++) {
-                            const element = books[index];
-
-                            invoiced_books_name += element.title
-                            if (index < books.length - 1)
-                                invoiced_books_name += ','
-                        }
-                        console.log(invoiced_books_name);
-
-                        toast.error(`کتاب  '${invoiced_books_name}'  قبلا رزرو شده است`, {
-                            style: {
-                                fontSize: '12px'
-                            }
-                        })
                     }
+                )
+                toast.success('فاکتور تایید شد ✅')
+                window.location.reload()
+            } catch (err) {
+                console.error(err)
+                if (axios.isAxiosError(err) && err.response?.status === 409) {
+                    const books = err.response.data.invoiced_books;
+                    const invoiced_books_name = books.map((b: Book) => b.title).join(', ')
+                    toast.error(`کتاب‌(ها): ${invoiced_books_name} قبلا رزرو شده‌اند`, {
+                        style: { fontSize: '12px' },
+                    })
+                } else {
+                    toast.error('خطایی رخ داد!')
                 }
             }
-            finish_buy()
         }
     })
 
     const rejectInvoice = async () => {
-        await axios.post(
-            `${BASE_URL}/payment/invoices/${data?.id}/action/`,
-            {
-                action: 'reject',
-                shipping_cost: 0
-            },
-            {
-                headers: {
-                    ...(access && { Authorization: `Bearer ${access}` }),
+        try {
+            await axios.post(
+                `${BASE_URL}/payment/invoices/${data?.id}/action/`,
+                {
+                    action: 'reject',
+                    shipping_cost: 0,
                 },
-            }
-        ).then(({ data }) => {
-            console.log(data);
+                { headers: { ...(access && { Authorization: `Bearer ${access}` }) } }
+            )
+            toast.success('فاکتور رد شد ❌')
             router.refresh()
-        })
+        } catch {
+            toast.error('خطایی در رد فاکتور رخ داد')
+        }
     }
 
     return (
-        <div className=" relative max-w-2xl mx-auto m-4 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded shadow-md p-8 print:p-4 print:shadow-none print:border-none">
-            <header className="mb-6 border-b pb-4 text-center">
-                <h1 className="text-2xl font-bold text-gray-800 dark:text-white">پیش‌فاکتور فروش</h1>
-                <p className="text-sm text-gray-600 dark:text-gray-400">شماره: #{data?.id}</p>
+        <div className="relative max-w-2xl mx-auto my-6 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg p-6 space-y-6">
+            {/* Header */}
+            <header className="text-center space-y-1 border-b pb-4">
+                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">پیش‌فاکتور فروش</h1>
+                <p className="text-gray-500 text-sm">شماره: #{toPersianDigits(data?.id.toString())}</p>
             </header>
 
-            <section className="mb-6 space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                <div className='flex justify-between'>
-                    {data &&
-                        <ShowUserdata_phonenumber_image_name user={{ first_name: data.buyer.first_name, last_name: data.buyer.last_name, phone_number: data.buyer.phone_number, profile: 'https://api.rwagh.ir' + data.buyer.profile }} />}
-                    <p className='flex items-center justify-center gap-1'><span>📦</span> <span className="font-semibold">{data?.status_display}</span></p>
-                </div>
+            {/* Buyer Info */}
+            <section className="flex justify-between items-center">
+                <ShowUserdata_phonenumber_image_name
+                    user={{
+                        first_name: data.buyer.first_name,
+                        last_name: data.buyer.last_name,
+                        phone_number: data.buyer.phone_number,
+                        profile: data.buyer.profile
+                            ? `https://api.rwagh.ir${data.buyer.profile}`
+                            : '/default-avatar.png',
+                    }}
+                />
+                <span className="text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full">
+                    📦 {data.status_display}
+                </span>
+            </section>
+
+            {/* Invoice Details */}
+            <section className="space-y-1 text-sm text-gray-700 dark:text-gray-300">
                 <p>📍 آدرس: {data?.address_line}</p>
-                <p>🏤 کدپستی: {data?.postal_code}</p>
+                <p>🏤 کد پستی: {data?.postal_code}</p>
                 <p>🚚 هزینه ارسال: {toPersianDigits(String(data?.shipping_cost))} تومان</p>
-                <p>💰 مبلغ کل: <strong className="text-[#00A693]">
-                    {toPersianDigits(String(data?.total_price.toLocaleString()))} تومان
-                </strong>
+                <p className="font-semibold text-green-600">
+                    💰 مبلغ کل: {toPersianDigits(data.total_price.toLocaleString())} تومان
                 </p>
             </section>
 
-            <table className="w-full text-sm border-t border-gray-300 dark:border-gray-600">
+            {/* Cart Table */}
+            <table className="w-full text-sm border-t border-gray-200 dark:border-gray-700">
                 <thead>
-                    <tr className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white">
-                        <th className="py-2 px-3 text-right font-medium border-b border-gray-300 dark:border-gray-700">کتاب</th>
-                        <th className="py-2 px-3 text-right font-medium border-b border-gray-300 dark:border-gray-700">نویسنده</th>
-                        <th className="py-2 px-3 text-right font-medium border-b border-gray-300 dark:border-gray-700">قیمت</th>
+                    <tr className="bg-gray-50 dark:bg-gray-800 text-gray-800 dark:text-gray-100">
+                        <th className="py-2 px-3 text-right font-medium">کتاب</th>
+                        <th className="py-2 px-3 text-right font-medium">نویسنده</th>
+                        <th className="py-2 px-3 text-right font-medium">قیمت</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {data?.cart.items.map(item => (
-                        <tr key={item.id} className="border-b last:border-b-0 border-gray-200 dark:border-gray-700">
-                            <td className="py-2 px-3 text-right">
-                                <Link href={`/book/${item.book.id}`}>
+                    {data?.cart.items.map((item) => (
+                        <tr
+                            key={item.id}
+                            className="border-b last:border-none border-gray-200 dark:border-gray-700"
+                        >
+                            <td className="py-2 px-3">
+                                <Link href={`/book/${item.book.id}`} className="hover:underline">
                                     {item.book.title}
                                 </Link>
                             </td>
-
-                            <td className="py-2 px-3 text-right">
-                                <Link href={`/book/${item.id}`}>
-                                    {item.book.author}
-                                </Link>
-                            </td>
-
-                            <td className="py-2 px-3 text-right">
-                                {toPersianDigits(String(item.book.sale_price)).toLocaleString()} تومان
+                            <td className="py-2 px-3">{item.book.author}</td>
+                            <td className="py-2 px-3">
+                                {toPersianDigits(item.book.sale_price.toLocaleString())} تومان
                             </td>
                         </tr>
                     ))}
                 </tbody>
             </table>
 
+            {/* Actions */}
             {data?.status === 1 && (
-                <div>
-
-                    <form onSubmit={formik.handleSubmit} className="mt-6 space-y-4 print:hidden">
-                        <label htmlFor="shipping" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            هزینه حمل و نقل: (تومان)
+                <form onSubmit={formik.handleSubmit} className="space-y-4">
+                    <div>
+                        <label htmlFor="shipping_cost" className="block text-sm font-medium">
+                            هزینه حمل و نقل (تومان)
                         </label>
                         <input
                             id="shipping_cost"
                             type="text"
                             inputMode="numeric"
                             value={formik.values.shipping_cost}
-                            onChange={(e) => {
-                                formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))
-                            }}
+                            onChange={(e) => formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))}
                             onBlur={formik.handleBlur}
-                            className={`${formik.errors.shipping_cost && formik.touched.shipping_cost
-                                ? 'border-red-600'
-                                : 'border-gray-300'
-                                } w-full p-2 border dark:border-gray-600 rounded-md dark:bg-gray-800 dark:text-white`}
-                            placeholder="هزینه ارسال"
+                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white ${formik.errors.shipping_cost && formik.touched.shipping_cost
+                                ? 'border-red-500'
+                                : 'border-gray-300 dark:border-gray-600'
+                                }`}
+                            placeholder="مثال: 35000"
                         />
                         {formik.errors.shipping_cost && formik.touched.shipping_cost && (
                             <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
                         )}
-                        <button
-                            type="submit"
-                            className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md transition"
-                        >
-                            تایید نهایی
-                        </button>
-                    </form>
-
+                    </div>
+                    <button
+                        type="submit"
+                        className="w-full flex items-center justify-center py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition"
+                    >
+                        {formik.isSubmitting && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
+                        تایید نهایی
+                    </button>
 
                     <button
+                        type="button"
                         onClick={rejectInvoice}
-                        className="w-full py-3 bg-red-500 hover:bg-red-800 text-white font-medium rounded-md transition"
+                        className="w-full py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition"
                     >
                         رد فاکتور
                     </button>
-                </div>
+                </form>
             )}
 
-            {data?.status == 6 &&
-                <DialogBuyer buttonStyle='bg-green-1 hover:bg-green-1' content='درصورت ارسال درست کتاب ها میتوانید برام دریافت مبلغ کتاب روی این گزینه بزنید' endOfUrl={`/payment/invoices/${data.id}/send-books/`} title='تایید ارسال ضحیح کتاب' truePost='شما میتوانید برای دریافت' />
-            }
+            {data?.status === 6 && (
+                <DialogBuyer
+                    buttonStyle="bg-green-600 text-white hover:bg-green-700"
+                    content="در صورت ارسال صحیح کتاب‌ها می‌توانید مبلغ را آزاد کنید"
+                    endOfUrl={`/payment/invoices/${data.id}/send-books/`}
+                    title="تایید ارسال کتاب"
+                    truePost="مبلغ با موفقیت آزاد شد"
+                />
+            )}
         </div>
-
     )
 }

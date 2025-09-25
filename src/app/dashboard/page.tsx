@@ -1,12 +1,12 @@
 "use client"
 
-import PostShabaAccount from "@/components/dashboard/UpdateShabaAccount"
-import {UpdateAddressLineDialog , UpdatePostalCodeDialog} from "@/components/dashboard/UpdateAddressDialog"
+import { UpdateAddressLineDialog, UpdatePostalCodeDialog } from "@/components/dashboard/UpdateAddressDialog"
 import UpdateNameDialog from "@/components/dashboard/UpdateNameDialog"
 import UpdatePhoneNumber from "@/components/dashboard/UpdatePhoneNumber"
 import { AppContext } from "@/context/AppContext"
 import toPersianDigits from "@/toPersianDigit"
 import { useContext } from "react"
+import UpdateShabaAccount from "@/components/dashboard/UpdateShabaAccount"
 
 export default function UserInfo() {
     const { user } = useContext(AppContext)
@@ -61,9 +61,9 @@ export default function UserInfo() {
 
                     {/* کد پستی */}
                     <div className="space-y-1"><div className="flex justify-between items-center mx-3">
-                            <h4 className="text-gray-500 font-medium">کدپستی</h4>
-                            <UpdatePostalCodeDialog />
-                        </div>
+                        <h4 className="text-gray-500 font-medium">کدپستی</h4>
+                        <UpdatePostalCodeDialog />
+                    </div>
                         <p className="border-border p-2 rounded-sm bg-background">
                             {toPersianDigits(user?.postal_code ? user?.postal_code : '—') || "—"}
                         </p>
@@ -71,7 +71,8 @@ export default function UserInfo() {
                 </div>
             </div>
 
-<PostShabaAccount/>
+
+            {user && Number(user.balance) > 5000 && <UpdateShabaAccount />}
             {/* دکمه حذف حساب */}
             {/* <div className="flex flex-col items-center gap-2 mt-4">
                 <h4 className="text-[13px] text-muted-foreground">

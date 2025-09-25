@@ -9,17 +9,19 @@ import { AppContext } from '@/context/AppContext'
 function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { truePost: string, buttonStyle: string, title: string, content: string, endOfUrl: string }) {
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
-    const {access} = useContext(AppContext)
+    const { access } = useContext(AppContext)
 
     const sendPost = async () => {
         setLoading(true)
-        await axios.post(`${BASE_URL}${endOfUrl}`,{} , {
-            headers:{Authorization:`Bearer ${access}`}
+        await axios.post(`${BASE_URL}${endOfUrl}`, {}, {
+            headers: { Authorization: `Bearer ${access}` }
         }).then(() => {
             toast.success(truePost)
             window.location.reload()
-        }).catch(() => {
-            toast.error('خطا در انجام عملیات')
+        }).catch((error) => {
+            toast.error(error.response.data.detail)
+            console.log(error);
+
         }).finally(() => {
             setOpen(false)
             setLoading(false)
@@ -29,7 +31,7 @@ function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { true
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-                <Button className={`w-1/2 ${buttonStyle}`}>{title}</Button>
+                <Button className={`w-full ${buttonStyle}`}>{title}</Button>
             </DialogTrigger>
 
             <DialogContent>

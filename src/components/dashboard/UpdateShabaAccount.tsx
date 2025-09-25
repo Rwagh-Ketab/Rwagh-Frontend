@@ -24,15 +24,15 @@ const nameSchema = Yup.object().shape({
 })
 
 export default function UpdateShabaAccount() {
-    const { access } = useContext(AppContext)
+    const { access, user } = useContext(AppContext)
     const [loading, setLoading] = useState(false)
     const [errors_, setError] = useState<string[]>()
     const [open, setOpen] = useState(false)
 
     const formik = useFormik({
         initialValues: {
-            shaba_number: '',
-            account_holder_name: ''
+            shaba_number: user?.shaba_number || '',
+            account_holder_name: user?.account_holder_name || ''
         },
         enableReinitialize: true,
         validationSchema: nameSchema,
@@ -40,11 +40,12 @@ export default function UpdateShabaAccount() {
             setLoading(true)
             setError(undefined)
             try {
-                await axios.patch(`${BASE_URL}/account/me/`, values, {
-                    headers: { Authorization: `Bearer ${access}` },
-                })
+                if (!(user?.shaba_number == values.shaba_number && user.account_holder_name == values.account_holder_name))
+                    await axios.patch(`${BASE_URL}/account/me/`, values, {
+                        headers: { Authorization: `Bearer ${access}` },
+                    })
 
-                await axios.post(`${BASE_URL}/account/withdrawals/create/`, values, {
+                await axios.post(`${BASE_URL}/account/withdrawals/`, {}, {
                     headers: { Authorization: `Bearer ${access}` },
                 })
 
@@ -53,7 +54,7 @@ export default function UpdateShabaAccount() {
                 if (axios.isAxiosError(err) && err.response?.data) {
                     const data = err.response.data as SetStateAction<string[] | undefined>
                     console.log(data);
-                    
+
                     setError(data)
                 } else {
                     setError(["خطای غیرمنتظره رخ داده است"])
@@ -73,9 +74,9 @@ export default function UpdateShabaAccount() {
                         <Wallet2 className="w-5 h-5" />
                         <h2 className="text-[15px] font-medium">ثبت درخواست برداشت حساب</h2>
                     </button>
-                    <button className="md:hidden flex items-center gap-2">
-                        <Wallet2 size={18} />
-                        <span className="text-[12px]">ثبت درخواست برداشت حساب</span>
+                    <button className="md:hidden flex items-center gap-1">
+                        <Wallet2 size={15} />
+                        <span className="text-[8px]">ثبت درخواست برداشت حساب</span>
                     </button>
                 </div>
             </DialogTrigger>
@@ -117,7 +118,13 @@ export default function UpdateShabaAccount() {
                         <p key={idx} className="text-sm text-red-500">{err}</p>
                     ))}
 
-                    <DialogFooter className="flex flex-col sm:flex-row gap-2 mt-2">
+
+                    <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
+                        ⏳ تا ۴۸ ساعت کاری طول می‌کشد تا پول به حساب واریز شود.
+                        <br /> پس از واریز، تا ۷۲ ساعت نمی‌توانید درخواست جدید ثبت کنید.
+                    </p>
+
+                    <DialogFooter className="">
                         <Button type="submit" disabled={loading} className="bg-green-1 hover:bg-green-1 text-white w-full py-2 rounded-md transition">
                             {loading ? (
                                 <span className="flex items-center justify-center gap-2">
