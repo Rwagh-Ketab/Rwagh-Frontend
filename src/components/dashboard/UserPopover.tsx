@@ -47,14 +47,14 @@ export function UserPopover({
 				<div className="space-y-3 text-[14px] sm:text-[15px] leading-relaxed">
 
 					{/* موجودی حساب */}
-					<div className="flex justify-between items-center px-1 py-2">
+					<Link href={'/withdrawals'} className="flex justify-between items-center px-1 py-2">
 						<div className="flex items-center gap-2">
 							<Wallet className=" w-5 h-5" />
 							<h2 className="text-[15px]">موجودی حساب</h2>
 						</div>
 						{userData &&
 							<h2 className="text-sm text-gray-400">(موجودی {Number(userData.balance).toLocaleString('fa-IR')} تومان)</h2>}
-					</div>
+					</Link>
 					<Separator className="border-gray-200" />
 
 					{/* کتاب‌های من */}

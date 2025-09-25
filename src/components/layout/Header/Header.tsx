@@ -237,7 +237,7 @@ export default function Header() {
                             </Link>
 
                             {/* موجودی حساب */}
-                            <Link href={'/withdrawals'} className="flex justify-between items-center">
+                            <Link href={'/withdrawals'} onClick={()=>{setOpen(false)}} className="flex justify-between items-center">
                               <div className="flex items-center gap-2">
                                 <Wallet size={18} />
                                 <h2 className="text-[12px] font-medium">موجودی حساب</h2>
