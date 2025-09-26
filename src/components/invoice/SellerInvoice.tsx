@@ -181,7 +181,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                 </form>
             )}
 
-            {data?.status === 6 && (
+            {data?.status === 4 && (
                 <DialogBuyer
                     buttonStyle="bg-green-600 text-white hover:bg-green-700"
                     content="در صورت ارسال صحیح کتاب‌ها می‌توانید مبلغ را آزاد کنید"
