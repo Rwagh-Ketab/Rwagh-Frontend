@@ -16,7 +16,8 @@ import axios from "axios"
 import BASE_URL from "@/const/config"
 import Image from "next/image"
 import loading_svg from "../../assets/loading.svg"
-import { Wallet2 } from "lucide-react"
+import { ArrowDown01Icon } from "lucide-react"
+import toPersianDigits from "@/toPersianDigit"
 
 const nameSchema = Yup.object().shape({
     shaba_number: Yup.string().required("شماره شبا الزامی است"),
@@ -68,16 +69,13 @@ export default function UpdateShabaAccount() {
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <div>
-                    <button
-                        className="hidden md:flex w-full items-center gap-2 rounded-xl hover:bg-gray-100 transition-colors px-1 py-2 dark:hover:text-black"
+                    <Button
+                        className="flex w-full items-center gap-2 transition-colors p-1 dark:hover:text-black border" variant={'ghost'}
                     >
-                        <Wallet2 className="w-5 h-5" />
-                        <h2 className="text-[15px] font-medium">ثبت درخواست برداشت حساب</h2>
-                    </button>
-                    <button className="md:hidden flex items-center gap-1">
-                        <Wallet2 size={15} />
-                        <span className="text-[8px]">ثبت درخواست برداشت حساب</span>
-                    </button>
+                        <h2 className="text-[15px] font-medium">برداشت</h2>
+                        <ArrowDown01Icon className="w-5 h-5" />
+
+                    </Button>
                 </div>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md rtl text-right p-6 rounded-xl shadow-lg bg-white">
@@ -90,7 +88,7 @@ export default function UpdateShabaAccount() {
                             id="shaba_number"
                             name="shaba_number"
                             placeholder="IRXXXXXXXXXXXXXX"
-                            value={formik.values.shaba_number}
+                            value={toPersianDigits(formik.values.shaba_number)}
                             onChange={formik.handleChange}
                             className="border-gray-300   rounded-md"
                         />
@@ -105,7 +103,7 @@ export default function UpdateShabaAccount() {
                             id="account_holder_name"
                             name="account_holder_name"
                             placeholder="مثلاً محمد رضایی"
-                            value={formik.values.account_holder_name}
+                            value={toPersianDigits(formik.values.account_holder_name)}
                             onChange={formik.handleChange}
                             className="border-gray-300   rounded-md"
                         />

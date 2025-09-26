@@ -7,6 +7,7 @@ import toPersianDigits from '@/toPersianDigit'
 import React, { useContext, useEffect, useState } from 'react'
 import UpdateShabaNumber from './UpdateShabaNumber'
 import UpdateAccountHolderName from './UpdateAccountHolderName'
+import { Separator } from '@/components/ui/separator'
 
 type Withdrawal = {
     id: number
@@ -14,7 +15,7 @@ type Withdrawal = {
     shaba_number: string
     account_holder_name: string
     status: number
-    payment_date: string | null
+    paid_at: string
     transaction_id: string | null
     created_at: string
     updated_at: string
@@ -42,6 +43,7 @@ function Page() {
                 })
                 const result: Withdrawal[] = await res.json()
                 setData(result)
+
             } catch (err) {
                 setError((err as Error).message)
             } finally {
@@ -59,14 +61,15 @@ function Page() {
         return <div className="p-6 text-center text-red-500 dark:text-red-400">{error}</div>
 
     return (
-        <div className="max-w-2xl mx-auto p-4 space-y-6">
+        <div className="max-w-2xl mx-auto p-4 space-y-4">
             {/* Header */}
             <div className='flex justify-between items-center'>
-                <h1 className="md:text-2xl font-bold text-center text-gray-800 dark:text-gray-100 text-xl">
-                    درخواست‌های برداشت از حساب
-                </h1>
-                {user && Number(user.balance) > 5000 && <UpdateShabaAccount />}
+
+                {user &&
+                    <h2 className="">موجودی {Number(user.balance).toLocaleString('fa-IR')} تومان</h2>}
+                <UpdateShabaAccount />
             </div>
+            <Separator />
 
             <div className="space-y-1">
                 <div className="flex justify-between items-center mx-3">
@@ -77,7 +80,6 @@ function Page() {
                     IR {toPersianDigits(user?.shaba_number || '') || "—"}
                 </p>
             </div>
-
 
             <div className="space-y-1">
 
@@ -124,28 +126,52 @@ function Page() {
                                 </div>
                             </div>
 
-                            {/* وضعیت */}
-                            <div className="mt-4 flex justify-between items-center">
-                                <span className="text-gray-700 dark:text-gray-400">وضعیت:</span>
-                                <span
-                                    className={`px-3 py-1 rounded-full text-xs font-bold ${item.status === 1
-                                        ? 'bg-yellow-100 dark:bg-yellow-800/30 text-yellow-700 dark:text-yellow-300'
-                                        : 'bg-green-100 dark:bg-green-800/30 text-green-700 dark:text-green-300'
-                                        }`}
-                                >
-                                    {item.status === 1 ? '⏳ در حال بررسی' : '✅ تسویه شده'}
-                                </span>
-                            </div>
 
-                            {/* تاریخ پرداخت */}
-                            {item.payment_date && (
+                            {item.paid_at && (
                                 <div className="mt-2 flex justify-between text-gray-600 dark:text-gray-400 text-sm">
                                     <span>📅 تاریخ پرداخت:</span>
                                     <span>
-                                        {new Date(item.payment_date).toLocaleDateString('fa-IR')}
+
+                                        {new Date(item.paid_at).toLocaleString('fa-IR', {
+                                            year: 'numeric',
+                                            month: '2-digit',
+                                            day: '2-digit',
+                                            hour: '2-digit',
+                                            minute: '2-digit',
+                                            second: '2-digit',
+                                        })}
                                     </span>
                                 </div>
                             )}
+
+                            {/* وضعیت */}
+                            <div className="mt-4 flex justify-between items-center">
+                                <span className="text-gray-700 dark:text-gray-400">وضعیت:</span>
+                                <div
+                                    className={`px-3 flex gap-1 py-1 rounded-full text-xs font-bold ${item.status === 1
+                                        ? 'bg-yellow-100 dark:bg-yellow-800/30 text-yellow-700 dark:text-yellow-300'
+                                        : 'bg-green-100 dark:bg-green-800/30 text-green-700 dark:text-green-300'
+                                        }`}>
+                                    <span
+                                    >
+                                        {item.status === 1 ? '⏳ در حال بررسی' : '✅ تسویه شده'}
+                                    </span>
+                                    <span>
+                                        {new Date(item.created_at).toLocaleString('fa-IR', {
+                                            year: 'numeric',
+                                            month: '2-digit',
+                                            day: '2-digit',
+                                            hour: '2-digit',
+                                            minute: '2-digit',
+                                            second: '2-digit',
+                                        })}
+                                    </span>
+
+                                </div>
+                            </div>
+
+
+
                         </li>
                     ))}
                 </ul>
