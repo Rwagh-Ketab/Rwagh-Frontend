@@ -145,7 +145,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
             </table>
 
             {/* Action */}
-            {data.status !== 4 ? (
+            {data.status !== 5 ? (
                 <button
                     onClick={handleClick}
                     disabled={loadingButton}
