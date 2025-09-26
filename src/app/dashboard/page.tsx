@@ -72,7 +72,7 @@ export default function UserInfo() {
             </div>
 
 
-            {user && Number(user.balance) > 5000 && <UpdateShabaAccount />}
+            <UpdateShabaAccount />
             {/* دکمه حذف حساب */}
             {/* <div className="flex flex-col items-center gap-2 mt-4">
                 <h4 className="text-[13px] text-muted-foreground">
