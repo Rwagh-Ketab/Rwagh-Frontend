@@ -19,7 +19,6 @@ import {
     DialogFooter
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import toPersianDigits from "@/toPersionDigit"
 import toast from "react-hot-toast"
 import { useRouter } from "next/navigation"
 import Head from "next/head"
@@ -91,7 +90,6 @@ function Cart() {
     // Dialog control
     const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null)
-    const [selectedSellerPhone, setSelectedSellerPhone] = useState<string>('')
     const router = useRouter()
 
     useEffect(() => {
@@ -267,7 +265,6 @@ function Cart() {
                                         <button
                                             onClick={() => {
                                                 setSelectedOrderId(order.id)
-                                                setSelectedSellerPhone(order.seller.phone_number)
                                                 setConfirmDialogOpen(true)
                                             }}
                                             className={`${loading_button && 'opacity-40'}  dark:text-gray-400 text-gray-700 w-full  flex gap-2 px-3 py-1 rounded-full font-medium`}

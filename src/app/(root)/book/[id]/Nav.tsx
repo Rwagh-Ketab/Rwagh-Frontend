@@ -102,7 +102,7 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
           toast.error(err.response.data.detail)
         }
         else
-          toast((t) => (
+          toast(() => (
             <div className="bg-white p-4 rounded-lg max-w-sm w-full mx-auto">
               <h2 className="mb-4 font-semibold text-center">
                 این کتاب درون لیست خرید چند نفر است، آیا مایلید آن را حذف کنید؟
@@ -110,17 +110,9 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
               <div className="flex justify-center gap-4">
                 <button
                   onClick={() => { if (!loading) delete_by_force() }}
-                  className={`${loading ? 'opacity-20' : ''} px-4 py-2 bg-green-500 text-white rounded-lg font-semibold transition duration-300`}
+                  className={`${loading ? 'opacity-20' : ''} px-4 w-full py-2 bg-green-1 text-white rounded-lg font-semibold transition duration-300`}
                 >
                   ادامه
-                </button>
-                <button
-                  onClick={() => {
-                    if (!loading) toast.dismiss(t.id)
-                  }}
-                  className={`${loading ? 'opacity-20' : ''}px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-800 rounded-lg font-semibold transition duration-300`}
-                >
-                  انصراف
                 </button>
               </div>
             </div>
@@ -205,15 +197,13 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
 
           <div className="flex justify-center gap-4 mt-6">
             <Button
+              className='w-full'
               variant="destructive"
               onClick={async () => {
                 await delete_book()
               }}
             >
               تایید
-            </Button>
-            <Button variant="outline" onClick={() => setOpenDelete(false)}>
-              انصراف
             </Button>
           </div>
         </DialogContent>

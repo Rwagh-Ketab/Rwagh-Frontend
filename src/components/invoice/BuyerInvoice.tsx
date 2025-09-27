@@ -164,15 +164,15 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
 
 
             {/* روند معامله */}
-            <div className="border rounded p-4  bg-white">
+            <div className="border rounded p-4  bg-white dark:bg-gray-800">
                 <h2 className="font-semibold mb-4">روند معامله</h2>
-                <div className="grid grid-cols-3 gap-2 md:flex">
+                <div className="grid grid-cols-3 gap-2 md:flex ">
                     {statusSteps.map((step, idx) => {
                         const isActive = step.key === data.status_display;
                         return (
-                            <div key={idx} className="flex flex-col items-center text-center w-full">
+                            <div key={idx} className="flex flex-col items-center text-center w-full ">
                                 <div
-                                    className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600"
+                                    className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600 dark:bg-gray-900 "
                                         }`}
                                 >
                                     {step.icon}

@@ -8,7 +8,6 @@ import { useSearchParams } from 'next/navigation'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/types/Book'
-import toPersianDigits from '@/toPersionDigit'
 
 const Infinite = ({ id_person }: { id_person: number }) => {
     const searchParams = useSearchParams();
@@ -109,7 +108,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                                 </h3>
                                 <div className="flex justify-between items-center">
                                     <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
-                                        {toPersianDigits(String(post.sale_price))} تومان
+                                        {post.sale_price.toLocaleString('fa-IR')} تومان
                                     </span>
                                     <button className="text-sm bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full hover:bg-indigo-200 dark:hover:bg-indigo-800 transition-colors">
                                         مشاهده جزئیات

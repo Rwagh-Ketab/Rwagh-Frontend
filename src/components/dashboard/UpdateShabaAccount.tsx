@@ -56,7 +56,6 @@ export default function UpdateShabaAccount() {
                 if (axios.isAxiosError(err) && err.response?.data) {
                     const data = err.response.data as SetStateAction<string[] | undefined>
                     console.log(data);
-
                     setError(data)
                 } else {
                     setError(["خطای غیرمنتظره رخ داده است"])
@@ -66,32 +65,37 @@ export default function UpdateShabaAccount() {
             }
         },
     })
+
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
                 <div>
                     <Button
-                        className="flex w-full items-center gap-2 transition-colors p-1 dark:hover:text-black border" variant={'ghost'}
+                        className="flex w-full items-center gap-2 transition-colors p-1 border border-gray-300 dark:border-gray-700 dark:hover:bg-gray-700"
+                        variant="ghost"
                     >
-                        <h2 className="text-[15px] font-medium">برداشت</h2>
-                        <ArrowDown01Icon className="w-5 h-5" />
-
+                        <h2 className="text-[15px] font-medium text-gray-900 dark:text-gray-100">برداشت</h2>
+                        <ArrowDown01Icon className="w-5 h-5 text-gray-800 dark:text-gray-200" />
                     </Button>
                 </div>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md rtl text-right p-6 rounded-xl shadow-lg bg-white">
-                <h1 className="text-xl font-bold text-center mb-2">ثبت اصلاعات حساب</h1>
+            <DialogContent className="sm:max-w-md rtl text-right p-6 rounded-xl shadow-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                <h1 className="text-xl font-bold text-center mb-2 text-gray-800 dark:text-gray-100">
+                    ثبت اطلاعات حساب
+                </h1>
 
                 <form onSubmit={formik.handleSubmit} className="space-y-4">
                     <div className="space-y-1">
-                        <label htmlFor="shaba_number" className="text-gray-700 font-medium">شماره شبا</label>
+                        <label htmlFor="shaba_number" className="text-gray-700 dark:text-gray-300 font-medium">
+                            شماره شبا
+                        </label>
                         <Input
                             id="shaba_number"
                             name="shaba_number"
                             placeholder="IRXXXXXXXXXXXXXX"
                             value={toPersianDigits(formik.values.shaba_number)}
                             onChange={formik.handleChange}
-                            className="border-gray-300   rounded-md"
+                            className="border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-md"
                         />
                         {formik.touched.shaba_number && formik.errors.shaba_number && (
                             <p className="text-sm text-red-500">{formik.errors.shaba_number}</p>
@@ -99,14 +103,16 @@ export default function UpdateShabaAccount() {
                     </div>
 
                     <div className="space-y-1">
-                        <label htmlFor="account_holder_name" className="text-gray-700 font-medium">نام صاحب حساب</label>
+                        <label htmlFor="account_holder_name" className="text-gray-700 dark:text-gray-300 font-medium">
+                            نام صاحب حساب
+                        </label>
                         <Input
                             id="account_holder_name"
                             name="account_holder_name"
                             placeholder="مثلاً محمد رضایی"
                             value={toPersianDigits(formik.values.account_holder_name)}
                             onChange={formik.handleChange}
-                            className="border-gray-300   rounded-md"
+                            className="border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-md"
                         />
                         {formik.touched.account_holder_name && formik.errors.account_holder_name && (
                             <p className="text-sm text-red-500">{formik.errors.account_holder_name}</p>
@@ -117,14 +123,17 @@ export default function UpdateShabaAccount() {
                         <p key={idx} className="text-sm text-red-500">{err}</p>
                     ))}
 
-
                     <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
                         ⏳ تا ۴۸ ساعت کاری طول می‌کشد تا پول به حساب واریز شود.
                         <br /> پس از واریز، تا ۷۲ ساعت نمی‌توانید درخواست جدید ثبت کنید.
                     </p>
 
-                    <DialogFooter className="">
-                        <Button type="submit" disabled={loading} className="bg-green-1 hover:bg-green-1 text-white w-full py-2 rounded-md transition">
+                    <DialogFooter>
+                        <Button
+                            type="submit"
+                            disabled={loading}
+                            className="bg-green-1 hover:bg-green-2 dark:hover:bg-green-3 text-white w-full py-2 rounded-md transition"
+                        >
                             {loading ? (
                                 <span className="flex items-center justify-center gap-2">
                                     <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />

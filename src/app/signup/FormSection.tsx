@@ -225,7 +225,7 @@ function FormSection() {
             {timer > 0 ? (
               ` ارسال مجدد کد پس از ${toPersianDigits(timer.toString())} ثانیه`
             ) : (
-              <button type="button" onClick={handleResend} className="text-green-700 font-semibold hover:underline">
+              <button type="button" onClick={handleResend} className="text-green-1 font-semibold hover:underline">
                 ارسال مجدد کد
               </button>
             )}
