@@ -14,6 +14,12 @@ export interface invoice {
     status: number
     created_at: string
     updated_at: string
+    seller_share: string
+    history: {
+        from_status: string;
+        to_status: string;
+        changed_at: string;
+    }[]
 }
 
 export interface Cart {

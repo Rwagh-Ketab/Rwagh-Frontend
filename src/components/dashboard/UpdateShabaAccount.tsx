@@ -50,6 +50,7 @@ export default function UpdateShabaAccount() {
                     headers: { Authorization: `Bearer ${access}` },
                 })
 
+                window.location.reload()
                 setOpen(false)
             } catch (err: unknown) {
                 if (axios.isAxiosError(err) && err.response?.data) {

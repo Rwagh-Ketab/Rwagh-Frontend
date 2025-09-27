@@ -118,7 +118,7 @@ function Page() {
                             <div className="mt-3 space-y-1 text-gray-700 dark:text-gray-300 text-sm">
                                 <div className="flex justify-between">
                                     <span>🏦 شماره شبا:</span>
-                                    <span className="font-mono">{toPersianDigits(item.shaba_number)}</span>
+                                    <span className="font-mono">IR{toPersianDigits(item.shaba_number)}</span>
                                 </div>
                                 <div className="flex justify-between">
                                     <span>👤 صاحب حساب:</span>
