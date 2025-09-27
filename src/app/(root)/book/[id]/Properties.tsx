@@ -154,7 +154,7 @@ function Properties({
           )}
 
           {real_price && (
-            <Item title="قیمت روی جلد" value={toPersianDigits(String(real_price))} />
+            <Item title="قیمت روی جلد" value={real_price.toLocaleString('fa-IR')} />
           )}
 
           {publisher_year && (
