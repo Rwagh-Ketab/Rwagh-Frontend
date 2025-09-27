@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useContext, useState, useMemo } from 'react'
+import React, { useContext, useState } from 'react'
 import axios from 'axios'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
@@ -8,7 +8,7 @@ import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import DialogBuyer from './DialogBuyer'
-import { ArrowLeft, CheckCircle, Clock, Hash, HelpCircle, Loader2, MapPin, Package, Truck, User, XCircle } from 'lucide-react'
+import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
 import { Separator } from '../ui/separator'
 
 export default function BuyerInvoice({ data }: { data: invoice | null }) {
@@ -24,15 +24,6 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
         | "تحویل شده"
         | "منقضی شده"
         | "ارجاع به پشتیبانی";
-    const statutsNumberToString = [
-        "پیش فاکتور",
-        "در انتظار پرداخت",
-        "رد پیش فاکتور",
-        "پرداخت شده",
-        "ارسال شده",
-        "تحویل شده",
-        "منقضی شده",
-        "ارجاع به پشتیبانی",]
     const statusSteps: { key: Status; icon: React.ReactNode }[] = [
         { key: "پیش فاکتور", icon: <Clock className="w-5 h-5" /> },
         { key: "در انتظار پرداخت", icon: <Clock className="w-5 h-5" /> },
@@ -87,24 +78,6 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
         }
     }
 
-    const statusBadge = useMemo(() => {
-        if (!data) return null
-        const base =
-            'inline-flex items-center rounded-full px-3 py-1 text-xs font-medium'
-        switch (data.status) {
-            case 1:
-                return <span className={`${base} bg-gray-100 text-gray-700`}>در انتظار تایید</span>
-            case 2:
-                return <span className={`${base} bg-blue-100 text-blue-700`}>آماده پرداخت</span>
-            case 3:
-                return <span className={`${base} bg-red-100 text-red-700`}>رد شده</span>
-            case 4:
-                return <span className={`${base} bg-yellow-100 text-yellow-700`}>در حال ارسال</span>
-            default:
-                return <span className={`${base} bg-gray-200 text-gray-600`}>{data.status_display}</span>
-        }
-    }, [data])
-
     if (!data) {
         return (
             <div className="text-center py-10 text-gray-500 dark:text-gray-400">
@@ -142,7 +115,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
 
 
             <div className='w-full text-[14px]'>
-                <span>کدپستی:</span>
+                <span>کدپستی : </span>
                 <span>{toPersianDigits(data.postal_code)}</span>
             </div>
 
@@ -170,7 +143,6 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 </div>
             </div>
 
-            <Separator />
 
             <div className='w-full flex text-[14px]' >
                 <div className='w-1/2'>
