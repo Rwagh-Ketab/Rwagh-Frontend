@@ -44,9 +44,9 @@ export default async function Home() {
         </div>
 
         <div className='overflow-hidden md:w-[80%] mx-auto'>
-          {home?.newest_books && (
-            <NewestBooks data={home.newest_books} />
-          )}
+          {home?.newest_books.length ? (
+            <NewestBooks data={home.newest_books} />) : null
+          }
 
           {home?.rwagh_books && (
             <Publication data={home.rwagh_books} />
