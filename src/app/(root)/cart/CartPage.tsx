@@ -291,18 +291,12 @@ function Cart() {
                 <DialogContent className="text-right">
                     <DialogHeader>
                         <DialogTitle className="text-right text-red-600 text-sm">
-                            قبل از افزودن به پیش‌فاکتور، لطفاً با شماره فروشنده هماهنگ کنید:
+                            قبل از افزودن به پیش‌فاکتور، لطفاً با فروشنده هماهنگ کنید
                         </DialogTitle>
                     </DialogHeader>
-                    <div className="text-sm font-medium text-gray-800 dark:text-gray-300">
-                        📞 {toPersianDigits(selectedSellerPhone)}
-                    </div>
                     <DialogFooter className="flex gap-2 justify-end mt-4">
-                        <Button variant="outline" onClick={() => setConfirmDialogOpen(false)}>
-                            انصراف
-                        </Button>
                         <Button
-                            className="bg-green-1 text-white"
+                            className="bg-green-1 text-white w-full"
                             onClick={() => {
                                 if (selectedOrderId) {
                                     add_to_invoice(selectedOrderId)
