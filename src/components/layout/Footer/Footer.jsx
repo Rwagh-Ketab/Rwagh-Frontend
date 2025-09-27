@@ -78,10 +78,10 @@ export default function Footer() {
             </Link>
             <Link href='/rules' className='text-[#23404C] dark:text-gray-300 text-[16px]'>
               قوانین و مقررات
-            </Link>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
+            </Link >
+            <Link href='/question' className='text-[#23404C] dark:text-gray-300 text-[16px]'>
               سوالات متداول
-            </h3>
+            </Link>
           </div>
 
           <div className='flex flex-col gap-4'>
