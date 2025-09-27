@@ -1,152 +1,110 @@
 'use client'
 import React from 'react'
-import { ArrowUpFromDotIcon, Mail, Send, User } from 'lucide-react'
+import { ArrowUpFromDotIcon, Mail } from 'lucide-react'
 import LOGO from '../../../assets/logo.png'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { FaTelegram, FaLinkedin, FaInstagram } from 'react-icons/fa';
+import { FaTelegram, FaLinkedin, FaInstagram } from 'react-icons/fa'
+import NewsletterForm from './NewsletterForm'
 
 export default function Footer() {
   return (
-    <footer className='w-full min-h-[278px] bg-[#556B2F] relative md:mt-24 mt-[700px]'>
-      <div className=' absolute bottom-10 opacity-70 flex justify-center w-full flex justify-center items-center gap-3'>
+    <footer className="w-full bg-[#556B2F] relative mt-24 md:mt-32">
+      {/* بخش کپی رایت + دکمه برگشت به بالا */}
+      <div className="absolute bottom-6 left-0 right-0 flex flex-col md:flex-row justify-center items-center gap-3 px-4 text-center">
         <Button
           size={'icon'}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className='border-1 border-[#FFFFFF]'
+          className="border border-[#FFFFFF] hover:bg-[#6b8e23] transition"
         >
-          <ArrowUpFromDotIcon className='text-[#FFFFFF] dark:text-black' />
+          <ArrowUpFromDotIcon className="text-[#FFFFFF] dark:text-black" />
         </Button>
-        <h1 className='text-[14px] text-[#FFFFFF]'>
+        <h1 className="text-[13px] md:text-[14px] text-[#FFFFFF] leading-relaxed">
           تمامی حقوق مادی و معنوی برای رواق محفوظ است
         </h1>
       </div>
-      <div className='w-full flex justify-center absolute bottom-[100px] z-10'>
-        <div className='grid md:grid-cols-5 md:gap-0 m-1 md:m-0 gap-10 grid-cols-1 md:min-w-0 min-w-full md:max-w-[1150px] min-h-[249px] bg-white p-10 border rounded-2xl shadow dark:bg-gray-800 dark:border-gray-700'>
-          {/*first item*/}
-          <div className='flex flex-col gap-4'>
-            <div className='flex items-center gap-1'>
-              <Image
-                alt='logo'
-                src={LOGO}
-                width={40}
-                height={40}
-                className='rounded-full'
-              />
-              <h3 className='text-[18px] text-[#23404C] dark:text-gray-300'>
-                رواق
-              </h3>
+
+      {/* بخش اصلی فوتر */}
+      <div className="w-full flex justify-center relative bottom-28 md:bottom-32">
+        <div className="flex-col flex justify-between md:flex-row gap-8 sm:gap-6 max-w-[1150px] w-full bg-white p-6 sm:p-10 border rounded-2xl shadow dark:bg-gray-800 dark:border-gray-700">
+          
+          {/* لوگو و ایمیل */}
+          <div className="flex flex-col gap-4 items-center sm:items-start">
+            <div className="flex items-center gap-2">
+              <Image alt="logo" src={LOGO} width={40} height={40} className="rounded-full" />
+              <h3 className="text-[18px] text-[#23404C] dark:text-gray-300">رواق</h3>
             </div>
-            <div className='flex items-center gap-1'>
-              <Mail className='text-[#23404C] dark:text-gray-300' size={18} />
-              <h3 className='text-[#23404C] dark:text-gray-300'>
+            <div className="flex items-center gap-2">
+              <Mail className="text-[#23404C] dark:text-gray-300" size={18} />
+              <h3 className="text-[#23404C] dark:text-gray-300 text-sm">
                 support@rwagh.ir
               </h3>
             </div>
           </div>
 
-          {/*second item*/}
-          <div className='flex flex-col gap-4'>
-            <Link
-              href={'/about'}
-              className='text-[#23404C] dark:text-gray-300 text-[16px]'
-            >
-              درباره ما
-            </Link>
-            <Link
-              href={'/contact'}
-              className='text-[#23404C] dark:text-gray-300 text-[16px]'
-            >
-              تماس با ما
-            </Link>
+          {/* لینک‌های مهم */}
+          <div className="flex w-full justify-around sm:justify-start sm:gap-16">
+            <div className="flex flex-col gap-3 text-center sm:text-left">
+              <Link href="/about" className="text-[#23404C] dark:text-gray-300 text-[15px]">درباره ما</Link>
+              <Link href="/contact" className="text-[#23404C] dark:text-gray-300 text-[15px]">تماس با ما</Link>
+              <Link href="/article" className="text-[#23404C] dark:text-gray-300 text-[15px]">مقالات</Link>
+            </div>
 
-            <Link
-              href={'/article'}
-              className='text-[#23404C] dark:text-gray-300 text-[16px]'
-            >
-              مقالات
-            </Link>
+            <div className="flex flex-col gap-3 text-center sm:text-left">
+              <Link href="/" className="text-[#23404C] dark:text-gray-300 text-[15px]">محصولات</Link>
+              <Link href="/rules" className="text-[#23404C] dark:text-gray-300 text-[15px]">قوانین و مقررات</Link>
+              <Link href="/question" className="text-[#23404C] dark:text-gray-300 text-[15px]">سوالات متداول</Link>
+            </div>
           </div>
 
-          <div className='flex flex-col gap-4'>
-            <Link
-              href={'/'}
-              className='text-[#23404C] dark:text-gray-300 text-[16px]'
-            >
-              محصولات
-            </Link>
-            <Link href='/rules' className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              قوانین و مقررات
-            </Link >
-            <Link href='/question' className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              سوالات متداول
-            </Link>
-          </div>
-
-          <div className='flex flex-col gap-4'>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              شبکه های اجتماعی
-            </h3>
-            <div className='flex gap-4'>
+          {/* شبکه‌های اجتماعی */}
+          <div className="flex flex-col gap-4 items-center sm:items-start">
+            <h3 className="text-[#23404C] dark:text-gray-300 text-[16px]">شبکه‌های اجتماعی</h3>
+            <div className="flex gap-4">
               <Link
-                target='_blank'
-                href='https://t.me/+rTfmQlHA5Bc5MDc0'
-                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+                target="_blank"
+                href="https://t.me/+rTfmQlHA5Bc5MDc0"
+                className="w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
-                <FaTelegram size={18} className='text-gray-600 dark:text-gray-300' />
+                <FaTelegram size={18} className="text-gray-600 dark:text-gray-300" />
               </Link>
               <Link
-
-                target='_blank'
-                href='https://www.instagram.com/rwagh_ketab/'
-                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+                target="_blank"
+                href="https://www.instagram.com/rwagh_ketab/"
+                className="w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
-                <FaInstagram size={18} className='text-gray-600 dark:text-gray-300' />
+                <FaInstagram size={18} className="text-gray-600 dark:text-gray-300" />
               </Link>
-
-
               <Link
-                target='_blank'
-                href='https://www.linkedin.com/company/%D8%B1%D9%88%D8%A7%D9%82/'
-                className='w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors'
+                target="_blank"
+                href="https://www.linkedin.com/company/%D8%B1%D9%88%D8%A7%D9%82/"
+                className="w-[36px] h-[36px] border border-gray-400 dark:border-gray-500 flex justify-center items-center rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               >
-                <FaLinkedin size={18} className='text-gray-600 dark:text-gray-300' />
+                <FaLinkedin size={18} className="text-gray-600 dark:text-gray-300" />
               </Link>
             </div>
           </div>
 
-          <div className='flex flex-col gap-4'>
-            <h3 className='text-[#23404C] dark:text-gray-300 text-[16px]'>
-              عضویت در خبرنامه
-            </h3>
-
-            <div className='relative border border-gray-300 dark:border-gray-600 rounded-lg w-full pl-10 py-2 bg-white dark:bg-gray-700'>
-              <input
-                type='text'
-                placeholder='ایمیل خود را وارد کنید ...'
-                className='text-[10.5px] outline-none text-gray-600 dark:text-gray-300 dark:placeholder-gray-400 pr-2 w-full bg-transparent'
-              />
-              <div className='absolute top-3 left-2'>
-                <Send size={18} className='text-gray-500 dark:text-gray-400' />
-              </div>
-            </div>
-
-            <div className='w-24'>
+          {/* فرم خبرنامه و اینماد */}
+          <div className="flex w-full flex-col gap-4 items-center sm:items-start">
+            <NewsletterForm />
+            <div className="w-24">
               <a
-                referrerPolicy='origin'
-                target='_blank'
-                href='https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
+                referrerPolicy="origin"
+                target="_blank"
+                href="https://trustseal.enamad.ir/?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb"
               >
                 <img
-                  referrerPolicy='origin'
-                  src='https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb'
-                  alt='نماد تجارت الکترونیک'
-                  style={{ cursor: 'pointer' }}
+                  referrerPolicy="origin"
+                  src="https://trustseal.enamad.ir/logo.aspx?id=648131&Code=qs011ITpFxMt7tJkyDMxaPcZKmKfPVWb"
+                  alt="نماد تجارت الکترونیک"
+                  className="cursor-pointer"
                 />
               </a>
             </div>
           </div>
+
         </div>
       </div>
     </footer>
