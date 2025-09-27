@@ -133,7 +133,7 @@ export default function BookPage({ id }: { id: number }) {
           </div>
         ) : <div className="flex flex-col items-center justify-center gap-4 p-8 my-10 border border-dashed border-gray-400 dark:border-gray-600 rounded-2xl bg-gray-50 dark:bg-gray-800">
           <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-300 text-center">
-            کتب بعدی توی این دسته‌بندی رو شما ایجاد کنید!
+            کتاب بعدی توی این دسته‌بندی رو شما ایجاد کنید!
           </h3>
           <Link
             href="/post"
