@@ -187,7 +187,7 @@ const Infinite = () => {
                             {post.province}
                           </span>
                           <span className='text-sm text-green-1'>
-                            {toPersianDigits(String(post.sale_price))} <span className='text-xs'>تومان</span>
+                            {post.sale_price.toLocaleString('fa_IR')} <span className='text-xs'>تومان</span>
                           </span>
                         </div>
                       </div>
