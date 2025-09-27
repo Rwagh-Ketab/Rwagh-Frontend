@@ -13,6 +13,7 @@ export type HomeT = {
 export interface HighlightedCategory {
   id: number
   title: string
+  count:number
   books: Tbook[]
 }
 
