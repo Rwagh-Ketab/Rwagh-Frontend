@@ -236,8 +236,8 @@ export default function SellerInvoice({ data }: { data: invoice }) {
             {
                 data?.status === 4 && (
                     <DialogBuyer
-                        buttonStyle="bg-green-600 text-white hover:bg-green-700"
-                        content="در صورت ارسال صحیح کتاب‌ها می‌توانید مبلغ را آزاد کنید"
+                        buttonStyle="bg-green-1 text-white"
+                        content="در صورت ارسال تمامی کتاب ها کلیک کنید."
                         endOfUrl={`/payment/invoices/${data.id}/send-books/`}
                         title="تایید ارسال کتاب"
                         truePost="مبلغ با موفقیت آزاد شد"

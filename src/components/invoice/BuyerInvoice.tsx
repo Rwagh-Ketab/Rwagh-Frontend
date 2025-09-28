@@ -64,7 +64,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const handleClick = async () => {
         switch (data?.status) {
             case 1:
-                toast('در انتظار تایید فروشنده', { icon: '⏳' })
+                // toast('در انتظار تایید فروشنده', { icon: '⏳' })
                 break
             case 2:
                 await pay()
@@ -205,14 +205,12 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 ))}
             </div> */}
 
-
-            {/* Action */}
             {
                 data.status !== 5 ? (
-                    <button
+                    data.status < 3 && <button
                         onClick={handleClick}
                         disabled={loadingButton}
-                        className="w-full py-3 flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition disabled:opacity-50"
+                        className="w-full py-3 flex items-center justify-center bg-green-1 text-white font-medium rounded-xl transition disabled:opacity-50"
                     >
                         {loadingButton && <Loader2 className="animate-spin mr-2 h-5 w-5" />}
                         {data.status === 2 ? 'پرداخت' : data.status === 1 ? 'در انتظار تایید فروشنده' : data.status === 3 ? 'رد شده' : 'مشاهده وضعیت'}
@@ -220,16 +218,16 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 ) : (
                     <div className="flex gap-2">
                         <DialogBuyer
-                            buttonStyle="bg-green-600 text-white hover:bg-green-700 flex-1"
+                            buttonStyle="bg-green-1 text-white flex-1"
                             truePost="مبلغ با موفقیت آزاد شد"
-                            content="در صورت دریافت کتاب‌ها تایید کنید تا مبلغ برای فروشنده آزاد گردد."
+                            content="درصورت دریافت صحیح کتاب ها تایید کنید تا مبلغ برای فروشنده آزاد شود."
                             title="تایید دریافت کتاب"
                             endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
                         />
                         <DialogBuyer
                             buttonStyle="bg-red-100 text-red-600 hover:bg-red-200 flex-1"
                             truePost="درخواست شما ثبت شد"
-                            content="در صورت تاخیر در دریافت کتاب‌ها می‌توانید درخواست رسیدگی ثبت کنید."
+                            content="درصورت به وجود آمدن هرمشکلی در ارسال یا دریافت کتاب ابتدا با فروشنده صحبت کنید و اگر مشکل حل نشد به پشتیبانی ارجاغ دهید."
                             title="ارجاع به پشتیبانی"
                             endOfUrl={`/payment/invoices/${data.id}/refer-to-support/`}
                         />

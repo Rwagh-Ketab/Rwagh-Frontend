@@ -12,19 +12,18 @@ const CategoryPopover = () => {
     return (
         <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-                <div
+                <button
                     className="flex justify-center items-center gap-1 cursor-pointer"
-                    onMouseEnter={() => setOpen(true)} // Simulate click on hover
+                    onClick={() => { setOpen(false) }}
                 >
                     <List size={16} color="#AFB9BD" />
                     <h2 className="text-[#23404C] dark:text-gray-100">لیست دسته بندی ها</h2>
-                </div>
+                </button>
             </PopoverTrigger>
             <PopoverContent
                 className="w-80 p-0"
                 align="start"
                 side="bottom"
-                onMouseLeave={() => setOpen(false)}
             >
                 {/* Header */}
                 <div className="w-full flex justify-between items-center relative p-4 pb-2">
@@ -43,6 +42,7 @@ const CategoryPopover = () => {
                             <Link
                                 key={item.value}
                                 href={`/search?category=${item.value}`}
+                                onClick={() => { setOpen(false) }}
                                 className="flex items-center gap-2 text-[12px] text-gray-700 dark:text-gray-200 px-4 py-2 mx-1 rounded-full transition hover:bg-gray-200 dark:hover:bg-gray-800 hover:text-black dark:hover:text-white whitespace-nowrap"
                             >
                                 {item.display_name}

@@ -27,14 +27,14 @@ export function UserPopover({
 		<Popover open={open} onOpenChange={setOpen}>
 			{/* Trigger (click to open) */}
 			<PopoverTrigger asChild>
-				<div onMouseEnter={() => setOpen(true)} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
+				<button onClick={() => { setOpen(true) }} className="p-1 rounded-xl border-[1px] border-[#FAF9F6] dark:border-gray-700 w-[32px] h-[32px] flex justify-center items-center ">
 					<User2 color="#FAF9F6" size={20} />
-				</div>
+				</button>
 			</PopoverTrigger>
 
 			{/* Popover Content */}
 			{access ? (<PopoverContent
-				onMouseLeave={() => setOpen(false)} className="w-80 p-5 rounded-2xl shadow-xl bg-white dark:bg-gray-900 text-[15px]">
+				className="w-80 p-5 rounded-2xl shadow-xl bg-white dark:bg-gray-900 text-[15px]">
 
 				{/* User Info */}
 				<Link href={'/dashboard'} className="flex items-center justify-between mb-5">
@@ -99,8 +99,7 @@ export function UserPopover({
 			</PopoverContent>
 
 			) : (
-				<PopoverContent
-					onMouseLeave={() => setOpen(false)} className="p-4">
+				<PopoverContent>
 					<Link href={'/login'}>
 						<Button className="bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
 					</Link>

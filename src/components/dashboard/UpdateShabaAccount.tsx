@@ -101,7 +101,7 @@ export default function UpdateShabaAccount() {
             </DialogTrigger>
             <DialogContent className="sm:max-w-md rtl text-right p-6 rounded-xl shadow-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
                 <h1 className="text-xl font-bold text-center mb-2 text-gray-800 dark:text-gray-100">
-                    افزودن درخواست برداشت
+                    درخواست برداشت
                 </h1>
 
                 {errors_ && errors_.map((err, idx) => (
@@ -109,8 +109,8 @@ export default function UpdateShabaAccount() {
                 ))}
 
                 <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
-                    ⏳ تا ۴۸ ساعت کاری طول می‌کشد تا پول به حساب واریز شود.
-                    <br /> پس از واریز، تا ۷۲ ساعت نمی‌توانید درخواست جدید ثبت کنید.
+                    بعد از درخواست , بعد از 72 ساعت می توانید درخواست بعدی را ثبت کنید.
+                    <br /> توی 48 ساعت کاری پول به حسابتون واریز میشه.
                 </p>
 
                 <DialogFooter>
