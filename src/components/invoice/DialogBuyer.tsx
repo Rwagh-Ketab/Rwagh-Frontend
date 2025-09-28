@@ -38,19 +38,9 @@ function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { true
                 <p>{content}</p>
 
                 <DialogFooter>
-                    <div className="flex justify-center items-center w-full gap-2">
-                        <Button className="w-1/2" disabled={loading} onClick={sendPost}>
-                            تایید
-                        </Button>
-                        <Button
-                            className="w-1/2"
-                            disabled={loading}
-                            onClick={() => setOpen(false)}
-                            variant="outline"
-                        >
-                            انصراف
-                        </Button>
-                    </div>
+                    <Button className="w-full" disabled={loading} onClick={sendPost}>
+                        تایید
+                    </Button>
                 </DialogFooter>
             </DialogContent>
         </Dialog>
