@@ -108,17 +108,20 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 </div>
             </div>
 
-            <div className='w-full text-[14px]'>
-                <span >ادرس : </span>
-                <span>{data.address_line}</span>
-            </div>
+            {data.address_line &&
+                <div className='w-full text-[14px]'>
+                    <span >ادرس : </span>
+                    <span>{data.address_line}</span>
+                </div>
+            }
 
 
-            <div className='w-full text-[14px]'>
-                <span>کدپستی : </span>
-                <span>{toPersianDigits(data.postal_code)}</span>
-            </div>
-
+            {data.postal_code &&
+                <div className='w-full text-[14px]'>
+                    <span>کدپستی : </span>
+                    <span>{toPersianDigits(data.postal_code)}</span>
+                </div>
+            }
             <Separator />
 
             {data.cart.items.map((item, index) => (
