@@ -117,16 +117,19 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                 </div>
             </div>
 
-            <div className='w-full text-[14px]'>
-                <span >ادرس : </span>
-                <span>{data.address_line}</span>
-            </div>
+            {data.address_line &&
+                <div className='w-full text-[14px]'>
+                    <span >ادرس : </span>
+                    <span>{data.address_line}</span>
+                </div>
+            }
 
-
-            <div className='w-full text-[14px]'>
-                <span>کدپستی : </span>
-                <span>{toPersianDigits(data.postal_code)}</span>
-            </div>
+            {data.postal_code &&
+                <div className='w-full text-[14px]'>
+                    <span>کدپستی : </span>
+                    <span>{toPersianDigits(data.postal_code)}</span>
+                </div>
+            }
 
             <Separator />
 
@@ -148,7 +151,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                     <h4>هزینه ارسال</h4>
                 </div>
                 <div className="w-1/2">
-                    <span className='text-sm'>{Number(data.shipping_cost).toLocaleString('fa-IR')} تومان </span>
+                    <span className='text-sm'>{data?.status == 1 ? '_' : `${Number(data.shipping_cost).toLocaleString('fa-IR')} تومان `}</span>
                 </div>
             </div>
 
@@ -164,15 +167,15 @@ export default function SellerInvoice({ data }: { data: invoice }) {
 
 
             {/* روند معامله */}
-            <div className="border rounded p-4  bg-white">
+            <div className="border rounded p-4  bg-white dark:bg-gray-800">
                 <h2 className="font-semibold mb-4">روند معامله</h2>
-                <div className="grid grid-cols-3 gap-2 md:flex">
+                <div className="grid grid-cols-3 gap-2 md:flex ">
                     {statusSteps.map((step, idx) => {
                         const isActive = step.key === data.status_display;
                         return (
-                            <div key={idx} className="flex flex-col items-center text-center w-full">
+                            <div key={idx} className="flex flex-col items-center text-center w-full ">
                                 <div
-                                    className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600"
+                                    className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600 dark:bg-gray-900 "
                                         }`}
                                 >
                                     {step.icon}
@@ -187,56 +190,60 @@ export default function SellerInvoice({ data }: { data: invoice }) {
             </div>
 
             {/* Actions */}
-            {data?.status === 1 && (
-                <form onSubmit={formik.handleSubmit} className="space-y-4">
-                    <div>
-                        <label htmlFor="shipping_cost" className="block text-sm font-medium">
-                            هزینه حمل و نقل (تومان)
-                        </label>
-                        <input
-                            id="shipping_cost"
-                            type="text"
-                            inputMode="numeric"
-                            value={formik.values.shipping_cost}
-                            onChange={(e) => formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))}
-                            onBlur={formik.handleBlur}
-                            className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white ${formik.errors.shipping_cost && formik.touched.shipping_cost
-                                ? 'border-red-500'
-                                : 'border-gray-300 dark:border-gray-600'
-                                }`}
-                            placeholder="مثال: 35000"
-                        />
-                        {formik.errors.shipping_cost && formik.touched.shipping_cost && (
-                            <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
-                        )}
-                    </div>
-                    <button
-                        type="submit"
-                        className="w-full flex items-center justify-center py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition"
-                    >
-                        {formik.isSubmitting && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
-                        تایید نهایی
-                    </button>
+            {
+                data?.status === 1 && (
+                    <form onSubmit={formik.handleSubmit} className="space-y-4">
+                        <div>
+                            <label htmlFor="shipping_cost" className="block text-sm font-medium">
+                                هزینه حمل و نقل (تومان)
+                            </label>
+                            <input
+                                id="shipping_cost"
+                                type="text"
+                                inputMode="numeric"
+                                value={toPersianDigits(formik.values.shipping_cost)}
+                                onChange={(e) => formik.setFieldValue('shipping_cost', toEnglishDigits(e.target.value))}
+                                onBlur={formik.handleBlur}
+                                className={`w-full p-2 border rounded-md focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:text-white ${formik.errors.shipping_cost && formik.touched.shipping_cost
+                                    ? 'border-red-500'
+                                    : 'border-gray-300 dark:border-gray-600'
+                                    }`}
+                                placeholder="مثال: ۳۵,۰۰۰"
+                            />
+                            {formik.errors.shipping_cost && formik.touched.shipping_cost && (
+                                <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
+                            )}
+                        </div>
+                        <button
+                            type="submit"
+                            className="w-full flex items-center justify-center py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition"
+                        >
+                            {formik.isSubmitting && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
+                            تایید نهایی
+                        </button>
 
-                    <button
-                        type="button"
-                        onClick={rejectInvoice}
-                        className="w-full py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition"
-                    >
-                        رد فاکتور
-                    </button>
-                </form>
-            )}
+                        <button
+                            type="button"
+                            onClick={rejectInvoice}
+                            className="w-full py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition"
+                        >
+                            رد فاکتور
+                        </button>
+                    </form>
+                )
+            }
 
-            {data?.status === 4 && (
-                <DialogBuyer
-                    buttonStyle="bg-green-600 text-white hover:bg-green-700"
-                    content="در صورت ارسال صحیح کتاب‌ها می‌توانید مبلغ را آزاد کنید"
-                    endOfUrl={`/payment/invoices/${data.id}/send-books/`}
-                    title="تایید ارسال کتاب"
-                    truePost="مبلغ با موفقیت آزاد شد"
-                />
-            )}
-        </div>
+            {
+                data?.status === 4 && (
+                    <DialogBuyer
+                        buttonStyle="bg-green-600 text-white hover:bg-green-700"
+                        content="در صورت ارسال صحیح کتاب‌ها می‌توانید مبلغ را آزاد کنید"
+                        endOfUrl={`/payment/invoices/${data.id}/send-books/`}
+                        title="تایید ارسال کتاب"
+                        truePost="مبلغ با موفقیت آزاد شد"
+                    />
+                )
+            }
+        </div >
     )
 }
