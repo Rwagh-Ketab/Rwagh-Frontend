@@ -10,14 +10,12 @@ import toEnglishDigits from '@/toEnglishDigit'
 import { Book, invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
-import { useRouter } from 'next/navigation'
 import DialogBuyer from './DialogBuyer'
 import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
 import { Separator } from '@radix-ui/react-separator'
 
 export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)
-    const router = useRouter()
 
     type Status =
         | "پیش فاکتور"
@@ -89,7 +87,7 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                 { headers: { ...(access && { Authorization: `Bearer ${access}` }) } }
             )
             toast.success('فاکتور رد شد ❌')
-            router.refresh()
+            window.location.reload()
         } catch {
             toast.error('خطایی در رد فاکتور رخ داد')
         }
@@ -214,21 +212,23 @@ export default function SellerInvoice({ data }: { data: invoice }) {
                                 <p className="text-red-600 text-sm mt-1">{formik.errors.shipping_cost}</p>
                             )}
                         </div>
-                        <button
-                            type="submit"
-                            className="w-full flex items-center justify-center py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-xl transition"
-                        >
-                            {formik.isSubmitting && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
-                            تایید نهایی
-                        </button>
+                        <div className='flex items-center w-full'>
+                            <button
+                                type="submit"
+                                className="w-1/2 flex items-center justify-center py-3 bg-green-1 text-white font-medium rounded-xl transition"
+                            >
+                                {formik.isSubmitting && <Loader2 className="animate-spin mr-2 h-4 w-4" />}
+                                تایید نهایی
+                            </button>
 
-                        <button
-                            type="button"
-                            onClick={rejectInvoice}
-                            className="w-full py-3 bg-red-500 hover:bg-red-600 text-white font-medium rounded-xl transition"
-                        >
-                            رد فاکتور
-                        </button>
+                            <button
+                                type="button"
+                                onClick={rejectInvoice}
+                                className="w-1/2 py-3 text-red-700 font-medium rounded-xl transition"
+                            >
+                                رد فاکتور
+                            </button>
+                        </div>
                     </form>
                 )
             }

@@ -287,7 +287,7 @@ function Cart() {
             <Dialog open={confirmDialogOpen} onOpenChange={setConfirmDialogOpen} modal={false}>
                 <DialogContent className="text-right">
                     <DialogHeader>
-                        <DialogTitle className="text-right text-red-600 text-sm">
+                        <DialogTitle className="text-right text-black dark:text-gray-400 text-sm">
                             قبل از افزودن به پیش‌فاکتور، لطفاً با فروشنده هماهنگ کنید
                         </DialogTitle>
                     </DialogHeader>
