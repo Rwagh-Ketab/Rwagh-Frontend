@@ -7,8 +7,6 @@ import { AppContext } from '../../../context/AppContext'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/types/Book'
-import { Button } from '@/components/ui/button'
-
 
 const Infinite = () => {
   const [posts, setPosts] = useState<Tbook[]>([])
@@ -48,6 +46,17 @@ const Infinite = () => {
   useEffect(() => {
     fetchPosts()
   }, [access])
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading && url.length > 0) {
+        setLoading(true)
+        fetchPosts()
+      }
+    }
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [loading, url])
 
   if (posts.length == 0) {
     return (<div className='w-full flex justify-center items-center'>
@@ -93,11 +102,11 @@ const Infinite = () => {
         </Link>
       ))}
 
-      {url.length > 0 && !loading && <Button className='mx-auto' onClick={() => {
+      {url.length > 0 && !loading && <button className='mx-auto bg-cream-1 text-green-1 my-2' onClick={() => {
         fetchPosts();
         setLoading(true)
         window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
-      }}>مشاهده بیشتر</Button>}
+      }}>مشاهده بیشتر نتایج</button>}
 
       {loading && <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
         {new Array(3).fill(null).map((_, index) => (
