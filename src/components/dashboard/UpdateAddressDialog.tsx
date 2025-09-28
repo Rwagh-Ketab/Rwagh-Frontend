@@ -87,7 +87,7 @@ export function UpdateAddressLineDialog() {
                     ))}
 
                     <DialogFooter>
-                        <Button type="submit" disabled={loading} className="bg-[#00A693] text-white w-full">
+                        <Button type="submit" disabled={loading} className="bg-green-1 text-white w-full">
                             {loading ? (
                                 <span className="flex items-center gap-2">
                                     <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />
