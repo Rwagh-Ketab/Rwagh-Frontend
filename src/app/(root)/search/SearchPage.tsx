@@ -133,12 +133,12 @@ const Infinite = () => {
             {searchTerm && <FilterButton  label={searchTerm} onClick={() => setSearchTerm('')} />}
           </div>
           <select value={provinceFilter} onChange={(e) => setProvinceFilter(e.target.value)} className='input-select'>
-            <option value=''>انتخاب شهر</option>
-            {province.map((p, i) => <option key={i} value={p.value}>{p.display_name}</option>)}
+            <option value='' className='dark:bg-black'>انتخاب شهر</option>
+            {province.map((p, i) => <option key={i} className='dark:bg-black' value={p.value}>{p.display_name}</option>)}
           </select>
           <select value={categoryNumber} onChange={(e) => setCategoryNumber(e.target.value)} className='input-select'>
-            <option value=''>انتخاب دسته بندی</option>
-            {category.map((c, i) => <option key={i} value={c.value}>{c.display_name}</option>)}
+            <option value='' className='dark:bg-black'>انتخاب دسته بندی</option>
+            {category.map((c, i) => <option className='dark:bg-black' key={i} value={c.value}>{c.display_name}</option>)}
           </select>
           <PriceRangeSlider value={priceRange} setValue={setPriceRange} />
         </aside>
@@ -187,7 +187,7 @@ const Infinite = () => {
                             {post.province}
                           </span>
                           <span className='text-sm text-green-1'>
-                            {post.sale_price.toLocaleString('fa_IR')} <span className='text-xs'>تومان</span>
+                            {post.sale_price.toLocaleString('fa-IR')} <span className='text-xs'>تومان</span>
                           </span>
                         </div>
                       </div>
