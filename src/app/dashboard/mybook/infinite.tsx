@@ -27,8 +27,13 @@ const Infinite = () => {
 
       console.log(data);
 
+      setPosts(prevPosts => {
+        const newResults = data.results.filter(
+          (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
+        )
+        return [...prevPosts, ...newResults]
+      })
 
-      setPosts(prevPosts => [...prevPosts, ...data.results])
 
       if (data.next != null) {
         setUrl(data.next)
@@ -44,6 +49,7 @@ const Infinite = () => {
   }
 
   useEffect(() => {
+    setLoading(true)
     fetchPosts()
   }, [access])
 
@@ -56,7 +62,7 @@ const Infinite = () => {
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [loading, url])
+  }, [loading])
 
   if (posts.length == 0) {
     return (<div className='w-full flex justify-center items-center'>
