@@ -6,7 +6,6 @@ import UpdatePhoneNumber from "@/components/dashboard/UpdatePhoneNumber"
 import { AppContext } from "@/context/AppContext"
 import toPersianDigits from "@/toPersianDigit"
 import { useContext } from "react"
-import UpdateShabaAccount from "@/components/dashboard/UpdateShabaAccount"
 
 export default function UserInfo() {
     const { user } = useContext(AppContext)
@@ -72,7 +71,7 @@ export default function UserInfo() {
             </div>
 
 
-            <UpdateShabaAccount />
+            {/* <UpdateShabaAccount /> */}
             {/* دکمه حذف حساب */}
             {/* <div className="flex flex-col items-center gap-2 mt-4">
                 <h4 className="text-[13px] text-muted-foreground">
