@@ -2,40 +2,71 @@
 import Image from 'next/image'
 import axios from 'axios'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import InfiniteScroll from 'react-infinite-scroll-component'
-import { useSearchParams } from 'next/navigation'
+import { useContext, useEffect, useState } from 'react'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/types/Book'
+import { AppContext } from '@/context/AppContext'
+import { useSearchParams } from 'next/navigation'
 
-const Infinite = ({ id_person }: { id_person: number }) => {
-    const searchParams = useSearchParams();
+const Infinite = ({ id_person }: { id_person: string }) => {
+    const searchParams = useSearchParams()
+    const [posts, setPosts] = useState<Tbook[]>([])
+    const [loading, setLoading] = useState(true)
+    const [url, setUrl] = useState(`${BASE_URL}/bookcase/books/?created_by=${id_person}&page=1&page_size=10`)
+    const { access } = useContext(AppContext)
     const first_name = searchParams.get('first_name')
     const last_name = searchParams.get('last_name')
-    const [posts, setPosts] = useState<Tbook[]>([])
-    const [hasMore, setHasMore] = useState(true)
-    const [page, setPage] = useState(1)
 
-    const fetchPosts = async (pageNum: number) => {
+    // Function to fetch posts
+    const fetchPosts = async () => {
         try {
-            const { data } = await axios.get(
-                `${BASE_URL}/bookcase/books/?created_by=${id_person}&page=${pageNum}&page_size=10`
+            const { data } = await axios.get(url,
+                {
+                    headers: {
+                        ...(access && { Authorization: `Bearer ${access}` })
+                    }
+                }
             )
 
-            setPosts(prevPosts => [...prevPosts, ...data.results])
+            console.log(data);
 
-            if (data.results.length < 10) {
-                setHasMore(false)
+            setPosts(prevPosts => {
+                const newResults = data.results.filter(
+                    (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
+                )
+                return [...prevPosts, ...newResults]
+            })
+
+
+            if (data.next != null) {
+                setUrl(data.next)
             }
-        } catch (err) {
-            console.error('Failed to fetch posts:', err)
+            else
+                setUrl('')
+        } catch (err: unknown) {
+            if (err)
+                console.log(err);
+        } finally {
+            setLoading(false)
         }
     }
 
     useEffect(() => {
-        fetchPosts(page)
-    }, [page])
+        setLoading(true)
+        fetchPosts()
+    }, [access])
+
+    // useEffect(() => {
+    //   const handleScroll = () => {
+    //     if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading && url.length > 0) {
+    //       setLoading(true)
+    //       fetchPosts()
+    //     }
+    //   }
+    //   window.addEventListener('scroll', handleScroll)
+    //   return () => window.removeEventListener('scroll', handleScroll)
+    // }, [loading])
 
     if (posts.length == 0) {
         return (<div className='w-full flex justify-center items-center'>
@@ -44,7 +75,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
     }
 
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
             {first_name && last_name && (
                 <div className="mb-10 text-center">
                     <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
@@ -52,73 +83,72 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     <div className="w-24 h-1 bg-indigo-500 mx-auto rounded-full"></div>
                 </div>
             )}
-
-            <InfiniteScroll
-                dataLength={posts.length}
-                next={() => setPage(prevPage => prevPage + 1)}
-                hasMore={hasMore}
-                loader={
-                    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-                        {Array.from({ length: 3 }).map((_, index) => (
-                            <div
-                                key={index}
-                                className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden animate-pulse"
-                            >
-                                <div className="h-48 bg-gray-200 dark:bg-gray-700"></div>
-                                <div className="p-4">
-                                    <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2"></div>
-                                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4"></div>
-                                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/4"></div>
-                                </div>
-                            </div>
-                        ))}
+            {posts.map((post, index) => (
+                <Link
+                    key={index} // It's important to add a key to each Link
+                    className='flex m-1 bg-white relative p-2 shadow-md rounded-md dark:bg-gray-800'
+                    href={`/book/${post.id}`}
+                >
+                    <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3 text-white'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3>
+                    <div className='flex-shrink-0'>
+                        <Image
+                            width={100}
+                            height={10}
+                            src={post.front_image_details.image}
+                            className='rounded w-[100px] h-[160px]'
+                            alt={post.title} // Use the title as an alt text for better accessibility
+                        />
                     </div>
-                }
-                endMessage={
-                    <></>
-                }
-            >
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
-                    {posts.map((post, index) => (
-                        <Link
-                            key={index}
-                            className="group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
-                            href={`/book/${post.id}`}
-                        >
-                            <div className="relative h-48 overflow-hidden">
-                                <Image
-                                    width={300}
-                                    height={192}
-                                    src={post.front_image_details.image}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    alt={`Cover of ${post.title}`}
-                                    priority={false}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                                <span className="absolute top-3 right-3 bg-white/90 dark:bg-gray-900/80 text-xs font-medium px-2 py-1 rounded-full text-gray-800 dark:text-gray-200">
-                                    {post.province}
-                                </span>
+                    <div className='p-3 flex flex-col justify-between relative'>
+                        <div>
+                            <h2 className='text-gray-800 text-[16px] dark:text-gray-300'>
+                                {post.title}
+                            </h2>
+                            <h3 className='text-gray-500 text-[14px] dark:text-gray-400'>
+                                {post.author}
+                            </h3>
+                        </div>
+                        <div className='text-[10px] dark:bg-gray-700 absolute flex gap-3 right-3 px-2 py-1 bottom-3 rounded-full bg-gray-300'>
+                            <h4 className=''>{post.province}</h4>
+                        </div>
+                    </div>
+                    <h3 className='absolute bottom-4 left-4 dark:text-gray-300'>
+                        {Number(post.sale_price).toLocaleString('fa-IR')}
+                        <span className='text-gray-400 text-[10px]'> تومان</span>
+                    </h3>
+                </Link>
+            ))}
+
+            {url.length > 0 && !loading && <button className='mx-auto bg-cream-1 text-green-1 my-2' onClick={() => {
+                fetchPosts();
+                setLoading(true)
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+            }}>مشاهده بیشتر نتایج</button>}
+
+            {loading && <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
+                {new Array(3).fill(null).map((_, index) => (
+                    <div
+                        key={index}
+                        className='flex m-1 bg-white relative p-2 shadow-md rounded-md dark:bg-gray-800 animate-pulse'
+                    >
+                        <div className='flex-shrink-0'>
+                            <div className='rounded w-[100px] h-[140px] dark:bg-gray-500 bg-gray-300'></div>
+                        </div>
+                        <div className='p-3 flex flex-col justify-between w-full'>
+                            <div className='flex flex-col'>
+                                <div className='h-4 w-3/4 dark:bg-gray-500 bg-gray-300 rounded mb-2'></div>
+                                <div className='h-3 w-1/2 dark:bg-gray-500 bg-gray-300 rounded'></div>
                             </div>
-                            <div className="p-4">
-                                <h2 className="text-xl font-semibold text-gray-800 dark:text-white line-clamp-2 mb-1">
-                                    {post.title}
-                                </h2>
-                                <h3 className="text-sm text-gray-600 dark:text-gray-300 mb-3">
-                                    {post.author}
-                                </h3>
-                                <div className="flex justify-between items-center">
-                                    <span className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
-                                        {post.sale_price.toLocaleString('fa-IR')} تومان
-                                    </span>
-                                    <button className="text-sm bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full hover:bg-indigo-200 dark:hover:bg-indigo-800 transition-colors">
-                                        مشاهده جزئیات
-                                    </button>
-                                </div>
+                            <div className='absolute flex gap-3 right-3 px-2 py-1 bottom-3 rounded-full dark:bg-gray-500 bg-gray-300 opacity-50'>
+                                <div className='h-3 w-1/3 dark:bg-gray-500 bg-gray-300 rounded'></div>
                             </div>
-                        </Link>
-                    ))}
-                </div>
-            </InfiniteScroll>
+                        </div>
+                        <h3 className='absolute bottom-4 left-4'>
+                            <div className='h-4 w-1/2 dark:bg-gray-500 bg-gray-300 rounded'></div>
+                        </h3>
+                    </div>
+                ))}
+            </div>}
         </div>
     )
 }

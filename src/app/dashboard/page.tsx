@@ -5,10 +5,27 @@ import UpdateNameDialog from "@/components/dashboard/UpdateNameDialog"
 import UpdatePhoneNumber from "@/components/dashboard/UpdatePhoneNumber"
 import { AppContext } from "@/context/AppContext"
 import toPersianDigits from "@/toPersianDigit"
+import Link from "next/link"
 import { useContext } from "react"
 
 export default function UserInfo() {
     const { user } = useContext(AppContext)
+    if (!user)
+        return (
+            <div className="flex items-center justify-center min-h-screen bg-white dark:bg-gray-900 px-4">
+                <div className="text-center space-y-4">
+                    <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                        برای مشاهده این صفحه، ابتدا وارد حساب کاربری خود شوید
+                    </h3>
+                    <Link
+                        href="/login"
+                        className="inline-block px-6 py-2 bg-green-1 text-white rounded-lg shadow hover:bg-green-1 transition text-sm"
+                    >
+                        ورود / عضویت
+                    </Link>
+                </div>
+            </div>
+        );
 
     return (
         <div className="min-h-screen flex flex-col items-center gap-6 px-4">

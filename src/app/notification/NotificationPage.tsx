@@ -5,12 +5,12 @@ import Head from 'next/head'
 import BASE_URL from '@/const/config'
 import { AppContext } from '@/context/AppContext'
 import axios from 'axios'
-import React, { useContext, useLayoutEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Bell, CheckCircle2, Circle } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 
- 
+
 
 function NotificationPage() {
   const { access } = useContext(AppContext)
@@ -31,7 +31,7 @@ function NotificationPage() {
   };
 
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const fetch = async () => {
       try {
         const { data } = await axios.get(`${BASE_URL}/notification/notifications/`, {
@@ -51,6 +51,7 @@ function NotificationPage() {
       fetchMarkNotification()
     }
   }, [access])
+
 
   if (data.error) return <h3 className="text-red-500 dark:text-red-400">❌ خطا در دریافت نوتیفیکیشن</h3>
   if (data.loading) {

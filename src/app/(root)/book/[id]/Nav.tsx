@@ -95,8 +95,6 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
       toast.success('با موفقیت حذف شد')
       router.replace('/')
     }).catch((err) => {
-      console.log(err);
-
       if (err.response.data) {
         if (err.response.data.detail == 'کتابی که فاکتور شده را نمیتوان حذف کنید') {
           toast.error(err.response.data.detail)

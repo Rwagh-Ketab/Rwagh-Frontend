@@ -54,7 +54,6 @@ function Properties({
     for (let index = 0; index < phone.length - maskNumber; index++)
       maskedPhone += Number(phone[index]).toLocaleString('fa-IR');
 
-    console.log(maskedPhone);
     return maskedPhone
   }
 

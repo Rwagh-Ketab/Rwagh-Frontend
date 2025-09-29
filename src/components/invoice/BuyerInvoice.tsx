@@ -9,8 +9,8 @@ import { AppContext } from '@/context/AppContext'
 import toPersianDigits from '@/toPersionDigit'
 import DialogBuyer from './DialogBuyer'
 import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
-import { Separator } from '../ui/separator'
 import { useRouter } from 'next/navigation'
+import HistoryOfBuy from './HistoryOfBuy'
 
 export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const { access } = useContext(AppContext)
@@ -88,153 +88,132 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
     }
 
     return (
-        <div className="flex flex-col max-w-2xl mx-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg p-6 space-y-4">
+        <div className='flex flex-col max-w-2xl gap-2 mx-auto'>
+            <div className="flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg p-6 space-y-6">
 
-            <header className='flex gap-1 w-full items-center justify-center'>
-                <span className=' text-center'>فاکتور شماره</span>
-                <span>{toPersianDigits(data.id.toString())}#</span>
-            </header>
+                <header className='flex gap-1 w-full items-center justify-center'>
+                    <span className=' text-center'>فاکتور شماره</span>
+                    <span>{toPersianDigits(data.id.toString())}#</span>
+                </header>
 
-            <Separator />
+                 
 
-            <div className='w-full flex'>
-                <div className='w-1/2 text-[15px]'>
-                    <span>فروشنده : </span>
-                    <span className='font-bold'>{data.seller.first_name} {data.seller.last_name}</span>
-                </div>
-
-                <div className='w-1/2 text-[15px]'>
-                    <span>خریدار : </span>
-                    <span className='font-bold'>{data.buyer.first_name} {data.buyer.last_name}</span>
-                </div>
-            </div>
-
-            {data.address_line &&
-                <div className='w-full text-[14px]'>
-                    <span >ادرس : </span>
-                    <span>{data.address_line}</span>
-                </div>
-            }
-
-
-            {data.postal_code &&
-                <div className='w-full text-[14px]'>
-                    <span>کدپستی : </span>
-                    <span>{toPersianDigits(data.postal_code)}</span>
-                </div>
-            }
-            <Separator />
-
-            {data.cart.items.map((item, index) => (
-                <div className='w-full flex text-[14px]' key={index}>
-                    <div className='w-1/2'>
-                        <h4>{item.book.title}</h4>
+                <div className='w-full flex'>
+                    <div className='w-1/2 text-[15px]'>
+                        <span>فروشنده : </span>
+                        <span className='font-bold'>{data.seller.first_name} {data.seller.last_name}</span>
                     </div>
-                    <div className="w-1/2">
-                        <span className='text-sm'>{Number(item.book.sale_price).toLocaleString('fa-IR')} تومان </span>
+
+                    <div className='w-1/2 text-[15px]'>
+                        <span>خریدار : </span>
+                        <span className='font-bold'>{data.buyer.first_name} {data.buyer.last_name}</span>
                     </div>
                 </div>
-            ))}
 
-            <Separator />
-
-            <div className='w-full flex text-[14px]' >
-                <div className='w-1/2'>
-                    <h4>هزینه ارسال</h4>
-                </div>
-                <div className="w-1/2">
-                    <span className='text-sm'>{Number(data.shipping_cost).toLocaleString('fa-IR')} تومان </span>
-                </div>
-            </div>
+                {data.address_line &&
+                    <div className='w-full text-[14px]'>
+                        <span >ادرس : </span>
+                        <span>{data.address_line}</span>
+                    </div>
+                }
 
 
-            <div className='w-full flex text-[14px]' >
-                <div className='w-1/2'>
-                    <h4>مبلغ کل</h4>
-                </div>
-                <div className="w-1/2">
-                    <span className='text-sm'>{Number(data.total_price).toLocaleString('fa-IR')} تومان </span>
-                </div>
-            </div>
+                {data.postal_code &&
+                    <div className='w-full text-[14px]'>
+                        <span>کدپستی : </span>
+                        <span>{toPersianDigits(data.postal_code)}</span>
+                    </div>
+                }
+                 
 
-            <div className='w-full flex text-[14px]' >
-                <div className='w-1/2'>
-                    <h4>سهم فروشنده</h4>
-                </div>
-                <div className="w-1/2">
-                    <span className='text-sm'>{Number(data.seller_share).toLocaleString('fa-IR')} تومان </span>
-                </div>
-            </div>
-
-
-            {/* روند معامله */}
-            <div className="border rounded p-4  bg-white dark:bg-gray-800">
-                <h2 className="font-semibold mb-4">روند معامله</h2>
-                <div className="grid grid-cols-3 gap-2 md:flex ">
-                    {statusSteps.map((step, idx) => {
-                        const isActive = step.key === data.status_display;
-                        return (
-                            <div key={idx} className="flex flex-col items-center text-center w-full ">
-                                <div
-                                    className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600 dark:bg-gray-900 "
-                                        }`}
-                                >
-                                    {step.icon}
-                                </div>
-                                <span className={`text-xs ${isActive ? "font-bold text-green-1" : "text-gray-500"}`}>
-                                    {step.key}
-                                </span>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-
-            {/* تاریخچه تغییر وضعیت‌ها */}
-            {/* <div className="border rounded p-4 bg-white">
-                <h2 className="font-semibold mb-4">تاریخچه وضعیت‌ها</h2>
-                {data.history.map((h, idx) => (
-                    <div key={idx} className="mb-3">
-                        <div className="text-sm flex items-center gap-2">
-                            <strong>{statutsNumberToString[+h.from_status - 1]}</strong> <ArrowLeft size={15} /> <strong>{statutsNumberToString[+h.to_status - 1]}</strong>
+                {data.cart.items.map((item, index) => (
+                    <div className='w-full flex text-[14px]' key={index}>
+                        <div className='w-1/2'>
+                            <h4>{item.book.title}</h4>
                         </div>
-                        <p className="text-xs text-gray-500">
-                            {new Date(h.changed_at).toLocaleString("fa-IR")}
-                        </p>
-                        <Separator className="my-2" />
+                        <div className="w-1/2">
+                            <span className='text-sm'>{Number(item.book.sale_price).toLocaleString('fa-IR')} تومان </span>
+                        </div>
                     </div>
                 ))}
-            </div> */}
 
-            {
-                data.status !== 5 ? (
-                    data.status < 3 && <button
-                        onClick={handleClick}
-                        disabled={loadingButton}
-                        className="w-full py-3 flex items-center justify-center bg-green-1 text-white font-medium rounded-xl transition disabled:opacity-50"
-                    >
-                        {loadingButton && <Loader2 className="animate-spin mr-2 h-5 w-5" />}
-                        {data.status === 2 ? 'پرداخت' : data.status === 1 ? 'در انتظار تایید فروشنده' : data.status === 3 ? 'رد شده' : 'مشاهده وضعیت'}
-                    </button>
-                ) : (
-                    <div className="flex gap-2">
-                        <DialogBuyer
-                            buttonStyle="bg-green-1 text-white flex-1"
-                            truePost="مبلغ با موفقیت آزاد شد"
-                            content="درصورت دریافت صحیح کتاب ها تایید کنید تا مبلغ برای فروشنده آزاد شود."
-                            title="تایید دریافت کتاب"
-                            endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
-                        />
-                        <DialogBuyer
-                            buttonStyle="bg-red-100 text-red-600 hover:bg-red-200 flex-1"
-                            truePost="درخواست شما ثبت شد"
-                            content="درصورت به وجود آمدن هرمشکلی در ارسال یا دریافت کتاب ابتدا با فروشنده صحبت کنید و اگر مشکل حل نشد به پشتیبانی ارجاغ دهید."
-                            title="ارجاع به پشتیبانی"
-                            endOfUrl={`/payment/invoices/${data.id}/refer-to-support/`}
-                        />
+                 
+
+                <div className='w-full flex text-[14px]' >
+                    <div className='w-1/2'>
+                        <h4>هزینه ارسال</h4>
                     </div>
-                )
-            }
-        </div >
+                    <div className="w-1/2">
+                        <span className='text-sm'>{Number(data.shipping_cost).toLocaleString('fa-IR')} تومان </span>
+                    </div>
+                </div>
+
+
+                <div className='w-full flex text-[14px]' >
+                    <div className='w-1/2'>
+                        <h4>مبلغ کل</h4>
+                    </div>
+                    <div className="w-1/2">
+                        <span className='text-sm'>{Number(data.total_price).toLocaleString('fa-IR')} تومان </span>
+                    </div>
+                </div>
+
+
+                {/* روند معامله */}
+                <div className="border rounded p-4  bg-white dark:bg-gray-800">
+                    <h2 className="font-semibold mb-4">روند معامله</h2>
+                    <div className="grid grid-cols-3 gap-2 md:flex ">
+                        {statusSteps.map((step, idx) => {
+                            const isActive = step.key === data.status_display;
+                            return (
+                                <div key={idx} className="flex flex-col items-center text-center w-full ">
+                                    <div
+                                        className={`flex items-center justify-center rounded-full w-10 h-10 mb-2 ${isActive ? "bg-green-1 text-white" : "bg-gray-200 text-gray-600 dark:bg-gray-900 "
+                                            }`}
+                                    >
+                                        {step.icon}
+                                    </div>
+                                    <span className={`text-xs ${isActive ? "font-bold text-green-1" : "text-gray-500"}`}>
+                                        {step.key}
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {
+                    data.status !== 5 ? (
+                        data.status < 3 && <button
+                            onClick={handleClick}
+                            disabled={loadingButton}
+                            className="w-full py-3 flex items-center justify-center bg-green-1 text-white font-medium rounded-xl transition disabled:opacity-50"
+                        >
+                            {loadingButton && <Loader2 className="animate-spin mr-2 h-5 w-5" />}
+                            {data.status === 2 ? 'پرداخت' : data.status === 1 ? 'در انتظار تایید فروشنده' : data.status === 3 ? 'رد شده' : 'مشاهده وضعیت'}
+                        </button>
+                    ) : (
+                        <div className="flex gap-2">
+                            <DialogBuyer
+                                buttonStyle="bg-green-1 text-white flex-1"
+                                truePost="مبلغ با موفقیت آزاد شد"
+                                content="درصورت دریافت صحیح کتاب ها تایید کنید تا مبلغ برای فروشنده آزاد شود."
+                                title="تایید دریافت کتاب"
+                                endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
+                            />
+                            <DialogBuyer
+                                buttonStyle="text-red-600 flex-1"
+                                truePost="درخواست شما ثبت شد"
+                                content="درصورت به وجود آمدن هرمشکلی در ارسال یا دریافت کتاب ابتدا با فروشنده صحبت کنید و اگر مشکل حل نشد به پشتیبانی ارجاغ دهید."
+                                title="ارجاع به پشتیبانی"
+                                endOfUrl={`/payment/invoices/${data.id}/refer-to-support/`}
+                            />
+                        </div>
+                    )
+                }
+            </div >
+
+            <HistoryOfBuy invoice={data} />
+        </div>
     )
 }

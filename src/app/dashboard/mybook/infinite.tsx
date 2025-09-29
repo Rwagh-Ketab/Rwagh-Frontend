@@ -11,7 +11,7 @@ import { AppContext } from '@/context/AppContext'
 const Infinite = () => {
   const [posts, setPosts] = useState<Tbook[]>([])
   const [loading, setLoading] = useState(true)
-  const [url, setUrl] = useState(`${BASE_URL}/payment/invoices/?page=1&page_size=10`)
+  const [url, setUrl] = useState(`${BASE_URL}/bookcase/books//my-books?page=1&page_size=10`)
   const { access } = useContext(AppContext)
 
   // Function to fetch posts
@@ -80,13 +80,14 @@ const Infinite = () => {
         >
           <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3 text-white'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3>
           <div className='flex-shrink-0'>
-            <Image
-              width={100}
-              height={10}
-              src={post.front_image_details.image}
-              className='rounded w-[100px] h-[160px]'
-              alt={post.title} // Use the title as an alt text for better accessibility
-            />
+            {post.front_image_details.image &&
+              <Image
+                width={100}
+                height={10}
+                src={post.front_image_details.image}
+                className='rounded w-[100px] h-[160px]'
+                alt={post.title} // Use the title as an alt text for better accessibility
+              />}
           </div>
           <div className='p-3 flex flex-col justify-between relative'>
             <div>
