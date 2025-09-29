@@ -51,16 +51,16 @@ const Infinite = () => {
     fetchPosts()
   }, [localStorage.getItem('access')])
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading && url.length > 0) {
-        setLoading(true)
-        fetchPosts()
-      }
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [loading])
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading && url.length > 0) {
+  //       setLoading(true)
+  //       fetchPosts()
+  //     }
+  //   }
+  //   window.addEventListener('scroll', handleScroll)
+  //   return () => window.removeEventListener('scroll', handleScroll)
+  // }, [loading])
 
   if (posts.length == 0) {
     return (<div className='w-full flex justify-center items-center'>
