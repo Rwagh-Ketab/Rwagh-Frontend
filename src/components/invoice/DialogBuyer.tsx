@@ -37,7 +37,7 @@ function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { true
                 <p>{content}</p>
 
                 <DialogFooter>
-                    <Button className="w-full hover:bg-green-1" disabled={loading} onClick={sendPost}>
+                    <Button className="w-full hover:bg-green-1 bg-green-1" disabled={loading} onClick={sendPost}>
                         تایید
                     </Button>
                 </DialogFooter>
