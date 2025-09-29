@@ -22,39 +22,11 @@ import { Button } from '@/components/ui/button'
 import toast from "react-hot-toast"
 import { useRouter } from "next/navigation"
 import Head from "next/head"
+import { Tbook } from "@/types/Book"
 
 export interface CartItem {
     id: number;
-    book: Book;
-}
-
-export interface Book {
-    id: number;
-    created_by: User;
-    title: string;
-    author: string;
-    sale_price: number;
-    province: string;
-    front_image_details: {
-        id: number,
-        image: string
-    };
-    back_image_details: {
-        id: number,
-        image: string
-    };
-    description: string;
-    created_at: string;
-    updated_at: string;
-    publisher: string | null;
-    publish_year: number | null;
-    real_price: number | null;
-    condition: string | null;
-    translator: string | null;
-    page_number: number | null;
-    user_anonymous: boolean;
-    status: number;
-    category: number;
+    book: Tbook;
 }
 
 export interface User {
@@ -83,9 +55,11 @@ export interface Order {
 
 function Cart() {
     const { access } = useContext(AppContext)
-    const [data, setData] = useState<Order[]>([])
+    const [posts, setPosts] = useState<Order[]>([])
     const [loading, setLoading] = useState(true)
     const [loading_button, set_loading_button] = useState(false)
+
+    const [url, setUrl] = useState(`${BASE_URL}/cart/?page=1&page_size=10`)
 
     // Dialog control
     const [confirmDialogOpen, setConfirmDialogOpen] = useState(false)
@@ -93,22 +67,43 @@ function Cart() {
     const router = useRouter()
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await axios.get(`${BASE_URL}/cart/`, {
-                    headers: {
-                        'Content-Type': 'application/json',
-                        ...(access && { Authorization: `Bearer ${access}` })
-                    }
-                });
-                setData(response.data)
-            } finally {
-                setLoading(false)
-            }
-        }
+        setLoading(true)
+        fetchPosts()
+    }, [localStorage.getItem('access')])
 
-        fetchData()
-    }, [access])
+    // Function to fetch posts
+    const fetchPosts = async () => {
+        try {
+            const { data } = await axios.get(url,
+                {
+                    headers: {
+                        ...(localStorage.getItem('access') && { Authorization: `Bearer ${localStorage.getItem('access')}` })
+                    }
+                }
+            )
+
+            console.log(data);
+
+            setPosts(prevPosts => {
+                const newResults = data.results.filter(
+                    (item: Order) => !prevPosts.some(prev => prev.id === item.id)
+                )
+                return [...prevPosts, ...newResults]
+            })
+
+
+            if (data.next != null) {
+                setUrl(data.next)
+            }
+            else
+                setUrl('')
+        } catch (err: unknown) {
+            if (err)
+                console.log(err);
+        } finally {
+            setLoading(false)
+        }
+    }
 
     const delete_book_in_cart = async (book_id: number) => {
         try {
@@ -120,7 +115,7 @@ function Cart() {
                     ...(access && { Authorization: `Bearer ${access}` })
                 }
             })
-            setData(prevData =>
+            setPosts(prevData =>
                 prevData.map(order => {
                     const filteredItems = order.items.filter(item => item.book.id !== book_id);
                     const removedItem = order.items.find(item => item.book.id === book_id);
@@ -184,104 +179,112 @@ function Cart() {
                 <meta name="robots" content="noindex, follow" />
                 <link rel="canonical" href="https://rwagh.ir/cart" />
             </Head>
-            {loading ? (
-                <div className="space-y-4">
-                    {[1, 2, 3].map(i => (
-                        <div key={i} className="p-4 border rounded-2xl shadow animate-pulse dark:bg-gray-800 bg-white flex gap-4">
-                            <div className="w-24 h-32 bg-gray-300 dark:bg-gray-700 rounded-xl"></div>
-                            <div className="flex-1 space-y-2">
-                                <div className="w-1/2 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
-                                <div className="w-1/3 h-3 bg-gray-200 dark:bg-gray-500 rounded"></div>
-                                <div className="w-1/4 h-3 bg-gray-200 dark:bg-gray-500 rounded"></div>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            ) : (
-                <div>
-                    {data.length === 0 ? (
-                        <div className="w-full h-screen flex flex-col justify-center items-center text-center gap-4">
-                            <EmptyComponent />
-                            <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300">
-                                هنوز سبدی ندارید
-                            </h3>
-                            <p className="text-sm text-gray-500 dark:text-gray-400">
-                                برای شروع خرید، به صفحه اصلی سر بزنید
-                            </p>
-                        </div>
 
-                    ) : (
-                        data.map((order) => (
-                            <div key={order.id} className="dark:bg-gray-800 dark:border-gray-700 border rounded-3xl p-3 bg-white space-y-4 transition-all duration-300">
-                                <div className="relative flex justify-between">
-                                    <div className="absolute top-5 z-30 left-5 flex justify-between">
-                                        <h2 className="text-xl font-bold text-green-1 text-[13px] p-2 rounded-2xl px-4 bg-gray-300 dark:bg-gray-700">
-                                            <span className="">{Number(order.total_price).toLocaleString('fa-IR')}</span> تومان
-                                        </h2>
-                                    </div>
-                                    <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">
-                                        <Link href={`/book/${order.id}/${order.seller.id}?first_name=${order.seller.first_name}&last_name=${order.seller.last_name}`}>
-                                            <Store size={25} />
-                                        </Link>
-                                        <div className="flex flex-col gap-0 space-y-2 text-[12px]">
-                                            <span>{order.seller.first_name} {order.seller.last_name}</span>
-                                            <span className="text-gray-500 dark:text-gray-400">{Number(data.length).toLocaleString('fa-IR')} کتاب</span>
-                                        </div>
+            <div>
+                {posts.length === 0 ? (
+                    <div className="w-full h-screen flex flex-col justify-center items-center text-center gap-4">
+                        <EmptyComponent />
+                        <h3 className="text-lg font-medium text-gray-700 dark:text-gray-300">
+                            هنوز سبدی ندارید
+                        </h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
+                            برای شروع خرید، به صفحه اصلی سر بزنید
+                        </p>
+                    </div>
+
+                ) : (
+                    posts.map((order) => (
+                        <div key={order.id} className="dark:bg-gray-800 dark:border-gray-700 border rounded-3xl p-3 bg-white space-y-4 transition-all duration-300">
+                            <div className="relative flex justify-between">
+                                <div className="absolute top-5 z-30 left-5 flex justify-between">
+                                    <h2 className="text-xl font-bold text-green-1 text-[13px] p-2 rounded-2xl px-4 bg-gray-300 dark:bg-gray-700">
+                                        <span className="">{Number(order.total_price).toLocaleString('fa-IR')}</span> تومان
+                                    </h2>
+                                </div>
+                                <div className="flex gap-3 justify-center items-center bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-6 transition-all duration-300">
+                                    <Link href={`/book/${order.id}/${order.seller.id}?first_name=${order.seller.first_name}&last_name=${order.seller.last_name}`}>
+                                        <Store size={25} />
+                                    </Link>
+                                    <div className="flex flex-col gap-0 space-y-2 text-[12px]">
+                                        <span>{order.seller.first_name} {order.seller.last_name}</span>
+                                        <span className="text-gray-500 dark:text-gray-400">{Number(posts.length).toLocaleString('fa-IR')} کتاب</span>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-4 ml-10 md:grid-cols-7">
-                                    {order.items.map((item, index) => (
-                                        <div key={index} className="p-4 relative">
-                                            <Link href={`/book/${item.book.id}`}>
-                                                <div className="">
-                                                    <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 group-hover:scale-105 transition-transform duration-300">
-                                                        <Image
-                                                            src={item.book.front_image_details.image}
-                                                            alt={item.book.title}
-                                                            fill
-                                                            className="object-cover rounded-xl"
-                                                        />
-                                                    </div>
+                            </div>
+                            <div className="grid grid-cols-4 ml-10 md:grid-cols-7">
+                                {order.items.map((item, index) => (
+                                    <div key={index} className="p-4 relative">
+                                        <Link href={`/book/${item.book.id}`}>
+                                            <div className="">
+                                                <div className="w-24 h-32 relative rounded-xl overflow-hidden shrink-0 border border-gray-300 dark:border-gray-700 group-hover:scale-105 transition-transform duration-300">
+                                                    <Image
+                                                        src={item.book.front_image_details.image}
+                                                        alt={item.book.title}
+                                                        fill
+                                                        className="object-cover rounded-xl"
+                                                    />
                                                 </div>
-                                            </Link>
-                                            <button
-                                                onClick={() => delete_book_in_cart(item.book.id)}
-                                                className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition-colors duration-200 p-2 rounded-full bg-red-50 dark:bg-red-900 hover:bg-red-100 dark:hover:bg-red-800"
-                                                title="حذف از سبد خرید"
-                                            >
-                                                <Trash2 size={18} />
-                                            </button>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="w-full flex justify-between bg-gray-300 dark:bg-gray-700 p-2 rounded-3xl">
-                                    {order.is_invoiced ? (
-                                        <h3 className={`${loading_button && 'opacity-40'} dark:text-gray-400 text-gray-700 w-full flex gap-2 px-3 py-1 rounded-full font-medium`}>
-                                            پیش فاکتور اضافه شد!
-                                            {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
-                                        </h3>
-                                    ) : (
+                                            </div>
+                                        </Link>
                                         <button
-                                            onClick={() => {
-                                                setSelectedOrderId(order.id)
-                                                setConfirmDialogOpen(true)
-                                            }}
-                                            className={`${loading_button && 'opacity-40'}  dark:text-gray-400 text-gray-700 w-full  flex gap-2 px-3 py-1 rounded-full font-medium`}
+                                            onClick={() => delete_book_in_cart(item.book.id)}
+                                            className="absolute top-2 right-2 text-red-500 hover:text-red-700 transition-colors duration-200 p-2 rounded-full bg-red-50 dark:bg-red-900 hover:bg-red-100 dark:hover:bg-red-800"
+                                            title="حذف از سبد خرید"
                                         >
-                                            افزودن به پیش فاکتور
-                                            {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
+                                            <Trash2 size={18} />
                                         </button>
-                                    )}
-                                    <span className="ml-2 p-1 border-2 border-gray-200 dark:border-gray-500 rounded-full">
-                                        <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400" />
-                                    </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="w-full flex justify-between bg-gray-300 dark:bg-gray-700 p-2 rounded-3xl">
+                                {order.is_invoiced ? (
+                                    <h3 className={`${loading_button && 'opacity-40'} dark:text-gray-400 text-gray-700 w-full flex gap-2 px-3 py-1 rounded-full font-medium`}>
+                                        پیش فاکتور اضافه شد!
+                                        {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
+                                    </h3>
+                                ) : (
+                                    <button
+                                        onClick={() => {
+                                            setSelectedOrderId(order.id)
+                                            setConfirmDialogOpen(true)
+                                        }}
+                                        className={`${loading_button && 'opacity-40'}  dark:text-gray-400 text-gray-700 w-full  flex gap-2 px-3 py-1 rounded-full font-medium`}
+                                    >
+                                        افزودن به پیش فاکتور
+                                        {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
+                                    </button>
+                                )}
+                                <span className="ml-2 p-1 border-2 border-gray-200 dark:border-gray-500 rounded-full">
+                                    <ArrowLeft size={20} className="text-gray-600 dark:text-gray-400" />
+                                </span>
+                            </div>
+                        </div>
+                    ))
+                )}
+
+                {loading &&
+                    <div className="space-y-4">
+                        {[1, 2, 3].map(i => (
+                            <div key={i} className="p-4 border rounded-2xl shadow animate-pulse dark:bg-gray-800 bg-white flex gap-4">
+                                <div className="w-24 h-32 bg-gray-300 dark:bg-gray-700 rounded-xl"></div>
+                                <div className="flex-1 space-y-2">
+                                    <div className="w-1/2 h-4 bg-gray-300 dark:bg-gray-600 rounded"></div>
+                                    <div className="w-1/3 h-3 bg-gray-200 dark:bg-gray-500 rounded"></div>
+                                    <div className="w-1/4 h-3 bg-gray-200 dark:bg-gray-500 rounded"></div>
                                 </div>
                             </div>
-                        ))
-                    )}
-                </div>
-            )}
+                        ))}
+                    </div>
+                }
+
+                {
+                    url.length > 0 && !loading && <button className='mx-auto w-full bg-cream-1 text-green-1 my-2' onClick={() => {
+                        fetchPosts();
+                        setLoading(true)
+                    }}>مشاهده بیشتر نتایج</button>
+                }
+            </div>
 
             {/* ✅ Dialog for confirming invoice addition */}
             <Dialog open={confirmDialogOpen} onOpenChange={setConfirmDialogOpen} modal={false}>
