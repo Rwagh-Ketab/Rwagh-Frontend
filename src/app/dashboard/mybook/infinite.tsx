@@ -2,8 +2,7 @@
 import Image from 'next/image'
 import axios from 'axios'
 import Link from 'next/link'
-import { useContext, useEffect, useState } from 'react'
-import { AppContext } from '../../../context/AppContext'
+import { useEffect, useState } from 'react'
 import BASE_URL from '@/const/config'
 import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/types/Book'
@@ -11,8 +10,7 @@ import { Tbook } from '@/types/Book'
 const Infinite = () => {
   const [posts, setPosts] = useState<Tbook[]>([])
   const [loading, setLoading] = useState(true)
-  const [url, setUrl] = useState(`${BASE_URL}/bookcase/books//my-books/?page=1&page_size=2`)
-  const { access } = useContext(AppContext)
+  const [url, setUrl] = useState(`${BASE_URL}/payment/invoices/?page=1&page_size=10`)
 
   // Function to fetch posts
   const fetchPosts = async () => {
@@ -20,7 +18,7 @@ const Infinite = () => {
       const { data } = await axios.get(url,
         {
           headers: {
-            ...(access && { Authorization: `Bearer ${access}` })
+            ...(localStorage.getItem('access') && { Authorization: `Bearer ${localStorage.getItem('access')}` })
           }
         }
       )
@@ -51,7 +49,7 @@ const Infinite = () => {
   useEffect(() => {
     setLoading(true)
     fetchPosts()
-  }, [access])
+  }, [localStorage.getItem('access')])
 
   useEffect(() => {
     const handleScroll = () => {
