@@ -10,10 +10,12 @@ import toPersianDigits from '@/toPersionDigit'
 import DialogBuyer from './DialogBuyer'
 import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
 import { Separator } from '../ui/separator'
+import { useRouter } from 'next/navigation'
 
 export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const { access } = useContext(AppContext)
     const [loadingButton, setLoadingButton] = useState(false)
+    const router = useRouter()
 
     type Status =
         | "پیش فاکتور"
@@ -38,21 +40,20 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const pay = async () => {
         setLoadingButton(true)
         try {
-            await axios.post(
-                `${BASE_URL}/payment/test-pay/`,
-                { invoice_id: data?.id },
-                { headers: { ...(access && { Authorization: `Bearer ${access}` }) } }
-            )
-            toast.success('پرداخت با موفقیت انجام شد')
-            window.location.reload()
+            // await axios.post(
+            //     `${BASE_URL}/payment/test-pay/`,
+            //     { invoice_id: data?.id },
+            //     { headers: { ...(access && { Authorization: `Bearer ${access}` }) } }
+            // )
+            // toast.success('پرداخت با موفقیت انجام شد')
+            // window.location.reload()
 
-
-            // await axios.post(`${BASE_URL}/payment/create/`, {
-            //     invoice_id: data?.id
-            // }, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
-            //     console.log(data);
-            //     router.push(data.payment_url)
-            // })
+            await axios.post(`${BASE_URL}/payment/create/`, {
+                invoice_id: data?.id
+            }, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
+                console.log(data);
+                router.push(data.payment_url)
+            })
         } catch (err) {
             console.error(err)
             toast.error('خطایی رخ داد، دوباره تلاش کنید')
