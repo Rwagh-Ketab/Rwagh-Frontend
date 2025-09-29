@@ -69,7 +69,7 @@ function Cart() {
     useEffect(() => {
         setLoading(true)
         fetchPosts()
-    }, [localStorage.getItem('access')])
+    }, [access])
 
     // Function to fetch posts
     const fetchPosts = async () => {
@@ -77,12 +77,10 @@ function Cart() {
             const { data } = await axios.get(url,
                 {
                     headers: {
-                        ...(localStorage.getItem('access') && { Authorization: `Bearer ${localStorage.getItem('access')}` })
+                        ...(access && { Authorization: `Bearer ${access}` })
                     }
                 }
             )
-
-            console.log(data);
 
             setPosts(prevPosts => {
                 const newResults = data.results.filter(
