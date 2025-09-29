@@ -9,7 +9,7 @@ import { Tbook } from '@/types/Book'
 import { AppContext } from '@/context/AppContext'
 import { useSearchParams } from 'next/navigation'
 
-const Infinite = ({ id_person }: { id_person: string }) => {
+const Infinite = ({ id_person }: { id_person: number }) => {
     const searchParams = useSearchParams()
     const [posts, setPosts] = useState<Tbook[]>([])
     const [loading, setLoading] = useState(true)
