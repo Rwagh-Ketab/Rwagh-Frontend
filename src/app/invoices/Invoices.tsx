@@ -1,61 +1,92 @@
 'use client'
-
-import BASE_URL from '@/const/config'
-import { AppContext } from '@/context/AppContext'
 import axios from 'axios'
-import { useContext, useEffect, useState } from 'react'
-import toPersianDigits from '@/toPersionDigit'
-import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { invoices } from '@/components/types/Invoices'
- 
+import { useEffect, useState } from 'react'
+import BASE_URL from '@/const/config'
+import EmptyComponent from '@/assets/Empty/Empty'
+import { Tbook } from '@/types/Book'
+import toPersianDigits from '@/toPersianDigit'
+import { invoice } from '@/components/types/Invoices'
 
-export default function InvoiceList() {
-    const [data, setData] = useState<invoices>([])
-    const { access } = useContext(AppContext)
-    const [isLoading, setIsLoading] = useState(true)
-    const searchParams = useSearchParams();
+const Infinite = () => {
+    const [posts, setPosts] = useState<invoice[]>([])
+    const [loading, setLoading] = useState(true)
+    const [url, setUrl] = useState(`${BASE_URL}/payment/invoices/?page=1&page_size=10`)
+
+    // Function to fetch posts
+    const fetchPosts = async () => {
+        try {
+            const { data } = await axios.get(url,
+                {
+                    headers: {
+                        ...(localStorage.getItem('access') && { Authorization: `Bearer ${localStorage.getItem('access')}` })
+                    }
+                }
+            )
+
+            console.log(data);
+
+            setPosts(prevPosts => {
+                const newResults = data.results.filter(
+                    (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
+                )
+                return [...prevPosts, ...newResults]
+            })
+
+
+            if (data.next != null) {
+                setUrl(data.next)
+            }
+            else
+                setUrl('')
+        } catch (err: unknown) {
+            if (err)
+                console.log(err);
+        } finally {
+            setLoading(false)
+        }
+    }
 
     useEffect(() => {
-        const fetch_data = async () => {
-            try {
-                setIsLoading(true)
-                const { data } = await axios.get(`${BASE_URL}/payment/invoices/`, {
-                    headers: {
-                        Authorization: `Bearer ${access}`
-                    }
-                })
-                setData(data)
-                console.log(data);
+        setLoading(true)
+        fetchPosts()
+    }, [localStorage.getItem('access')])
 
-            } catch (err) {
-                console.error(err)
-            } finally {
-                setIsLoading(false)
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 && !loading && url.length > 0) {
+                setLoading(true)
+                fetchPosts()
             }
         }
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [loading])
 
-        fetch_data()
-    }, [access, searchParams])
+    if (posts.length == 0) {
+        return (<div className='w-full flex justify-center items-center'>
+            <EmptyComponent />
+        </div>)
+    }
 
     return (
         <div className="p-6 max-w-4xl mx-auto min-h-screen bg-gray-50 dark:bg-black transition-colors duration-200">
             <div className="flex justify-between items-center mb-8 pt-4">
                 <h1 className="text-2xl font-bold text-gray-800 dark:text-white">لیست فاکتورها</h1>
-                {data.length > 0 && (
+                {posts.length > 0 && (
                     <span className="text-sm text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-full">
-                        {toPersianDigits(data.length.toString())} فاکتور
+                        {toPersianDigits(posts.length.toString())} فاکتور
                     </span>
                 )}
             </div>
 
-            {isLoading ? (
+            {loading ? (
                 <div className="space-y-4">
                     {[...Array(3)].map((_, i) => (
                         <div key={i} className="animate-pulse bg-gray-200 dark:bg-gray-700 rounded-xl h-24 w-full"></div>
                     ))}
                 </div>
-            ) : data.length === 0 ? (
+            ) : posts.length === 0 ? (
                 <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-2xl shadow-sm">
                     <div className="text-gray-400 dark:text-gray-500 mb-4">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -67,7 +98,7 @@ export default function InvoiceList() {
                 </div>
             ) : (
                 <div className="space-y-4">
-                    {data.map((invoice, index) => (
+                    {posts.map((invoice, index) => (
                         <Link
                             href={`/invoices/${invoice.id}`}
                             key={index}
@@ -119,6 +150,14 @@ export default function InvoiceList() {
                     ))}
                 </div>
             )}
+
+            {url.length > 0 && !loading && <button className='mx-auto bg-cream-1 text-green-1 my-2' onClick={() => {
+                fetchPosts();
+                setLoading(true)
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+            }}>مشاهده بیشتر نتایج</button>}
         </div>
     )
 }
+
+export default Infinite
