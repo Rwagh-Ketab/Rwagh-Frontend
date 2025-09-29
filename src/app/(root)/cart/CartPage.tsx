@@ -288,7 +288,7 @@ function Cart() {
                     </DialogHeader>
                     <DialogFooter className="flex gap-2 justify-end mt-4">
                         <Button
-                            className="bg-green-1 text-white w-full"
+                            className="bg-green-1 text-white w-full hover:bg-green-1"
                             onClick={() => {
                                 if (selectedOrderId) {
                                     add_to_invoice(selectedOrderId)
