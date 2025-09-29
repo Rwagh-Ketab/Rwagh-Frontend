@@ -3,26 +3,23 @@
 'use client'
 
 import type React from 'react'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import axios, { AxiosError } from 'axios'
 import Link from 'next/link'
 import Image from 'next/image'
-import InfiniteScroll from 'react-infinite-scroll-component'
 import { motion } from 'framer-motion'
-import { useDebounce } from 'use-debounce'
 import { useSearchParams } from 'next/navigation'
 import Head from 'next/head'
-
 import BASE_URL from '@/const/config'
 import { category } from '../post/category'
 import { province } from '../post/province'
-import { Tbook } from '@/types/Book'
 import PriceRangeSlider from '@/components/search/filterDrawer/PriceRangeSlider'
 import toPersianDigits from '@/toPersionDigit'
 import Empty from '@/assets/Empty/Empty'
 import { Drawer, DrawerContent } from '@/components/ui/drawer'
 import { CircleXIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Tbook } from '@/types/Book'
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.95 },
@@ -41,11 +38,8 @@ const FilterButton = ({ label, onClick }: { label: string, onClick: () => void }
 
 const Infinite = () => {
   const [posts, setPosts] = useState<Tbook[]>([])
-  const [hasMore, setHasMore] = useState(true)
-  const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
-  const controllerRef = useRef<AbortController | null>(null)
   const searchParams = useSearchParams()
 
   // Filter states
@@ -54,34 +48,33 @@ const Infinite = () => {
   const [provinceFilter, setProvinceFilter] = useState<string>('')
   const [drawerOpen, setDrawerOpen] = useState(false)
 
-  const [debouncedSearch] = useDebounce(searchTerm, 500)
+  const [url, setUrl] = useState(`${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${searchTerm}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`)
 
-  const fetchPosts = async (pageNum: number, search?: string) => {
+  const fetchPosts = async (url: string) => {
     setLoading(true)
 
-    // Cancel previous request
-    controllerRef.current?.abort()
-    const newController = new AbortController()
-    controllerRef.current = newController
-
     try {
-      const { data } = await axios.get(
-        `${BASE_URL}/bookcase/books/?page=${pageNum}&page_size=10&search=${search || ''}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`,
-        { signal: newController.signal }
-      )
+      const { data } = await axios.get(url)
 
-      if (pageNum === 1) {
-        setPosts(data.results)
-      } else {
-        setPosts(prev => [...prev, ...data.results])
-      }
+      console.log(data);
+      
 
-      setHasMore(data.results.length === 10)
+      setPosts(prevPosts => {
+        const newResults = data.results.filter(
+          (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
+        )
+        return [...prevPosts, ...newResults]
+      })
+
+      if (data.next != null)
+        setUrl(data.next)
+      else
+        setUrl('')
+
     } catch (err) {
       const error = err as AxiosError<{ name: string }>
       if (error.name !== 'CanceledError' && error.name !== 'AbortError') {
         console.error(err)
-        setHasMore(false)
       }
     } finally {
       setLoading(false)
@@ -89,21 +82,21 @@ const Infinite = () => {
   }
 
   useEffect(() => {
-    const cat = searchParams.get('category')
-    const query = searchParams.get('query')
-    if (cat) setCategoryNumber(cat)
-    if (query) setSearchTerm(query)
+    const cat = searchParams.get('category') ?? ''
+    const query = searchParams.get('query') ?? ''
+    setCategoryNumber(cat)
+    setSearchTerm(query)
   }, [searchParams])
 
   useEffect(() => {
-    setPosts([])
-    setPage(1)
-    fetchPosts(1, debouncedSearch)
-  }, [categoryNumber, provinceFilter, priceRange])
+    const newUrl = `${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${searchTerm}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`
+    setUrl(newUrl)
 
-  useEffect(() => {
-    fetchPosts(page, debouncedSearch)
-  }, [page, debouncedSearch])
+    setPosts([])
+
+    fetchPosts(newUrl)
+  }, [categoryNumber, provinceFilter, priceRange, searchTerm])
+
 
   return (
     <>
@@ -130,7 +123,7 @@ const Infinite = () => {
         <aside className='hidden md:flex flex-col gap-4 sticky top-4 border p-4 rounded-lg bg-white dark:bg-gray-900 text-black dark:text-white'>
           <div className='flex justify-between items-center'>
             <h2 className='text-xl font-semibold mb-2'>اعمال فیلتر</h2>
-            {searchTerm && <FilterButton  label={searchTerm} onClick={() => setSearchTerm('')} />}
+            {searchTerm && <FilterButton label={searchTerm} onClick={() => setSearchTerm('')} />}
           </div>
           <select value={provinceFilter} onChange={(e) => setProvinceFilter(e.target.value)} className='input-select'>
             <option value='' className='dark:bg-black'>انتخاب شهر</option>
@@ -145,21 +138,9 @@ const Infinite = () => {
 
         {/* Posts Grid */}
         <main className='flex-1'>
-          {/* وقتی اولین بار داره داده لود میشه */}
-          {loading && posts.length == 0 && (
-            <LoadingSkeleton />
-          )}
-
-          {/* وقتی داده‌ها اومده و لودینگ نیست */}
-          {!loading && posts.length > 0 && (
-            <InfiniteScroll
-              dataLength={posts.length}
-              next={() => setPage(prev => prev + 1)}
-              hasMore={hasMore}
-              loader={<LoadingSkeleton />}
-              endMessage={<p className='text-center py-4 text-gray-500 dark:text-gray-400'>پایان لیست</p>}
-            >
-              <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4'>
+          {posts.length > 0 && (
+            <div>
+              <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-5'>
                 {posts.map((post, index) => (
                   <motion.article
                     key={post.id}
@@ -195,7 +176,7 @@ const Infinite = () => {
                   </motion.article>
                 ))}
               </div>
-            </InfiniteScroll>
+            </div>
           )}
 
           {/* وقتی هیچ نتیجه‌ای نیست */}
@@ -204,6 +185,19 @@ const Infinite = () => {
               <Empty />
             </div>
           )}
+
+
+          {loading && (
+            <LoadingSkeleton />
+          )}
+
+
+          {url.length > 0 && !loading && <button className='mx-auto w-full bg-cream-1 text-green-1 mt-5 mb-10' onClick={() => {
+            fetchPosts(url);
+            setLoading(true)
+            // window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+          }}>مشاهده بیشتر نتایج</button>}
+
         </main>
 
       </div>
