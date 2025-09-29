@@ -62,18 +62,13 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
     },
     validationSchema,
     onSubmit: values => {
-      console.log('values', values);
-      console.log('data', data);
-
       const post = async () => {
         setLoading(true)
         await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, values, {
           headers: {
             Authorization: `Bearer ${access}`
           }
-        }).then((res) => {
-          console.log('success update');
-          console.log(res);
+        }).then(() => {
           toast.success('کتاب شما بعد از تایید ادمین بروزرسانی خواهد شد!', {
             duration: 5000,
             style: {
@@ -82,8 +77,6 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
           })
           setOpen(false)
         }).catch((error) => {
-          console.log(error);
-
           if (error.status === 403) {
             toast.error(error.response.data.detail)
             // router.push('/')

@@ -25,8 +25,6 @@ const Infinite = () => {
         }
       )
 
-      console.log(data);
-
       setPosts(prevPosts => {
         const newResults = data.results.filter(
           (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
@@ -40,9 +38,6 @@ const Infinite = () => {
       }
       else
         setUrl('')
-    } catch (err: unknown) {
-      if (err)
-        console.log(err);
     } finally {
       setLoading(false)
     }

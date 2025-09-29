@@ -36,8 +36,6 @@ export default function UpdateNameDialog() {
         },
         enableReinitialize: true,
         onSubmit: async (values) => {
-            // console.log(values);
-
             setLoading(true)
             setError(undefined)
             try {

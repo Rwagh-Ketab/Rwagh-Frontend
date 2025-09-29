@@ -58,7 +58,6 @@ const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
           }
         })
         .then(res => {
-          console.log(res)
           formik.setFieldValue(formikValue, res.data.id)
         })
     } catch (e) {

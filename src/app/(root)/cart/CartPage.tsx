@@ -95,9 +95,6 @@ function Cart() {
             }
             else
                 setUrl('')
-        } catch (err: unknown) {
-            if (err)
-                console.log(err);
         } finally {
             setLoading(false)
         }
@@ -139,18 +136,15 @@ function Cart() {
 
     const add_to_invoice = async (cart_id: number) => {
         set_loading_button(true)
-        console.log(cart_id);
 
         await axios.post(`${BASE_URL}/cart/invoice/${cart_id}/`, {
             "address_id": 4
         }, {
             headers: { Authorization: `Bearer ${access}` }
-        }).then((res) => {
-            console.log(res);
+        }).then(() => {
             toast.success('سبدت پیش فاکتور شد.', { duration: 4000 })
             router.push('/invoices')
         }).catch((error) => {
-            console.log(error);
             toast.error(error.response.data.detail + 'برای ثبت ادرس میتوانید به داشبورد رفته و مشخصات فردی را تغییر دهید', { duration: 7000 })
             router.push('/dashboard')
         }).finally(() => {

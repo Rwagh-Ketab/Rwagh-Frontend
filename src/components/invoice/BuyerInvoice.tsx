@@ -51,7 +51,6 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
             await axios.post(`${BASE_URL}/payment/create/`, {
                 invoice_id: data?.id
             }, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
-                console.log(data);
                 router.push(data.payment_url)
             })
         } catch (err) {

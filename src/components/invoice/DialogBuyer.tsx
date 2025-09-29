@@ -20,7 +20,6 @@ function DialogBuyer({ title, buttonStyle, truePost, content, endOfUrl }: { true
             window.location.reload()
         }).catch((error) => {
             toast.error(error.response.data.detail)
-            console.log(error);
 
         }).finally(() => {
             setOpen(false)

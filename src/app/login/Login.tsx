@@ -46,9 +46,6 @@ function FormSection() {
       setLoading(true)
       setError(false)
 
-      console.log(values);
-
-
       try {
         const { data } = await axios.post(`${BASE_URL}/auth/login/`, values, {
           headers: { 'Content-Type': 'application/json' }
@@ -58,9 +55,8 @@ function FormSection() {
         localStorage.setItem('refresh', data.refresh)
         setUser(data.user)
         router.push('/')
-      } catch (error) {
+      } catch {
         setError(true)
-        console.log(error);
       } finally {
         setLoading(false)
       }

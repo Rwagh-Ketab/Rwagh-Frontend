@@ -39,9 +39,6 @@ const Infinite = () => {
             }
             else
                 setUrl('')
-        } catch (err: unknown) {
-            if (err)
-                console.log(err);
         } finally {
             setLoading(false)
         }

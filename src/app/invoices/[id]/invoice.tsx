@@ -15,7 +15,6 @@ function Invoice({ id }: { id: string }) {
         const fetchData = async () => {
             await axios.get(`${BASE_URL}/payment/invoices/${id}/`, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
                 setData(state => ({ ...state, invoiceData: data }))
-                console.log(data);
             }).catch((err) => {
                 setData(state => ({ ...state, error: err }))
             })
