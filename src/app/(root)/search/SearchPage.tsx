@@ -140,10 +140,10 @@ const Infinite = () => {
         </aside>
 
         {/* Posts Grid */}
-        <main className='flex-1'>
+        <main className='flex-1 m-2'>
           {posts.length > 0 && (
             <div>
-              <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-5'>
+              <div className='grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5'>
                 {posts.map((post, index) => (
                   <motion.article
                     key={post.id}

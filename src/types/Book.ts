@@ -22,7 +22,7 @@ export type Tbook = {
     publish_year: string
     publisher: string
     real_price: number
-    traslator: string
+    translator: string
     is_mine: boolean
     in_cart: boolean
     in_invoice: boolean

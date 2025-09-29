@@ -128,7 +128,7 @@ function FormSection() {
           <Button
             type='submit'
             disabled={loading}
-            className='w-full text-white bg-green-1 hover:opacity-90 transition rounded-full'
+            className='w-full text-white bg-green-1 hover:opacity-90 transition rounded-full hover:bg-green-1'
           >
             {loading ? 'در حال ورود...' : 'ادامه'}
           </Button>

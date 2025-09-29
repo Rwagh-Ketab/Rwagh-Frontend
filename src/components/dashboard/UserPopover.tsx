@@ -101,7 +101,7 @@ export function UserPopover({
 			) : (
 				<PopoverContent>
 					<Link href={'/login'}>
-						<Button className="bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
+						<Button className="bg-green-1 hover:bg-green-1 text-lg w-full">ثبت نام / ورود</Button>
 					</Link>
 				</PopoverContent>
 			)}

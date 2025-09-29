@@ -130,7 +130,7 @@ const BookForm = () => {
               placeholder={placeholder}
               id={id}
               {...formik.getFieldProps(id)}
-              className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+              className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
             />
             {formik.touched[id as keyof TbookPost] &&
               formik.errors[id as keyof TbookPost] && (
@@ -152,7 +152,7 @@ const BookForm = () => {
             <select
               id={id}
               {...formik.getFieldProps(id)}
-              className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
+              className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2  text-gray-800 dark:text-white appearance-none'
             >
               {data.map((item) => (
                 <option key={item.value} value={item.value}>
@@ -239,7 +239,7 @@ const BookForm = () => {
                     placeholder={placeholder}
                     id={id}
                     {...formik.getFieldProps(id)}
-                    className='w-full px-4 outline-none py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                    className='w-full px-4 outline-none py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
                   />
                 </div>
               ))}
@@ -247,7 +247,7 @@ const BookForm = () => {
               <select
                 id={'condition'}
                 {...formik.getFieldProps('condition')}
-                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
+                className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2  focus:border-transparent text-gray-800 dark:text-white appearance-none'
               >
                 {condition.map(
                   (item: { value: string; display_name: string }) => (

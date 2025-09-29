@@ -1,8 +1,8 @@
 import React from 'react'
-import { Tbook } from '../types/Book'
 import { Star } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Tbook } from '@/types/Book'
 
 function Booster({ data }: { data: Tbook }) {
     return (

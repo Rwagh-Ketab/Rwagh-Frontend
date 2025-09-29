@@ -24,7 +24,7 @@ import {
 import { province } from '@/app/(root)/post/province'
 import { category } from '@/app/(root)/post/category'
 import { condition } from '@/app/(root)/post/condition'
-import { Tbook } from '../types/Book'
+import { Tbook } from '@/types/Book'
 
 const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: Dispatch<SetStateAction<boolean>> }) => {
   const { access } = useContext(AppContext)
@@ -43,7 +43,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
     back_image_asset: Yup.number().required('عکس پشت کتاب اجباری است.')
   })
 
-  const formik = useFormik<TbookPost>({
+  const formik = useFormik({
     initialValues: {
       front_image_asset: data.front_image_details.id,
       back_image_asset: data.back_image_details.id,
@@ -53,22 +53,24 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
       description: data.description,
       province: data.province,
       sale_price: String(data.sale_price),
-      condition: '',
+      condition: data.condition,
       page_number: data.page_number,
       publish_year: data.publish_year,
       publisher: data.publisher,
-      real_price: data.real_price ? String(data.real_price) : '',
-      translator: data.traslator,
+      real_price: data.real_price ? Number(data.real_price) : 0,
+      translator: data.translator,
     },
     validationSchema,
     onSubmit: values => {
+      const newValue = { ...values, real_price: Number(values.real_price) }
       const post = async () => {
         setLoading(true)
-        await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, values, {
+        await axios.patch(`${BASE_URL}/bookcase/books/${data.id}/`, newValue, {
           headers: {
             Authorization: `Bearer ${access}`
           }
         }).then(() => {
+          window.location.reload()
           toast.success('کتاب شما بعد از تایید ادمین بروزرسانی خواهد شد!', {
             duration: 5000,
             style: {
@@ -136,7 +138,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                     placeholder={placeholder}
                     id={id}
                     {...formik.getFieldProps(id)}
-                    className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                    className='w-full outline-none px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2   focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
                   />
                   {formik.touched[id as keyof TbookPost] &&
                     formik.errors[id as keyof TbookPost] && (
@@ -158,7 +160,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                   <select
                     id={id}
                     {...formik.getFieldProps(id)}
-                    className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
+                    className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2   focus:border-transparent text-gray-800 dark:text-white appearance-none'
                   >
                     {data.map((item) => (
                       <option key={item.value} value={item.value}>
@@ -245,7 +247,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                           placeholder={placeholder}
                           id={id}
                           {...formik.getFieldProps(id)}
-                          className='w-full px-4 outline-none py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                          className='w-full px-4 outline-none py-3 bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2   focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
                         />
                       </div>
                     ))}
@@ -253,7 +255,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                     <select
                       id={'condition'}
                       {...formik.getFieldProps('condition')}
-                      className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent text-gray-800 dark:text-white appearance-none'
+                      className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2   focus:border-transparent text-gray-800 dark:text-white appearance-none'
                     >
                       {condition.map(
                         (item: { value: string; display_name: string }) => (
@@ -277,7 +279,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                       placeholder='توضیحات درباره کتاب...'
                       {...formik.getFieldProps('description')}
                       rows={4}
-                      className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-[#00A693] focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
+                      className='w-full px-4 py-3 outline-none bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg focus:ring-2   focus:border-transparent transition-all duration-200 placeholder-gray-400 dark:placeholder-gray-500 text-gray-800 dark:text-white'
                     />
                     {formik.errors.description && (
                       <p className='text-red-500 text-xs mt-1 text-right'>
@@ -317,9 +319,7 @@ const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: 
                 type='submit'
                 whileTap={{ scale: 0.98 }}
                 disabled={loading}
-                className={`w-full py-3 px-6 rounded-lg font-medium text-white transition-colors duration-200 ${loading
-                  ? 'bg-green-500 cursor-not-allowed opacity-80'
-                  : 'bg-green-600 hover:bg-green-700 shadow-md'
+                className={`w-full py-3 px-6 rounded-lg font-medium text-white transition-colors duration-200 bg-green-1
                   }`}
               >
                 {loading ? (

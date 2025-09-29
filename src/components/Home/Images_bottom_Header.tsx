@@ -4,9 +4,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/free-mode';
-import { Tbook } from "../types/Book";
 import { FreeMode, Navigation } from "swiper/modules";
 import Booster from "./Booster";
+import { Tbook } from "@/types/Book";
 
 function Images_bottom_Header({ data }: { data: Tbook[] }) {
   return (

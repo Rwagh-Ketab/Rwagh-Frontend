@@ -89,7 +89,7 @@ const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
     <div className='space-y-2 flex flex-col items-center'>
       <label
         htmlFor={`upload-image-${tag}`}
-        className='w-40 h-60 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded overflow-hidden relative cursor-pointer hover:border-green-400 transition-colors duration-200 flex items-center justify-center'
+        className='w-40 h-60 bg-gray-50 dark:bg-gray-700 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded overflow-hidden relative cursor-pointer hover:border-green-1 transition-colors duration-200 flex items-center justify-center'
       >
         {croppedImage || imgURL ? (
           <div className={`relative`}>

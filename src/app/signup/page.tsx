@@ -26,12 +26,12 @@ export default function SignUp() {
       <div className='flex flex-col justify-center items-center gap-3 mb-5'>
         <div className='mt-6 text-center text-sm text-gray-600 dark:text-gray-400'>
           حساب کاربری دارید؟{' '}
-          <a
-            href='/signup'
+          <Link
+            href='/login'
             className='text-green-1 dark:text-green-1 font-medium underline-offset-4 hover:opacity-90'
           >
             وارد شوید
-          </a>
+          </Link>
         </div>
         <div className='flex gap-1 text-[15px] text-gray-500'>
           <h4>برامی مشاهده</h4>

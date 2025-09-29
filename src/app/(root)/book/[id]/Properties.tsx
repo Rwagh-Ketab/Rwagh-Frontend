@@ -9,6 +9,7 @@ import EitaaIcon from '@/lib/EitaaIcon'
 import TelegramIcon from '@/lib/TelegramIcon'
 
 function Properties({
+  condition,
   province,
   description,
   category,
@@ -39,7 +40,8 @@ function Properties({
   id_book: number
   id_person: number
   eitaa_id: string
-  telegram_id: string
+  telegram_id: string,
+  condition: string
 }) {
   const [activePage, setActivePage] = useState<boolean>(false)
   const [showFullPhone, setShowFullPhone] = useState<boolean>(false)
@@ -158,6 +160,10 @@ function Properties({
 
           {publisher_year && (
             <Item title="سال انتشار" value={publisher_year} />
+          )}
+
+          {real_price && (
+            <Item title="وضعیت کتاب" value={condition == 'new' ? 'نو (کاملاً آکبند)' : condition == 'like_new' ? 'دست دوم (در حد نو)' : condition == 'good' ? 'دست دوم (سالم و تمیز)' : condition == 'acceptable' ? 'دست دوم (با آثار استفاده، اما قابل خواندن)' : 'آسیب‌دیده (پاره یا ناقص)'} />
           )}
 
           {description && (

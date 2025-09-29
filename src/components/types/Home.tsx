@@ -1,5 +1,5 @@
+import { Tbook } from "@/types/Book"
 import { Article } from "./article"
-import { Tbook } from "./Book"
 
 export type HomeT = {
   boost_books: Tbook[]

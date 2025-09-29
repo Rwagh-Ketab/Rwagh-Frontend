@@ -72,7 +72,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
     return (
         <div className='grid grid-cols-1 md:grid-cols-3 gap-0.5 m-2'>
             {first_name && last_name && (
-                <div className="mb-10 text-center">
+                <div className=" text-center m-4">
                     <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">
                         کتاب های {first_name} {last_name}                    </h1>
                     <div className="w-24 h-1 bg-indigo-500 mx-auto rounded-full"></div>
@@ -84,7 +84,7 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     className='flex m-1 bg-white relative p-2 shadow-md rounded-md dark:bg-gray-800'
                     href={`/book/${post.id}`}
                 >
-                    <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3 text-white'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3>
+                    {/* <h3 className='absolute top-0 right-0 text-[10px] px-2 py-1 rounded bg-red-500 m-3 text-white'>{post.status == 1 ? 'درانتظار تایید' : post.status == 2 ? 'تایید شده' : 'ردشده'}</h3> */}
                     <div className='flex-shrink-0'>
                         <Image
                             width={100}

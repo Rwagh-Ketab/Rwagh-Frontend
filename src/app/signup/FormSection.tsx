@@ -179,7 +179,7 @@ function FormSection() {
                 )}
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full text-white bg-green-1 hover:opacity-90 transition rounded-full">
+              <Button type="submit" disabled={loading} className="w-full text-white bg-green-1 hover:opacity-90 transition rounded-full hover:bg-green-1">
                 {loading ? <Loader2 className="animate-spin" /> : "ادامه"}
               </Button>
 

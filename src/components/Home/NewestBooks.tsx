@@ -2,10 +2,10 @@
 import React from 'react';
 import { FreeMode } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Tbook } from '../types/Book';
 import Card from './slider/Card';
 import 'swiper/css';
 import 'swiper/css/free-mode';
+import { Tbook } from '@/types/Book';
 
 function NewestBooks({ data }: { data: Tbook[] }) {
     return (

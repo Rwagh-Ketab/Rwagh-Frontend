@@ -33,6 +33,8 @@ export default function BookPage({ id }: { id: number }) {
           { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
 
         setData(data)
+        console.log(data);
+        
         setRelatedBook(relatedBookData.data.results)
       } catch {
       } finally {
@@ -49,9 +51,7 @@ export default function BookPage({ id }: { id: number }) {
 
   return (
     <>
-
-
-      <div className='md:pt-12 relative border-b dark:bg-black bg-cream dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
+      <div className='md:pt-12 relative dark:bg-black bg-cream dark:border-gray-600 border-gray-400 flex flex-col w-full gap-3 min-h-[1000px] p-4'>
         <div className='flex md:flex-row w-full md:gap-10 flex-col justify-center'>
           <div className='md:w-[40%] w-full'>
             <SwiperImage data={data} />
@@ -80,9 +80,10 @@ export default function BookPage({ id }: { id: number }) {
               publisher_year={data.publish_year}
               publisher={data.publisher}
               real_price={data.real_price}
-              translator={data.traslator}
+              translator={data.translator}
               eitaa_id={data.created_by.eitaa_id}
               telegram_id={data.created_by.telegram_id}
+              condition={data.condition}
             />
           </div>
         </div>
@@ -134,7 +135,7 @@ export default function BookPage({ id }: { id: number }) {
           </h3>
           <Link
             href="/post"
-            className="px-6 py-2 rounded-xl bg-[#00A693] hover:bg-[#008c7d] text-white font-medium shadow-md transition-all duration-300"
+            className="px-6 py-2 rounded-xl bg-green-1 hover:bg-green-1 text-white font-medium shadow-md transition-all duration-300"
           >
             📚 افزودن کتاب جدید
           </Link>
