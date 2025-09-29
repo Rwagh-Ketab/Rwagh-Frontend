@@ -50,20 +50,21 @@ const Infinite = () => {
 
   const [url, setUrl] = useState(`${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${searchTerm}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`)
 
-  const fetchPosts = async (url: string) => {
+  const fetchPosts = async (url: string, send = false) => {
     setLoading(true)
 
     try {
       const { data } = await axios.get(url)
 
-      console.log(data);
-      
-
       setPosts(prevPosts => {
-        const newResults = data.results.filter(
-          (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
-        )
-        return [...prevPosts, ...newResults]
+        if (send)
+          return [...data.results]
+        else {
+          const newResults = data.results.filter(
+            (item: Tbook) => !prevPosts.some(prev => prev.id === item.id)
+          )
+          return [...prevPosts, ...newResults]
+        }
       })
 
       if (data.next != null)
@@ -86,6 +87,7 @@ const Infinite = () => {
     const query = searchParams.get('query') ?? ''
     setCategoryNumber(cat)
     setSearchTerm(query)
+    fetchPosts(`${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${query}&category=${cat}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}` , true)
   }, [searchParams])
 
   useEffect(() => {
