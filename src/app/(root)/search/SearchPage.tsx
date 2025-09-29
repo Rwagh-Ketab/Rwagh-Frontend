@@ -41,6 +41,7 @@ const Infinite = () => {
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
   const searchParams = useSearchParams()
+  const [initialized, setInitialized] = useState(false)
 
   // Filter states
   const [priceRange, setPriceRange] = useState<number[]>([0, 10000000])
@@ -87,18 +88,18 @@ const Infinite = () => {
     const query = searchParams.get('query') ?? ''
     setCategoryNumber(cat)
     setSearchTerm(query)
-    fetchPosts(`${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${query}&category=${cat}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}` , true)
+    setInitialized(true) // ✅ بعد از ست شدن state
   }, [searchParams])
 
   useEffect(() => {
+    if (!initialized) return // ⛔ تا وقتی state مقدار نگرفته، fetch نکن
+
     const newUrl = `${BASE_URL}/bookcase/books/?page=1&page_size=10&search=${searchTerm}&category=${categoryNumber}&province=${provinceFilter}&min_price=${priceRange[0]}&max_price=${priceRange[1]}`
     setUrl(newUrl)
-
     setPosts([])
 
-    fetchPosts(newUrl)
-  }, [categoryNumber, provinceFilter, priceRange, searchTerm])
-
+    fetchPosts(newUrl, true)
+  }, [initialized, categoryNumber, provinceFilter, priceRange, searchTerm])
 
   return (
     <>
