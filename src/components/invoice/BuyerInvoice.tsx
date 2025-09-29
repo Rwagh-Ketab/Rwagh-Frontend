@@ -201,7 +201,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                                 endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
                             />
                             <DialogBuyer
-                                buttonStyle="text-red-600 flex-1"
+                                buttonStyle="text-red-600 flex-1 bg-white dark:bg-red-100"
                                 truePost="درخواست شما ثبت شد"
                                 content="درصورت به وجود آمدن هرمشکلی در ارسال یا دریافت کتاب ابتدا با فروشنده صحبت کنید و اگر مشکل حل نشد به پشتیبانی ارجاغ دهید."
                                 title="ارجاع به پشتیبانی"
