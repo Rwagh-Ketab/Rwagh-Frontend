@@ -57,14 +57,15 @@ export default async function Home() {
           )}
         </div>
 
-        <div className='mx-auto relative mb-15 px-0 md:px-40'>
-          <div className='w-full mb-2'>
-            <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
-          </div>
-          {home?.reviews && (
-            <Reviewers data={home.reviews} />
-          )}
-        </div>
+        {home?.reviews.length ?
+          <div className='mx-auto relative mb-15 px-0 md:px-40'>
+            <div className='w-full mb-2'>
+              <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
+            </div>
+            {home?.reviews && (
+              <Reviewers data={home.reviews} />
+            )}
+          </div> : null}
 
         {home?.newest_articles && (
           <div className='overflow-hidden md:w-[80%] mx-auto'>

@@ -2,13 +2,17 @@ import React from 'react'
 import Image from 'next/image'
 import { Article } from '../types/article'
 import Link from 'next/link'
+import { LogIn } from 'lucide-react'
 
 function BookIntroduction({ data }: { data: Article[] }) {
   return (
     <div className="mb-10 md:mb-20 md:my-20" id="introduction">
-      <h1 className="dark:text-gray-300 text-[#000000] text-[20px] md:text-[22px] font-bold text-center">
-        معرفی کتاب از زبان ما
-      </h1>
+      <Link href={'/article'} className='dark:text-gray-300 text-[#000000] text-[20px] md:text-[22px] font-bold text-center flex mx-auto w-full justify-center items-center gap-1'>
+        <LogIn size={20} className="text-gray-500 dark:text-gray-400" />
+        <h1>
+          معرفی کتاب از زبان ما
+        </h1>
+      </Link>
 
       <div className="mt-6 md:mx-auto mx-2 flex flex-col md:flex-row gap-6">
         {/* کتاب اول */}
