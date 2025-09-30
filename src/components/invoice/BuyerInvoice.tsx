@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useContext, useState } from 'react'
-import axios from 'axios'
+import axios, { AxiosError } from 'axios'
 import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import { invoice } from '../types/Invoices'
@@ -54,10 +54,13 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                 router.push(data.payment_url)
             })
         } catch (err) {
-            console.error(err)
-            toast.error('خطایی رخ داد، دوباره تلاش کنید')
-        } finally {
-            setLoadingButton(false)
+            const axiosErr = err as AxiosError
+            if (axiosErr.response?.status === 400) {
+                toast.error('شما آدرس یا کدپستی ثبت نکردید.')
+                router.push('/dashboard')
+            } else {
+                console.error(err)
+            }
         }
     }
 
@@ -95,7 +98,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                     <span>{toPersianDigits(data.id.toString())}#</span>
                 </header>
 
-                 
+
 
                 <div className='w-full flex'>
                     <div className='w-1/2 text-[15px]'>
@@ -123,7 +126,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                         <span>{toPersianDigits(data.postal_code)}</span>
                     </div>
                 }
-                 
+
 
                 {data.cart.items.map((item, index) => (
                     <div className='w-full flex text-[14px]' key={index}>
@@ -136,7 +139,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                     </div>
                 ))}
 
-                 
+
 
                 <div className='w-full flex text-[14px]' >
                     <div className='w-1/2'>
@@ -201,7 +204,7 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
                                 endOfUrl={`/payment/invoices/${data.id}/confirm-delivery/`}
                             />
                             <DialogBuyer
-                                buttonStyle="text-red-600 flex-1 bg-white dark:bg-red-100"
+                                buttonStyle="text-red-600 flex-1 bg-white hover:bg-white hover:dark:bg-red-100 dark:bg-red-100"
                                 truePost="درخواست شما ثبت شد"
                                 content="درصورت به وجود آمدن هرمشکلی در ارسال یا دریافت کتاب ابتدا با فروشنده صحبت کنید و اگر مشکل حل نشد به پشتیبانی ارجاغ دهید."
                                 title="ارجاع به پشتیبانی"

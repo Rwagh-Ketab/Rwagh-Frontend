@@ -40,6 +40,8 @@ function NotificationPage() {
           }
         })
         setData(state => ({ ...state, notificationData: data, error: false }))
+        console.log(data);
+
       } catch {
         setData(state => ({ ...state, error: true }))
       } finally {
@@ -120,20 +122,28 @@ function NotificationPage() {
               )}
             </CardHeader>
             <CardContent>
-              <Link
-                href={
-                  notif.link
-                }>
-                <p className="text-gray-800 dark:text-gray-200">{notif.message}</p>
-                <div className="flex justify-between mt-2 text-xs text-gray-400 dark:text-gray-500">
-                  <span>{new Date(notif.created_at).toLocaleString('fa-IR')}</span>
-                </div>
-              </Link>
+              {notif.link ?
+                <Link
+                  href={
+                    notif.link
+                  }>
+                  <p className="text-gray-800 dark:text-gray-200">{notif.message}</p>
+                  <div className="flex justify-between mt-2 text-xs text-gray-400 dark:text-gray-500">
+                    <span>{new Date(notif.created_at).toLocaleString('fa-IR')}</span>
+                  </div>
+                </Link> :
+                <div>
+                  <p className="text-gray-800 dark:text-gray-200">{notif.message}</p>
+                  <div className="flex justify-between mt-2 text-xs text-gray-400 dark:text-gray-500">
+                    <span>{new Date(notif.created_at).toLocaleString('fa-IR')}</span>
+                  </div>
+                </div>}
             </CardContent>
           </Card>
         ))
-      )}
-    </div>
+      )
+      }
+    </div >
   )
 }
 

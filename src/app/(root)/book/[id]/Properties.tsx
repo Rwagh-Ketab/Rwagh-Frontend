@@ -147,7 +147,7 @@ function Properties({
           )}
 
           {page_number && (
-            <Item title="تعداد صفحات" value={page_number} />
+            <Item title="تعداد صفحات" value={toPersianDigits(page_number.toString())} />
           )}
 
           {publisher && (

@@ -75,11 +75,11 @@ export default function PaymentResultPage() {
 
                 {invoice && (
                     <Link
-                        href={`/invoices/${invoice}`}
+                        href={invoice}
                         className="text-sm text-gray-500 dark:text-gray-400 mb-4 flex items-center gap-1"
                     >
                         <LogIn size={15} className="text-gray-500 dark:text-gray-400" />
-                        <h3>فاکتور شماره {toPersianDigits(invoice)}</h3>
+                        <h3>مشاهده فاکتور</h3>
                     </Link>
                 )}
 

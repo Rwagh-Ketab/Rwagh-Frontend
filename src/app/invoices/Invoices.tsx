@@ -3,7 +3,6 @@ import axios from 'axios'
 import Link from 'next/link'
 import { useContext, useEffect, useState } from 'react'
 import BASE_URL from '@/const/config'
-import EmptyComponent from '@/assets/Empty/Empty'
 import { Tbook } from '@/types/Book'
 import toPersianDigits from '@/toPersianDigit'
 import { invoice } from '@/components/types/Invoices'
@@ -59,12 +58,19 @@ const Infinite = () => {
     //     window.addEventListener('scroll', handleScroll)
     //     return () => window.removeEventListener('scroll', handleScroll)
     // }, [loading])
-
-    if (posts.length == 0) {
-        return (<div className='w-full flex justify-center items-center'>
-            <EmptyComponent />
-        </div>)
+    if (posts.length === 0) {
+        return (
+            <div className="w-full h-screen flex flex-col justify-center items-center bg-gray-50 dark:bg-gray-900">
+                <div className="p-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center">
+                    
+                    <p className="text-gray-700 dark:text-gray-200 text-lg md:text-xl font-medium">
+                        هنوز سفارشی ثبت نکردید
+                    </p>
+                </div>
+            </div>
+        )
     }
+
 
     return (
         <div className="p-6 max-w-4xl mx-auto min-h-screen bg-gray-50 dark:bg-black transition-colors duration-200">
@@ -116,8 +122,8 @@ const Infinite = () => {
                                     <div className="flex items-center gap-3 flex-wrap">
                                         <span
                                             className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${invoice.tag === "seller"
-                                                    ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
-                                                    : "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
+                                                ? "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200"
+                                                : "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"
                                                 }`}
                                         >
                                             {invoice.tag === "seller" ? "فروشنده" : "خریدار"}
@@ -138,8 +144,8 @@ const Infinite = () => {
                                             <h3> وضعیت :</h3>
                                             <span
                                                 className={`font-medium ${invoice.status_display === "پرداخت شده"
-                                                        ? "text-green-1"
-                                                        : "text-yellow-600 dark:text-yellow-400"
+                                                    ? "text-green-1"
+                                                    : "text-yellow-600 dark:text-yellow-400"
                                                     }`}
                                             >
                                                 {invoice.status_display}

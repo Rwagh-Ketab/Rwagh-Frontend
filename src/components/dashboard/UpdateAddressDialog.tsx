@@ -22,10 +22,12 @@ import { DialogTrigger } from "@radix-ui/react-dialog"
 const addressSchema = Yup.object().shape({
     address_line: Yup.string().max(250, "آدرس نمی‌تواند بیشتر از ۲۵۰ کاراکتر باشد.").required('آدرس الزامی است.'),
 })
-
 const postalSchema = Yup.object().shape({
-    postal_code: Yup.string().matches(/^\d{10}$/, "کد پستی باید دقیقا ۱۰ رقم باشد.").required('کدپستی الزامی است.'),
+    postal_code: Yup.string()
+        .matches(/^[0-9\u06F0-\u06F9]{10}$/, "کد پستی باید دقیقا ۱۰ رقم باشد (فارسی یا انگلیسی).")
+        .required('کدپستی الزامی است.'),
 })
+
 
 /** ----------------------------
  *  ویرایش آدرس
