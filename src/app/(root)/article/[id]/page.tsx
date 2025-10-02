@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw'; // 👈 اینو اضافه کن
 import type { Metadata } from 'next';
+import toPersianDigits from '@/toPersianDigit';
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
@@ -83,16 +84,25 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             >
                 <div className="mx-auto max-w-3xl p-6">
                     {/* Header */}
-                    <header className="mb-8">
-                        <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-                            {article.title}
-                        </h1>
-                        <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
-                            منتشر شده در{' '}
-                            {new Date(article.created_at).toLocaleDateString('fa-IR')}
-                        </p>
-                    </header>
+                    {/* عنوان مقاله */}
+                    <h1 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight text-gray-900 dark:text-gray-100 text-justify mb-4">
+                        {article.title}
+                    </h1>
 
+                    {/* هدر مقاله */}
+                    <header className="mb-10 py-4 border-gray-200 dark:border-gray-700 flex justify-between items-center gap-3 text-sm">
+                        <div className="flex items-center text-neutral-600 dark:text-neutral-400">
+                            {/* تاریخ انتشار */}
+                            <span className="ml-2">منتشر شده در</span>
+                            <time className="font-medium">
+                                {new Date(article.created_at).toLocaleDateString('fa-IR')}
+                            </time>
+                        </div>
+                        <div className=" px-3 py-1 rounded-full font-semibold text-xs">
+                            {/* زمان مطالعه */}
+                            مدت زمان خواندن: {toPersianDigits(article.minutes.toString())} دقیقه
+                        </div>
+                    </header>
                     {/* Cover */}
                     {article.cover && (
                         <div className="relative mb-8 overflow-hidden rounded-2xl shadow-lg dark:shadow-black/50 transition-shadow">
