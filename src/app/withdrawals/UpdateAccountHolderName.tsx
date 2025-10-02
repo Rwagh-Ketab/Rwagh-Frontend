@@ -19,7 +19,7 @@ import { DialogTrigger } from "@radix-ui/react-dialog"
 import { PenBox } from "lucide-react"
 
 const nameSchema = Yup.object().shape({
-    holder_name: Yup.string()
+    account_holder_name: Yup.string()
         .required("شماره شبا الزامی است")
 })
 
@@ -31,18 +31,20 @@ export default function UpdateAccountHolderName() {
 
     const formik = useFormik({
         initialValues: {
-            holder_name: user?.account_holder_name || "",
+            account_holder_name: user?.account_holder_name || "",
         },
         enableReinitialize: true,
         validationSchema: nameSchema,
         onSubmit: async (values) => {
             setLoading(true)
             setError(undefined)
+            console.log(values);
+
             try {
                 await axios.patch(`${BASE_URL}/account/me/`, values, {
                     headers: { Authorization: `Bearer ${access}` },
                 })
-                setUser((prev) => prev ? { ...prev, account_holder_name: values.holder_name } : null)
+                setUser((prev) => prev ? { ...prev, account_holder_name: values.account_holder_name } : null)
                 setOpen(false)
             } catch (error) {
                 const err = error as AxiosError<Record<string, string[]>>
@@ -65,13 +67,13 @@ export default function UpdateAccountHolderName() {
                 <form onSubmit={formik.handleSubmit} className="space-y-5">
                     <div className="space-y-2">
                         <Input
-                            id="holder_name"
-                            name="holder_name"
-                            value={formik.values.holder_name}
+                            id="account_holder_name"
+                            name="account_holder_name"
+                            value={formik.values.account_holder_name}
                             onChange={formik.handleChange}
                         />
-                        {formik.touched.holder_name && formik.errors.holder_name && (
-                            <p className="text-sm text-red-500">{formik.errors.holder_name}</p>
+                        {formik.touched.account_holder_name && formik.errors.account_holder_name && (
+                            <p className="text-sm text-red-500">{formik.errors.account_holder_name}</p>
                         )}
                     </div>
 
