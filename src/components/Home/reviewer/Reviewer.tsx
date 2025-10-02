@@ -1,4 +1,5 @@
 import { reviewer } from '@/types/Home'
+import { User } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
 
@@ -6,13 +7,20 @@ function Reviewer({ data }: { data: reviewer }) {
     return (
         <div className="flex flex-col h-[400px] relative items-center bg-transparent z-0 py-4">
             <div className='z-50'>
-                <Image
+                {data.reviewer.profile ? <Image
                     src={data.reviewer.profile}
                     width={1000}
                     height={1000}
                     alt={`${data.reviewer.first_name} ${data.reviewer.last_name}`}
                     className='w-[81.1px] h-[81.1px] rounded-full transition-colors duration-300'
-                />
+                /> :
+                    <div className='p-2'>
+                        <div className='p-3 bg-green-1 rounded-full'>
+                            <User className='rounded-full transition-colors duration-300 text-white' size={40} />
+
+                        </div>
+                    </div>
+                }
             </div>
             <div className='bg-[#9CA886] w-[109px] h-[109px] rounded-full absolute top-1 right-auto'></div>
 
