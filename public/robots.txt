@@ -6,4 +6,4 @@ Allow: /
 Host: https://rwagh.ir/
 
 # Sitemaps
-Sitemap: https://rwagh.ir/sitemap-0.xml
+Sitemap: https://rwagh.ir/sitemap.xml
