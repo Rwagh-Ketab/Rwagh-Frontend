@@ -159,7 +159,7 @@ function Properties({
           )}
 
           {publisher_year && (
-            <Item title="سال انتشار" value={publisher_year} />
+            <Item title="سال انتشار" value={toPersianDigits(publisher_year.toString())} />
           )}
 
           {real_price && (
