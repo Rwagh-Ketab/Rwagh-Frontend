@@ -1,7 +1,7 @@
+import type { MetadataRoute } from 'next'
+import axios from 'axios'
 import { Article } from '@/types/article'
 import BASE_URL from '@/const/config'
-import axios from 'axios'
-import type { MetadataRoute } from 'next'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const BASE_DOMAIN = 'https://rwagh.ir'
@@ -14,16 +14,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     data = []
   }
 
-  // 📌 تبدیل مقالات داینامیک به مسیرهای سایت‌مپ
+  // 📌 داینامیک: مقالات
   const blogPosts: MetadataRoute.Sitemap = data.map((post) => ({
     url: `${BASE_DOMAIN}/article/${post.id}`,
-    lastModified: post.created_at, // بهتره updated_at هم لحاظ بشه
+    lastModified: post.created_at,
     changeFrequency: 'weekly',
     priority: 0.8,
   }))
 
-  // 📌 مسیرهای استاتیک مهم سایت
+  // 📌 استاتیک: فقط صفحات عمومی (نه dashboard و ... )
   const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_DOMAIN}`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 1,
+    },
     {
       url: `${BASE_DOMAIN}/about`,
       lastModified: new Date(),
@@ -68,15 +74,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ]
 
-  // 📌 ترکیب همه
-  return [
-    {
-      url: BASE_DOMAIN,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    ...staticRoutes,
-    ...blogPosts,
-  ]
+  // 📌 فقط همین‌ها رو برگردون
+  return [...staticRoutes, ...blogPosts]
 }
