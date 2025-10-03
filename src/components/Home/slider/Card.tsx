@@ -63,7 +63,7 @@ const Card: React.FC<CardProps> = ({
           {/* متن */}
           <div className='mt-[150px] p-2 sm:mt-[220px] flex flex-col gap-1 z-50 pr-2 sm:pr-3'>
             <h2 className='text-[#2F2F2F] text-[10px] md:text-[15px] sm:text-[10px] font-medium dark:text-gray-100 '>
-              {title.slice(0, 24)} {title.length > 24 && '...'}
+              {title.slice(0, 22)} {title.length > 22 && '...'}
             </h2>
             {/* <h2 className='text-[#2F2F2F] text-[14px]  font-medium dark:text-gray-100 md:block hidden'>
               {title}

@@ -40,8 +40,6 @@ function NotificationPage() {
           }
         })
         setData(state => ({ ...state, notificationData: data, error: false }))
-        console.log(data);
-
       } catch {
         setData(state => ({ ...state, error: true }))
       } finally {

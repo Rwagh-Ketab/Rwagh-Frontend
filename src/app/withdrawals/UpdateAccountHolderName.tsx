@@ -38,8 +38,6 @@ export default function UpdateAccountHolderName() {
         onSubmit: async (values) => {
             setLoading(true)
             setError(undefined)
-            console.log(values);
-
             try {
                 await axios.patch(`${BASE_URL}/account/me/`, values, {
                     headers: { Authorization: `Bearer ${access}` },

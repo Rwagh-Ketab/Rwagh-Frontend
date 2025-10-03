@@ -60,7 +60,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
 
     const res = await fetch(`${BASE_URL}/rwagh/articles/${id}/`, { cache: 'no-cache' });
     const article = await res.json();
-    console.log(article);
 
     return (
         <>
