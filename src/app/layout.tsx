@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     'کتاب فروشی اینترنتی',
   ],
   icons: {
-    icon: 'https://rwagh.ir/icon.png',
+    icon: '/icon.png',
   },
   alternates: {
     canonical: 'https://rwagh.ir/',

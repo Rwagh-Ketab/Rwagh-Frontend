@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     images: [openGraphImage]
   },
   icons: {
-    icon: 'https://rwagh.ir/icon.png',
+    icon: '/icon.png',
   },
   twitter: {
     card: 'summary_large_image',
