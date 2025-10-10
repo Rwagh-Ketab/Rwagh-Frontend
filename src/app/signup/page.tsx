@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import FormSection from './FormSection'
 import type { Metadata } from 'next'
+import { openGraphImage } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'ثبت‌نام',
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
     url: 'https://rwagh.ir/signup',
     siteName: 'رواق',
     locale: 'fa_IR',
-    type: 'website'
+    type: 'website',
+    images:[openGraphImage]
   }
 }
 

@@ -1,6 +1,7 @@
 import React from 'react'
 import FormSection from './Login'
 import type { Metadata } from 'next'
+import { openGraphImage } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'ورود به حساب کاربری',
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
     url: 'https://rwagh.ir/login',
     siteName: 'رواق',
     locale: 'fa_IR',
-    type: 'website'
+    type: 'website',
+    images: [openGraphImage]
   }
 }
 

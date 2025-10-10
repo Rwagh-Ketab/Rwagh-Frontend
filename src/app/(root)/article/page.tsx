@@ -28,12 +28,7 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     type: "website",
     images: [
-      {
-        url: openGraphImage,
-        width: 1200,
-        height: 630,
-        alt: "مقالات رواق - تازه‌ترین مقالات فرهنگی و اجتماعی",
-      },
+      openGraphImage
     ],
   },
   robots: {

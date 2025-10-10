@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: 'https://rwagh.ir/dashboard/notifications',
     siteName: 'رواق',
     locale: 'fa_IR',
-    type: 'website'
+    type: 'website',
   }
 }
 
