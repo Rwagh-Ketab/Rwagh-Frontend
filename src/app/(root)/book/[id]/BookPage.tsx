@@ -32,7 +32,7 @@ export default function BookPage({ id }: { id: number }) {
         const relatedBookData = await axios.get(`${BASE_URL}/bookcase/books/${data.id}/related/`,
           { headers: { ...(access && { Authorization: `Bearer ${access}` }) } })
 
-        setData(data)        
+        setData(data)
         setRelatedBook(relatedBookData.data.results)
       } catch {
       } finally {
@@ -45,7 +45,16 @@ export default function BookPage({ id }: { id: number }) {
 
   if (loading) return <SkeletonLoader />
 
-  if (!data) return <div>کتاب پیدا نشد</div>
+  if (!data) return <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4">
+    <h3 className="text-2xl font-semibold text-gray-800 dark:text-gray-500">کتاب پیدا نشد 📚</h3>
+    <p className="text-gray-600">ممکنه کتاب حذف شده باشه یا آدرس اشتباه باشه.</p>
+    <Link
+      href="/"
+      className="mt-3 px-5 py-2 bg-green-1 rounded-2xl text-white dark:text-gray-200 transition-colors"
+    >
+      بازگشت به صفحه اصلی
+    </Link>
+  </div>
 
   return (
     <>
