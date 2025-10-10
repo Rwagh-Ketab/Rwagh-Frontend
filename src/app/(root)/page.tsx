@@ -26,6 +26,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [openGraphImage]
   },
+  icons: {
+    icon: 'https://rwagh.ir/icon.png',
+  },
   twitter: {
     card: 'summary_large_image',
     title: 'رواق | خریدوفروش کتاب',
