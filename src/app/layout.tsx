@@ -6,26 +6,32 @@ import Header from '@components/layout/Header/Header'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rwagh.ir'),
-  title: { default: 'رواق', template: '%s' },
-  description: 'رواق یک کتابخانه آنلاین',
-  keywords: ['کتاب خانه انلاین', 'کتاب دسته دوم'],
-  icons: { icon: '/icon.png' }, // حتما فایل در public باشد
-  openGraph: {
-    title: 'رواق - کتابخانه آنلاین',
-    description: 'یک کتابخانه آنلاین',
-    url: 'https://rwagh.ir',
-    siteName: 'رواق',
-    images: [{ url: 'https://rwagh.ir/icon.png', width: 1200, height: 630, alt: 'رواق - کتابخانه آنلاین' }],
-    locale: 'fa_IR',
-    type: 'website',
+  title: {
+    default: 'رواق',
+    template: '%s | رواق',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'رواق - کتابخانه آنلاین',
-    description: 'رواق یک کتابخانه آنلاین ...',
-    images: ['https://rwagh.ir/icon.png'],
+  description:
+    'رواق پلتفرمی برای خرید و فروش کتاب‌های دست دوم است؛ کتاب‌ خود را آگهی کنید یا میان هزاران آگهی کتاب، نسخه دلخواهتان را پیدا و خریداری کنید.',
+  keywords: [
+    'خرید کتاب',
+    'فروش کتاب',
+    'کتاب دست دوم',
+    'کتاب فروشی اینترنتی',
+  ],
+  icons: {
+    icon: 'https://rwagh.ir/icon.png',
   },
-  alternates: { canonical: 'https://rwagh.ir/' },
+  alternates: {
+    canonical: 'https://rwagh.ir/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

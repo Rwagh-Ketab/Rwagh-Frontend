@@ -9,9 +9,9 @@ function BookIntroduction({ data }: { data: Article[] }) {
     <div className="mb-10 md:mb-20 md:my-20" id="introduction">
       <Link href={'/article'} className='dark:text-gray-300 text-[#000000] text-[20px] md:text-[22px] font-bold text-center flex mx-auto w-full justify-center items-center gap-1'>
         <LogIn size={20} className="text-gray-500 dark:text-gray-400" />
-        <h1>
+        <h5>
           معرفی کتاب از زبان ما
-        </h1>
+        </h5>
       </Link>
 
       <div className="mt-6 md:mx-auto mx-2 flex flex-col md:flex-row gap-6">
@@ -33,9 +33,9 @@ function BookIntroduction({ data }: { data: Article[] }) {
 
           {/* متن روی گرادیان */}
           <div className="w-full absolute bottom-4 flex justify-between items-center px-4 md:px-7">
-            <h1 className="text-white text-[16px] sm:text-[18px] md:text-[22px] font-bold drop-shadow-lg line-clamp-2">
+            <h3 className="text-white text-[16px] sm:text-[18px] md:text-[22px] font-bold drop-shadow-lg line-clamp-2">
               {data[0].title}
-            </h1>
+            </h3>
             <div className="flex flex-col text-[10px] sm:text-xs text-gray-200 text-right">
               <h2>
                 {data[0].author.first_name} {data[0].author.last_name}

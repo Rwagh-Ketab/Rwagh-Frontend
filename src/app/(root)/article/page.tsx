@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
+import { openGraphImage } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: "مقالات",
@@ -28,19 +29,12 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://rwagh.ir/og-articles.jpg", // پیشنهاد: تصویر پیش‌فرض بساز
+        url: openGraphImage,
         width: 1200,
         height: 630,
         alt: "مقالات رواق - تازه‌ترین مقالات فرهنگی و اجتماعی",
       },
     ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "مقالات | رواق",
-    description:
-      "جدیدترین مقالات فرهنگی، ادبی و اجتماعی در پلتفرم رواق را مطالعه کنید.",
-    images: ["https://rwagh.ir/og-articles.jpg"],
   },
   robots: {
     index: true,
@@ -63,12 +57,11 @@ export default async function Articles() {
           className="group bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
           href={`/article/${post.id}`}
         >
-          <div className="relative h-48 overflow-hidden">
+          <div className="relative h-60 overflow-hidden">
             <Image
-              width={300}
-              height={192}
+              fill
               src={post.cover}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
               alt={`تصویر مقاله ${post.title}`}
               priority={false}
             />

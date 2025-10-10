@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw'; // 👈 اینو اضافه کن
 import type { Metadata } from 'next';
 import toPersianDigits from '@/toPersianDigit';
+import { openGraphImage } from '@/lib/utils';
 
 export async function generateMetadata(
     { params }: { params: Promise<{ id: string }> }
@@ -33,7 +34,7 @@ export async function generateMetadata(
                         alt: article.title,
                     },
                 ]
-                : [],
+                : [openGraphImage],
             locale: 'fa_IR',
             type: 'article',
         },
@@ -41,7 +42,7 @@ export async function generateMetadata(
             card: 'summary_large_image',
             title: article.title,
             description: article.excerpt || article.content.slice(0, 160),
-            images: article.cover ? [article.cover] : [],
+            images: article.cover ? [article.cover] : [openGraphImage],
         },
         robots: {
             index: true,

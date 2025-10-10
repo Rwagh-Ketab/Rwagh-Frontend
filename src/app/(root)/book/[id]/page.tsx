@@ -15,7 +15,6 @@ export async function generateMetadata(
     const data = await res.json();
 
     const shortDescription =
-      data.description?.substring(0, 160) ||
       `کتاب ${data.title} نوشته ${data.author} با قیمت ${Number(
         data.sale_price
       ).toLocaleString("fa-IR")} تومان`;
@@ -44,12 +43,6 @@ export async function generateMetadata(
           ]
           : [],
         siteName: "رواق",
-      },
-      twitter: {
-        card: data.front_image_details?.image ? "summary_large_image" : "summary",
-        title: data.title,
-        description: shortDescription,
-        images: data.front_image_details?.image ? [data.front_image_details.image] : [],
       },
       keywords: `کتاب, ${data.title}, ${data.author}, ${data.category_title}, کتاب دست دوم`,
     };
@@ -80,5 +73,5 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     />
     <BookPage id={Number(id)} />
   </>
-  ;
+    ;
 }

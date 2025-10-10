@@ -28,7 +28,7 @@ const Card: React.FC<CardProps> = ({
         <Image
           width={100}
           height={100}
-          className='h-full object-cover transition-transform duration-300 hover:scale-105'
+          className='object-cover transition-transform duration-300 hover:scale-105'
           src={front_image}
           alt={title}
         />

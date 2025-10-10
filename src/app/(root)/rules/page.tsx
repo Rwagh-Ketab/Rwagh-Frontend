@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import RulesPage from "./Rules"
+import { openGraphImage } from "@/lib/utils"
 
 export const metadata: Metadata = {
   title: "قوانین و مقررات",
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     siteName: "رواق",
     locale: "fa_IR",
     type: "article",
+    images: [openGraphImage]
   },
   alternates: {
     canonical: "https://rwagh.ir/rules",

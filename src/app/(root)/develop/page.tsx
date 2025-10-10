@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from 'next'
 import { Hammer } from "lucide-react";
 import Link from "next/link";
+import { openGraphImage } from "@/lib/utils";
 
 export const metadata: Metadata = {
     title: 'در حال توسعه',
@@ -21,7 +22,8 @@ export const metadata: Metadata = {
         url: 'https://rwagh.ir/develop',
         siteName: 'رواق',
         locale: 'fa_IR',
-        type: 'website'
+        type: 'website',
+        images: [openGraphImage]
     }
 }
 

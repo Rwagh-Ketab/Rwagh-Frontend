@@ -20,9 +20,9 @@ export default function Footer() {
         >
           <ArrowUpFromDotIcon className="text-[#FFFFFF] dark:text-black" />
         </Button>
-        <h1 className="text-[13px] md:text-[14px] text-[#FFFFFF] leading-relaxed">
+        <h5 className="text-[13px] md:text-[14px] text-[#FFFFFF] leading-relaxed">
           تمامی حقوق مادی و معنوی برای رواق محفوظ است
-        </h1>
+        </h5>
       </div>
 
       {/* بخش اصلی فوتر */}

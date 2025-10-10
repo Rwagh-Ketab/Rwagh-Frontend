@@ -1,3 +1,4 @@
+import { openGraphImage } from "@/lib/utils"
 import { Mail, Send } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -22,8 +23,13 @@ export const metadata: Metadata = {
     siteName: "رواق",
     locale: "fa_IR",
     type: "website",
+    images: [openGraphImage]
   },
   alternates: { canonical: 'https://rwagh.ir/contact' },
+  robots: {
+    index: true,
+    follow: true
+  }
 }
 
 export default function ContactPage() {

@@ -13,7 +13,7 @@ function NewestBooks({ data }: { data: Tbook[] }) {
             <div className='flex items-center'>
                 <div className='absolute top-10 flex justify-center items-center gap-1'>
                     <h3 className='rounded-full w-[11px] h-[11px] bg-[#BE3B48]'></h3>
-                    <h2 className='my-1 dark:text-gray-400 text-[#000000] text-[16px] font-bold'>محصولات جدید</h2>
+                    <h4 className='my-1 dark:text-gray-400 text-[#000000] text-[16px] font-bold'>محصولات جدید</h4>
                 </div>
             </div>
             <div className='w-full flex items-center justify-center py-10'>

@@ -11,7 +11,7 @@ function Booster({ data }: { data: Tbook }) {
                 <div className='w-[50%]'></div>
                 <div className='w-[50%] flex flex-col gap-2 m-5 justify-start items-start '>
                     <div>
-                        <h2 className='md:text-[16px] text-[12px] text-[#FFFFFF] mt-2'>{data.title}</h2>
+                        <h3 className='md:text-[16px] text-[12px] text-[#FFFFFF] mt-2'>{data.title}</h3>
                     </div>
                     <div>
                         <h3 className='md:text-[14px] text-[10px] text-[#EDE7D1]'>

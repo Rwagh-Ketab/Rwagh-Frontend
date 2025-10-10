@@ -7,25 +7,30 @@ import { HomeT } from '@/types/Home';
 import NewestBooks from '@/components/Home/NewestBooks';
 import Reviewers from '@/components/Home/reviewer/Reviewers';
 import type { Metadata } from 'next'
+import { openGraphImage } from '@/lib/utils';
 
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'بازارچه کتاب دسته دوم',
-  description: 'رواق؛ خرید و فروش کتاب‌های نو و دست‌دوم، مقالات و نقد کتاب. ارسال سریع و جستجوی پیشرفته.',
-  alternates: { canonical: 'https://rwagh.ir/' },
+  title: 'صفحه اصلی',
+  description: 'رواق پلتفرمی برای خرید و فروش کتاب‌های دست دوم است؛ کتاب‌ خود را آگهی کنید یا میان هزاران آگهی کتاب، نسخه دلخواهتان را پیدا و خریداری کنید.',
+  keywords: ['کتاب', 'مقاله', 'خرید کتاب', 'مدیریت کتاب', 'خریدوفروش'],
+  robots: { index: true, follow: true },
+  alternates: { canonical: 'https://rwagh.ir' },
   openGraph: {
-    title: 'رواق',
-    description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
-    url: 'https://rwagh.ir/',
+    title: 'رواق | خریدوفروش کتاب',
+    description: 'رواق پلتفرمی برای خرید و فروش کتاب‌های دست دوم است؛ کتاب‌ خود را آگهی کنید یا میان هزاران آگهی کتاب، نسخه دلخواهتان را پیدا و خریداری کنید.',
+    url: 'https://rwagh.ir',
     siteName: 'رواق',
     locale: 'fa_IR',
     type: 'website',
+    images: [openGraphImage]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'رواق',
-    description: 'خرید و فروش کتاب، مقالات و نقد کتاب در رواق.',
+    title: 'رواق | خریدوفروش کتاب',
+    description: 'رواق پلتفرمی برای خرید و فروش کتاب‌های دست دوم است؛ کتاب‌ خود را آگهی کنید یا میان هزاران آگهی کتاب، نسخه دلخواهتان را پیدا و خریداری کنید.',
+    images: [openGraphImage]
   },
 }
 
@@ -36,7 +41,6 @@ export default async function Home() {
   return (
     <>
       <div className="overflow-hidden mx-auto">
-        <h1 className='sr-only'>رواق | کتابخانه آنلاین رواق</h1>
         <div className='my-3 max-w-[1600px] mx-auto'>
           {home?.boost_books && (
             <ImageBottomHeader data={home.boost_books} />
@@ -60,7 +64,7 @@ export default async function Home() {
         {home?.reviews.length ?
           <div className='mx-auto relative mb-15 px-0 md:px-40'>
             <div className='w-full mb-2'>
-              <h1 className='text-[22px] text-black text-center '>نظرات شما</h1>
+              <h5 className='text-[22px] text-black text-center '>نظرات شما</h5>
             </div>
             {home?.reviews && (
               <Reviewers data={home.reviews} />
@@ -83,10 +87,7 @@ export default async function Home() {
             '@type': 'Organization',
             name: 'رواق',
             url: 'https://rwagh.ir/',
-            logo: 'https://rwagh.ir/icon.png',
-            sameAs: [
-              'https://t.me/rwagh',
-            ],
+            logo: 'https://rwagh.ir/icon.png'
           }),
         }}
       />

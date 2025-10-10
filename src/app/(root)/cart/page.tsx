@@ -2,6 +2,7 @@
 import React from 'react'
 import Cart from './CartPage'
 import { Metadata } from 'next'
+import { openGraphImage } from '@/lib/utils'
 
 export const metadata: Metadata = {
     title: 'سبد خرید',
@@ -16,11 +17,7 @@ export const metadata: Metadata = {
         siteName: 'رواق',
         locale: 'fa_IR',
         type: 'website',
-    },
-    twitter: {
-        card: 'summary',
-        title: 'سبد خرید',
-        description: 'مشاهده سبد خرید شما در رواق.',
+        images: [openGraphImage]
     },
 }
 

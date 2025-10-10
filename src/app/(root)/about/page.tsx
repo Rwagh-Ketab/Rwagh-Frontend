@@ -1,3 +1,4 @@
+import { openGraphImage } from '@/lib/utils'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -12,25 +13,19 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'درباره رواق | رواق',
     description:
-      'رواق بستری است برای سفر دوباره کتاب‌ها؛ پلتفرمی برای خرید و فروش کتاب و ترویج فرهنگ مطالعه.',
+      'آشنایی با رواق؛ پلتفرم خرید و فروش کتاب، ترویج مطالعه و فرهنگ کتاب‌خوانی. رواق مکانی برای سفر دوباره کتاب‌هاست.',
     url: 'https://rwagh.ir/about',
     siteName: 'رواق',
     locale: 'fa_IR',
     type: 'website',
     images: [
       {
-        url: 'https://rwagh.ir/og-about.jpg', // ← می‌تونی تصویر اختصاصی برای درباره ما بذاری
+        url: openGraphImage,
         width: 1200,
         height: 630,
         alt: 'درباره رواق - پلتفرم خرید و فروش کتاب',
       },
     ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'درباره رواق | رواق',
-    description:
-      'آشنایی با رواق؛ پلتفرمی برای خرید و فروش کتاب، ترویج مطالعه و فرهنگ کتابخوانی.',
   },
   robots: {
     index: true,

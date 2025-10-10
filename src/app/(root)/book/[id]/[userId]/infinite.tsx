@@ -88,9 +88,9 @@ const Infinite = ({ id_person }: { id_person: number }) => {
                     <div className='flex-shrink-0'>
                         <Image
                             width={100}
-                            height={10}
+                            height={160}
                             src={post.front_image_details.image}
-                            className='rounded w-[100px] h-[160px]'
+                            className='rounded'
                             alt={post.title} // Use the title as an alt text for better accessibility
                         />
                     </div>

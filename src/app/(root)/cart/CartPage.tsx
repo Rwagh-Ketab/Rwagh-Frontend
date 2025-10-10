@@ -233,7 +233,7 @@ function Cart() {
                                 {order.is_invoiced ? (
                                     <h3 className={`${loading_button && 'opacity-40'} dark:text-gray-400 text-gray-700 w-full flex gap-2 px-3 py-1 rounded-full font-medium`}>
                                         پیش فاکتور اضافه شد!
-                                        {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
+                                        {loading_button && <Image alt="صبرکنید..." width={3} height={3} src={loading_img} />}
                                     </h3>
                                 ) : (
                                     <button
@@ -244,7 +244,7 @@ function Cart() {
                                         className={`${loading_button && 'opacity-40'}  dark:text-gray-400 text-gray-700 w-full  flex gap-2 px-3 py-1 rounded-full font-medium`}
                                     >
                                         افزودن به پیش فاکتور
-                                        {loading_button && <Image alt="صبرکنید..." className="w-3" src={loading_img} />}
+                                        {loading_button && <Image alt="صبرکنید..." width={3} height={3} src={loading_img} />}
                                     </button>
                                 )}
                                 <span className="ml-2 p-1 border-2 border-gray-200 dark:border-gray-500 rounded-full">

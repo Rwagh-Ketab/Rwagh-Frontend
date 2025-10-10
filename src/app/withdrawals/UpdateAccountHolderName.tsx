@@ -83,7 +83,7 @@ export default function UpdateAccountHolderName() {
                         <Button type="submit" disabled={loading} className="bg-green-1 hover:bg-green-1 text-white w-full">
                             {loading ? (
                                 <span className="flex items-center gap-2">
-                                    <Image src={loading_svg} alt="Loading" className="w-4 h-4 animate-spin" />
+                                    <Image src={loading_svg} alt="Loading" width={4} height={4} className="animate-spin" />
                                     ذخیره...
                                 </span>
                             ) : "ذخیره"}

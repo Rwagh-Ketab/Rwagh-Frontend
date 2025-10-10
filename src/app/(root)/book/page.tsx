@@ -2,6 +2,7 @@ import axios from 'axios'
 import Card from './Card'
 import BASE_URL from '@/const/config'
 import type { Metadata } from 'next'
+import { openGraphImage } from '@/lib/utils'
 
 export type Root = Item[]
 
@@ -29,11 +30,11 @@ export const metadata: Metadata = {
     siteName: 'رواق',
     locale: 'fa_IR',
     type: 'website',
+    images: [openGraphImage]
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'کتاب‌ها | رواق',
-    description: 'کتاب‌های رواق را مرور کنید و بهترین انتخاب را انجام دهید.',
+  robots: {
+    index: true,
+    follow: true,
   },
 }
 

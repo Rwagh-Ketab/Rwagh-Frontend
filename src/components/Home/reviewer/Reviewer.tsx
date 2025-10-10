@@ -26,9 +26,9 @@ function Reviewer({ data }: { data: reviewer }) {
 
             <div className='z-30 flex-1 w-full min-h-[243px] flex flex-col justify-center gap-4 relative asbolute top-[-40px] bg-white dark:bg-gray-800 rounded-4xl transition-colors duration-300'>
                 <div className='flex flex-col gap-2 justify-center items-center mb-2'>
-                    <h2 className='text-[#556B2F] dark:text-green-400 text-[16.78px] transition-colors duration-300 mt-5 md:mt-0'>
+                    <h4 className='text-[#556B2F] dark:text-green-400 text-[16.78px] transition-colors duration-300 mt-5 md:mt-0'>
                         {data.reviewer.first_name} {data.reviewer.last_name}
-                    </h2>
+                    </h4>
                 </div>
                 <p className='text-[13.99px] text-[#4E4E4E] dark:text-gray-300 text-center px-10 transition-colors duration-300'>
                     {data.review}

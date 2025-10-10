@@ -10,3 +10,5 @@ export function buildCanonical(pathname: string): string {
   if (!pathname) return base
   return `${base}${pathname.startsWith('/') ? pathname : `/${pathname}`}`
 }
+
+export const openGraphImage = 'https://rwagh.ir/openGraph.webp'

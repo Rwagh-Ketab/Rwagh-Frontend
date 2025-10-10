@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import React from 'react'
 import Infinite from './SearchPage'
+import { openGraphImage } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'جستجوی کتاب',
@@ -19,11 +20,7 @@ export const metadata: Metadata = {
     siteName: 'رواق',
     locale: 'fa_IR',
     type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'جستجوی کتاب | رواق',
-    description: 'کتاب‌های مختلف را بر اساس قیمت، شهر و دسته‌بندی جستجو کنید و بهترین انتخاب را انجام دهید.',
+    images: [openGraphImage]
   },
   robots: { index: false, follow: false },
 }
