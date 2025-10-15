@@ -37,32 +37,48 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
         { key: "ارجاع به پشتیبانی", icon: <HelpCircle className="w-5 h-5" /> },
     ];
 
+    // اضافه کردن helper function برای تشخیص محیط
+    const getClientType = (): number => {
+        // اگر در WebView اندروید هستیم، از interface استفاده کن
+        if (typeof window !== 'undefined' && 
+            (window as any).RwaghApp && 
+            typeof (window as any).RwaghApp.getClientType === 'function') {
+            return (window as any).RwaghApp.getClientType();
+        }
+        // در غیر این صورت (وب مستقیم)، WEB برمی‌گردان
+        return 1;
+    };
+
     const pay = async () => {
-        setLoadingButton(true)
+        setLoadingButton(true);
         try {
-            // await axios.post(
-            //     `${BASE_URL}/payment/test-pay/`,
-            //     { invoice_id: data?.id },
-            //     { headers: { ...(access && { Authorization: `Bearer ${access}` }) } }
-            // )
-            // toast.success('پرداخت با موفقیت انجام شد')
-            // window.location.reload()
+            // تشخیص نوع کلاینت
+            const clientType = getClientType();
+            
+            const headers = {
+                Authorization: `Bearer ${access}`,
+                'X-Rwagh-Client': clientType // هدر مهم برای بک‌اند
+            };
 
             await axios.post(`${BASE_URL}/payment/create/`, {
                 invoice_id: data?.id
-            }, { headers: { Authorization: `Bearer ${access}` } }).then(({ data }) => {
-                router.push(data.payment_url)
-            })
+            }, { 
+                headers 
+            }).then(({ data }) => {
+                router.push(data.payment_url);
+            });
         } catch (err) {
-            const axiosErr = err as AxiosError
+            const axiosErr = err as AxiosError;
             if (axiosErr.response?.status === 400) {
-                toast.error('شما آدرس یا کدپستی ثبت نکردید.')
-                router.push('/dashboard')
+                toast.error('شما آدرس یا کدپستی ثبت نکردید.');
+                router.push('/dashboard');
             } else {
-                console.error(err)
+                console.error(err);
             }
+        } finally {
+            setLoadingButton(false); // حتماً loading را reset کنید
         }
-    }
+    };
 
     const handleClick = async () => {
         switch (data?.status) {
