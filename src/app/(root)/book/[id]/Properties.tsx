@@ -5,8 +5,8 @@ import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
 import toPersianDigits from '@/toPersionDigit'
 import { User } from 'lucide-react'
-import EitaaIcon from '@/lib/EitaaIcon'
-import TelegramIcon from '@/lib/TelegramIcon'
+import TelegramLink from '@/lib/TelegramLink'
+import EitaaLink from '@/lib/EitaaLink'
 
 function Properties({
   condition,
@@ -118,17 +118,8 @@ function Properties({
           }
 
           <div className='flex justify-center items-center'>
-            {eitaa_id &&
-              <Link href={`https://eitaa.com/${eitaa_id}`} target='_blank'>
-                <EitaaIcon size={30} />
-              </Link>
-            }
-
-            {telegram_id &&
-              <Link href={`https://t.me/${telegram_id}`} target='_blank'>
-                <TelegramIcon size={30} />
-              </Link>
-            }
+            <EitaaLink eitaa_id={eitaa_id} />
+            <TelegramLink telegram_id={telegram_id} />
           </div>
         </div>
       ) : (
