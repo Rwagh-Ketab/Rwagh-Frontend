@@ -37,16 +37,14 @@ export default function BuyerInvoice({ data }: { data: invoice | null }) {
         { key: "ارجاع به پشتیبانی", icon: <HelpCircle className="w-5 h-5" /> },
     ];
 
-    // اضافه کردن helper function برای تشخیص محیط
     const getClientType = (): number => {
-        // اگر در WebView اندروید هستیم، از interface استفاده کن
-        if (typeof window !== 'undefined' && 
-            (window as any).RwaghApp && 
-            typeof (window as any).RwaghApp.getClientType === 'function') {
-            return (window as any).RwaghApp.getClientType();
-        }
-        // در غیر این صورت (وب مستقیم)، WEB برمی‌گردان
-        return 1;
+    if (typeof window !== 'undefined' && 
+        window.RwaghApp && 
+        typeof window.RwaghApp.getClientType === 'function') {
+        return window.RwaghApp.getClientType();
+    }
+    // در وب مستقیم، WEB برمی‌گردان (مقدار عددی یا string بر اساس enum بک‌اند)
+    return 1
     };
 
     const pay = async () => {
