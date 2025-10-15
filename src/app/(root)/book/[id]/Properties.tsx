@@ -5,8 +5,9 @@ import { AppContext } from '@/context/AppContext'
 import toast from 'react-hot-toast'
 import toPersianDigits from '@/toPersionDigit'
 import { User } from 'lucide-react'
-import TelegramLink from '@/lib/TelegramLink'
-import EitaaLink from '@/lib/EitaaLink'
+import AppLink from '@/lib/AppLink'
+import TelegramIcon from '@/lib/TelegramIcon'
+import EitaaIcon from '@/lib/EitaaIcon'
 
 function Properties({
   condition,
@@ -118,9 +119,27 @@ function Properties({
           }
 
           <div className='flex justify-center items-center'>
-            <EitaaLink eitaa_id={eitaa_id} />
-            <TelegramLink telegram_id={telegram_id} />
+            {telegram_id && (
+              <AppLink
+                appId={telegram_id}
+                appLink={`tg://resolve?domain=${telegram_id}`}
+                appName='تلگرام'
+                content={`شما در حال ارتباط با فردی با شناسه‌ی ${telegram_id} در تلگرام هستید.`}
+                icon={<TelegramIcon size={20} />}
+              />
+            )}
+
+            {eitaa_id && (
+              <AppLink
+                appId={eitaa_id}
+                appLink={`https://eitaa.com/${eitaa_id}`}
+                appName='ایتا'
+                content={`شما در حال ارتباط با فردی با شناسه‌ی ${eitaa_id} در ایتا هستید.`}
+                icon={<EitaaIcon size={20} />}
+              />
+            )}
           </div>
+
         </div>
       ) : (
         // Book Info
