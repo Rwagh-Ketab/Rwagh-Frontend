@@ -90,6 +90,8 @@ export default function PaymentResultPage() {
                         محصولات جدید و تخفیف‌های ویژه در راه‌اند، حتماً دوباره سر بزنید!
                     </p>
                 )}
+
+                <Link href={'/'} className='bg-green-1 w-full text-white mt-3 py-2 rounded-2xl text-center'>بازگشت به صفحه اصلی</Link>
             </div>
         </div>
     )
