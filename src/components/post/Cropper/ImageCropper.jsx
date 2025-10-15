@@ -21,7 +21,7 @@ const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
   const [loading, setLoading] = useState(false)
   const { access } = useContext(AppContext)
 
-  function base64ToFile(base64, filename) {
+  function base64ToFile (base64, filename) {
     const arr = base64.split(',')
     const mime = arr[0].match(/:(.*?);/)?.[1] || ''
     const bstr = atob(arr[1])
@@ -98,8 +98,9 @@ const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
               height={1000}
               src={croppedImage ? croppedImage : imgURL}
               alt='تصویر برش‌خورده'
-              className={`${loading ? 'opacity-40' : ''
-                } w-full h-full object-contain`}
+              className={`${
+                loading ? 'opacity-40' : ''
+              } w-full h-full object-contain`}
             />
             {loading && (
               <svg
@@ -190,7 +191,7 @@ const ImageCropper = ({ formik, tag, formikValue, imgURL }) => {
 
 export default ImageCropper
 
-function readFile(file) {
+function readFile (file) {
   return new Promise(resolve => {
     const reader = new FileReader()
     reader.addEventListener('load', () => resolve(reader.result))

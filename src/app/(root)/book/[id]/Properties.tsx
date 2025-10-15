@@ -124,7 +124,6 @@ function Properties({
                 appId={telegram_id}
                 appLink={`tg://resolve?domain=${telegram_id}`}
                 appName='تلگرام'
-                content={`شما در حال ارتباط با فردی با شناسه‌ی ${telegram_id} در تلگرام هستید.`}
                 icon={<TelegramIcon size={20} />}
               />
             )}
@@ -134,7 +133,6 @@ function Properties({
                 appId={eitaa_id}
                 appLink={`https://eitaa.com/${eitaa_id}`}
                 appName='ایتا'
-                content={`شما در حال ارتباط با فردی با شناسه‌ی ${eitaa_id} در ایتا هستید.`}
                 icon={<EitaaIcon size={20} />}
               />
             )}

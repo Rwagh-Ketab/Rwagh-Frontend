@@ -62,7 +62,7 @@ export default function ContactPage() {
 
         {/* تلگرام */}
         <a
-          href="https://t.me/Rwagh_support"
+          href="tg://resolve?domain=Rwagh_Ketab"
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center gap-4 bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-lg transition p-5"

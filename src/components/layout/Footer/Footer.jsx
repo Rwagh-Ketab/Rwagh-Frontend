@@ -105,10 +105,9 @@ export default function Footer () {
             </h3>
             <div className='flex gap-4'>
               <AppLink
-                appId={'x'}
+                appId={'Rwagh_Ketab'}
                 appLink={`tg://resolve?domain=Rwagh_Ketab`}
                 appName='تلگرام'
-                content={`شما در حال ارتباط با فردی با شناسه‌ی Rwagh_Ketab در تلگرام هستید.`}
                 icon={<FaTelegram size={20} />}
               />
 
@@ -116,7 +115,6 @@ export default function Footer () {
                 appId={'rwagh_ketab'}
                 appLink={`instagram://user?username=rwagh_ketab`}
                 appName='اینستاگرام'
-                content={`شما در حال ارتباط با فردی با شناسه‌ی rwagh_ketab در اینستاگرام هستید.`}
                 icon={<FaInstagram size={20} />}
               />
               <Button
