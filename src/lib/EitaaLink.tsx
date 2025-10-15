@@ -2,28 +2,38 @@ import React from 'react';
 import EitaaIcon from './EitaaIcon';
 
 interface EitaaLinkProps {
-    eitaa_id: string;
+  eitaa_id: string;
 }
 
 export default function EitaaLink({ eitaa_id }: EitaaLinkProps) {
-    const handleOpenEitaa = () => {
-        const eitaaAppUrl = `eitaa://resolve?domain=${eitaa_id}`;
-        const eitaaWebUrl = `https://eitaa.com/${eitaa_id}`;
+  const handleOpenEitaa = () => {
+    const eitaaAppUrl = `eitaa://resolve?domain=${eitaa_id}`;
+    const eitaaWebUrl = `https://eitaa.com/${eitaa_id}`;
 
-        // سعی می‌کنیم اپ ایتا را باز کنیم
-        window.location.href = eitaaAppUrl;
+    const now = Date.now();
 
-        // اگر اپ نصب نبود، بعد از 1 ثانیه نسخه وب باز می‌شود
-        setTimeout(() => {
-            window.open(eitaaWebUrl, '_blank');
-        }, 1000);
-    };
+    // تلاش برای باز کردن اپ
+    window.location.href = eitaaAppUrl;
 
-    if (!eitaa_id) return null;
+    // بعد از 1 ثانیه بررسی می‌کنیم آیا اپ باز شده یا نه
+    setTimeout(() => {
+      const elapsed = Date.now() - now;
 
-    return (
-        <button className='hover:cursor-pointer p-3' onClick={handleOpenEitaa}>
-            <EitaaIcon size={30} />
-        </button>
-    );
+      // اگر مرورگر هنوز در همین تبه و زمان کمی گذشته، یعنی اپ باز نشده
+      if (elapsed < 1500) {
+        window.open(eitaaWebUrl, '_blank');
+      }
+    }, 1000);
+  };
+
+  if (!eitaa_id) return null;
+
+  return (
+    <button
+      className='hover:cursor-pointer p-3'
+      onClick={handleOpenEitaa}
+    >
+      <EitaaIcon size={30} />
+    </button>
+  );
 }
