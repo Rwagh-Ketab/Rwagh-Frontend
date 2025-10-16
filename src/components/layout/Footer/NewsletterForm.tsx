@@ -3,10 +3,10 @@
 import { useFormik } from "formik"
 import * as Yup from "yup"
 import { Send } from "lucide-react"
-import toast from "react-hot-toast"
 import axios from "axios"
 import BASE_URL from "@/const/config"
 import { useState } from "react"
+import { toast } from "sonner"
 
 export default function NewsletterForm() {
     const [loading, setLoading] = useState(false)

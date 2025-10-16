@@ -2,7 +2,6 @@
 
 import React, { useContext, useState } from 'react'
 import axios, { AxiosError } from 'axios'
-import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import { invoice } from '../types/Invoices'
 import { AppContext } from '@/context/AppContext'
@@ -11,6 +10,7 @@ import DialogBuyer from './DialogBuyer'
 import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import HistoryOfBuy from './HistoryOfBuy'
+import toast from 'react-hot-toast'
 
 export default function BuyerInvoice({ data }: { data: invoice | null }) {
     const { access } = useContext(AppContext)

@@ -2,12 +2,12 @@
 import React, { useContext, useState } from 'react'
 import Link from 'next/link'
 import { AppContext } from '@/context/AppContext'
-import toast from 'react-hot-toast'
 import toPersianDigits from '@/toPersionDigit'
 import { User } from 'lucide-react'
 import AppLink from '@/lib/AppLink'
 import TelegramIcon from '@/lib/TelegramIcon'
 import EitaaIcon from '@/lib/EitaaIcon'
+import { toast } from 'sonner'
 
 function Properties({
   condition,

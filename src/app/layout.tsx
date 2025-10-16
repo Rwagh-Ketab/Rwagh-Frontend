@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Providers } from './Provider'
 import MainLayout from '../context/MainLayout'
 import Header from '@components/layout/Header/Header'
+import { Toaster } from 'sonner'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rwagh.ir'),
@@ -42,6 +43,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="mx-auto bg-[#FAF9F6] dark:bg-black">
         <Providers>
           <MainLayout>
+            <Toaster
+              position="top-right"
+              dir="rtl"
+              richColors
+              toastOptions={{
+                className: 'text-right',
+              }}
+            />
             <Header />
             <div className='md:border-x-2 mx-auto'>
               {children}

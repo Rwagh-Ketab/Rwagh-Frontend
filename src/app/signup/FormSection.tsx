@@ -14,7 +14,7 @@ import { Button } from '@/components/ui/button'
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
 import toPersianDigits from '@/toPersionDigit'
 import toEnglishDigits from '@/toEnglishDigit'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 interface FormValues {
   first_name: string

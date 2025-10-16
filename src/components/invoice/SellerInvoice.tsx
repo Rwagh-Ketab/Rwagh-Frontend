@@ -2,7 +2,6 @@
 
 import { useContext } from 'react'
 import axios from 'axios'
-import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
@@ -13,6 +12,7 @@ import toPersianDigits from '@/toPersionDigit'
 import DialogBuyer from './DialogBuyer'
 import { CheckCircle, Clock, HelpCircle, Loader2, Package, Truck, XCircle } from 'lucide-react'
 import HistoryOfBuy from './HistoryOfBuy'
+import { toast } from 'sonner'
 
 export default function SellerInvoice({ data }: { data: invoice }) {
     const { access } = useContext(AppContext)

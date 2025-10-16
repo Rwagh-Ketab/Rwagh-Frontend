@@ -5,7 +5,6 @@ import React, { useState, useEffect, useContext } from "react";
 import { AppContext } from "../../../context/AppContext";
 import Buttons_Main from "./Buttons";
 import axios from "axios";
-import { Toaster } from "react-hot-toast";
 import BASE_URL from "../../../const/config";
 import { Button } from "@/components/ui/button";
 import {
@@ -425,7 +424,6 @@ export default function Header() {
 
       {/* <div className="w-full h-10 bg-red-300 bg-cream dark:bg-black"></div> */}
 
-      <Toaster position="top-left" />
       <Buttons_Main />
     </div>
   );

@@ -5,7 +5,7 @@ import { AppContext } from '@/context/AppContext'
 import axios from 'axios'
 import { RefreshCcw } from 'lucide-react'
 import React, { useContext, useState } from 'react'
-import toast from 'react-hot-toast'
+import { toast } from 'sonner'
 
 function Refresh() {
     const { access, setUser } = useContext(AppContext)

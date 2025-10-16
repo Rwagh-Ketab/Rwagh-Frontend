@@ -19,10 +19,10 @@ import {
     DialogFooter
 } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
-import toast from "react-hot-toast"
 import { useRouter } from "next/navigation"
 import Head from "next/head"
 import { Tbook } from "@/types/Book"
+import toast from "react-hot-toast"
 
 export interface CartItem {
     id: number;

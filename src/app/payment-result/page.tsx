@@ -5,7 +5,7 @@ import { Check, Copy, LogIn } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
-import { toast } from 'react-hot-toast'
+import { toast } from 'sonner'
 
 export default function PaymentResultPage() {
     const searchParams = useSearchParams()

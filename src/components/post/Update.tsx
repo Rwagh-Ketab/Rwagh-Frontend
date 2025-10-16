@@ -7,7 +7,6 @@ import loadingSvg from '../../assets/loading.svg'
 import Image from 'next/image'
 import axios, { AxiosError } from 'axios'
 import { motion } from 'framer-motion'
-import toast from 'react-hot-toast'
 import BASE_URL from '@/const/config'
 import ImageCropper from '../../components/post/Cropper/ImageCropper'
 import { TbookPost } from '@/types/Post'
@@ -25,6 +24,7 @@ import { province } from '@/app/(root)/post/province'
 import { category } from '@/app/(root)/post/category'
 import { condition } from '@/app/(root)/post/condition'
 import { Tbook } from '@/types/Book'
+import { toast } from 'sonner'
 
 const Update = ({ open, setOpen, data }: { data: Tbook, open: boolean, setOpen: Dispatch<SetStateAction<boolean>> }) => {
   const { access } = useContext(AppContext)
