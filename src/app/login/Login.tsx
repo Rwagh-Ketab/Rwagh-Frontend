@@ -154,7 +154,7 @@ function FormSection() {
           </a>
         </div>
         <div className='flex gap-1 text-[15px] text-gray-500'>
-          <h4>برامی مشاهده</h4>
+          <h4>برای مشاهده</h4>
           <Link href='/rules' className='text-green-1 underline'>قوانین استفاده</Link>
           <h4>از رواق کلیک کنید.</h4>
         </div>
