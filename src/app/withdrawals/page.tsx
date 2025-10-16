@@ -8,6 +8,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import UpdateShabaNumber from './UpdateShabaNumber'
 import UpdateAccountHolderName from './UpdateAccountHolderName'
 import { Separator } from '@/components/ui/separator'
+import Refresh from './Refresh'
 
 type Withdrawal = {
     id: number
@@ -63,10 +64,13 @@ function Page() {
     return (
         <div className="max-w-2xl mx-auto p-4 space-y-4">
             {/* Header */}
-            <div className='flex justify-between items-center'>
 
-                {user &&
-                    <h2 className="">موجودی {Number(user.balance).toLocaleString('fa-IR')} تومان</h2>}
+            <div className='flex justify-between items-center'>
+                <div className='flex items-center gap-3'>
+                    <Refresh />
+                    {user &&
+                        <h2 className="">موجودی {Number(user.balance).toLocaleString('fa-IR')} تومان</h2>}
+                </div>
                 <UpdateShabaAccount />
             </div>
             <Separator />
