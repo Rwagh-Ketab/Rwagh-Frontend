@@ -174,12 +174,12 @@ function Properties({
             <Item title="وضعیت کتاب" value={condition == 'new' ? 'نو (کاملاً آکبند)' : condition == 'like_new' ? 'دست دوم (در حد نو)' : condition == 'good' ? 'دست دوم (سالم و تمیز)' : condition == 'acceptable' ? 'دست دوم (با آثار استفاده، اما قابل خواندن)' : 'آسیب‌دیده (پاره یا ناقص)'} />
           )}
 
-          {description && (
+          {description ? (
             <>
               <h1 className="text-[#000000] dark:text-gray-200 text-lg sm:text-xl">دیگر توضیحات</h1>
               <p className="text-[#919191] mx-2 dark:text-gray-400 text-base sm:text-lg leading-relaxed">{description}</p>
             </>
-          )}
+          ) : null}
         </div>
       )}
     </div>
