@@ -13,7 +13,6 @@ import { FreeMode } from 'swiper/modules'
 import SwiperImage from '@/components/book_id/SwiperImage'
 import Link from 'next/link'
 import { Tbook } from '@/types/Book'
-import DrawerReport from './DrawerReport'
 
 export default function BookPage({ id }: { id: number }) {
   const [data, setData] = useState<Tbook>()
@@ -67,10 +66,7 @@ export default function BookPage({ id }: { id: number }) {
           <div className='md:w-[40%]'>
             <div className='w-full p-3 flex flex-col sm:flex-row justify-between gap-4'>
               <div className='flex flex-col'>
-                <div className='flex gap-1 items-center'>
-                  <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
-                  <DrawerReport id_book={data.id} />
-                </div>
+                <h1 className='text-[18px] text-black dark:text-gray-300'>{data.title}</h1>
                 <h3 className='text-[14px] text-gray-500 dark:text-gray-400'>{data.author}</h3>
               </div>
               <button className='text-green-500 text-xl/relaxed font-bold'>

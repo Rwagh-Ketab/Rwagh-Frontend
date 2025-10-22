@@ -8,7 +8,7 @@ import {
     DrawerTitle,
     DrawerDescription,
 } from "@/components/ui/drawer";
-import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import axios from "axios";
 import BASE_URL from "@/const/config";
 import { toast } from "sonner";
@@ -47,7 +47,7 @@ export default function DrawerReport({ id_book }: { id_book: number }) {
         <div className="">
             <Drawer open={open} onOpenChange={setOpen}>
                 <DrawerTrigger asChild>
-                    <AlertTriangle className="text-yellow-400" size={20}/>
+                    <h3 className="underline">گزارش</h3>
                 </DrawerTrigger>
 
                 <DrawerContent className="p-6">

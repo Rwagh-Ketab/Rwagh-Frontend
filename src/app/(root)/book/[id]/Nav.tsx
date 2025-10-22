@@ -12,6 +12,7 @@ import Update from '@/components/post/Update'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
+import DrawerReport from './DrawerReport'
 
 export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, data }: { in_invoice: boolean, id: number, data: Tbook, setData: React.Dispatch<React.SetStateAction<Tbook | undefined>>, isMine: boolean, book_id: number, in_cart: boolean }) {
   const [hidden, setHidden] = useState(false)
@@ -179,6 +180,9 @@ export default function Nav({ in_invoice, isMine, book_id, in_cart, setData, dat
           بروزرسانی کتاب
         </button>
       )}
+
+      <DrawerReport id_book={data.id} />
+
 
       <Update open={openDrawer} setOpen={setOpenDrawer} data={data} />
 
